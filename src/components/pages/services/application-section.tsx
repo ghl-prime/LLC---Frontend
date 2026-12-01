@@ -1,0 +1,51 @@
+import { Container } from '@/components/layout/container';
+import { Reveal } from '@/components/motion';
+import { IconImage } from '@/components/shared/icon-image';
+import { Heading, Text } from '@/components/shared/typography';
+import { applicationSubmission } from '@/content/services';
+
+/** Grey band: 568px square native video (left) beside the "Your Next Step" copy and a navy check list. */
+export function ApplicationSection() {
+    const { video } = applicationSubmission;
+    return (
+        <section className='bg-surface-alt py-16 lg:py-20'>
+            <Container className='grid grid-cols-1 items-start gap-10 lg:grid-cols-[568px_1fr] lg:gap-12'>
+                <Reveal animation='fadeInLeft'>
+                <video
+                    className='aspect-square w-full bg-black object-cover'
+                    src={video.src}
+                    poster={video.poster.src}
+                    controls
+                    preload='metadata'
+                    playsInline
+                    aria-label={applicationSubmission.title}>
+                    <track kind='captions' />
+                </video>
+                </Reveal>
+
+                <Reveal animation='fadeInRight'>
+                    <p className='type-small font-semibold text-coral'>{applicationSubmission.eyebrow}</p>
+                    <Heading variant='h2' tone='ink' className='lg:max-w-[70%]'>
+                        {applicationSubmission.title}
+                    </Heading>
+                    <Text variant='lead-lg' className='mt-5 lg:max-w-[80%]'>
+                        {applicationSubmission.description}
+                    </Text>
+
+                    <ul className='mt-[31px] flex flex-col gap-4'>
+                        {applicationSubmission.items.map((item) => (
+                            <li key={item} className='flex items-start gap-[5px]'>
+                                <IconImage
+                                    src={applicationSubmission.checkIconSrc}
+                                    size={20}
+                                    className='mt-[7px] size-5 lg:mt-2.5'
+                                />
+                                <span className='pl-[5px] type-lead-lg text-ink'>{item}</span>
+                            </li>
+                        ))}
+                    </ul>
+                </Reveal>
+            </Container>
+        </section>
+    );
+}

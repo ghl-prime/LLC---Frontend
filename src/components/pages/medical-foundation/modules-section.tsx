@@ -1,0 +1,42 @@
+import { Container } from '@/components/layout/container';
+import { Heading, Text } from '@/components/shared/typography';
+import { coreModules } from '@/content/medical-foundation';
+import { cn } from '@/lib/utils';
+
+import { CenteredIntro } from './centered-intro';
+
+/** Live grid alternates wide (467px) and narrow (308px) cards: W N N / N W N / W. */
+const WIDE_MODULES = new Set([0, 4, 6]);
+
+export function ModulesSection() {
+    return (
+        <section className='bg-surface-alt py-20 lg:py-[120px]'>
+            <Container>
+                <CenteredIntro
+                    eyebrow={coreModules.eyebrow}
+                    title={coreModules.title}
+                    description={coreModules.description}
+                    descriptionClassName='max-w-[708px]'
+                />
+                <ol className='mt-[68px] grid grid-cols-1 gap-5 md:grid-cols-2 lg:flex lg:flex-wrap lg:px-2.5'>
+                    {coreModules.items.map((module, index) => (
+                        <li
+                            key={module.code}
+                            className={cn(
+                                'rounded-xl bg-surface p-6.5',
+                                WIDE_MODULES.has(index) ? 'lg:basis-[41%]' : 'lg:basis-[27%]'
+                            )}>
+                            <Text as='span' tone='navy' className='block tracking-[0.5px] uppercase'>
+                                {module.code}
+                            </Text>
+                            <Heading as='h3' variant='h4' className='mt-2.5'>
+                                {module.title}
+                            </Heading>
+                            <Text className='mt-[18px]'>{module.description}</Text>
+                        </li>
+                    ))}
+                </ol>
+            </Container>
+        </section>
+    );
+}

@@ -1,0 +1,37 @@
+import Image from 'next/image';
+
+import { Container } from '@/components/layout/container';
+import { partnerSchools } from '@/content/medical-foundation';
+
+import { CenteredIntro } from './centered-intro';
+
+/** "Progression Universities": centred intro and a 6-per-row logo grid (152px logos spread across 1160px). */
+export function PartnersSection() {
+    return (
+        <section className='bg-surface py-20 lg:pt-[110px] lg:pb-[100px]'>
+            <Container>
+                <CenteredIntro
+                    eyebrow={partnerSchools.eyebrow}
+                    title={partnerSchools.title}
+                    description={partnerSchools.description}
+                    titleClassName='max-w-[360px]'
+                    descriptionClassName='max-w-[710px]'
+                />
+                <ul className='mt-10 grid grid-cols-2 items-center justify-items-center gap-x-5 gap-y-10 sm:grid-cols-3 lg:grid-cols-[repeat(6,152px)] lg:justify-between lg:gap-y-[52px]'>
+                    {partnerSchools.logos.map((logo) => (
+                        <li key={logo.src} className='w-[152px]'>
+                            <Image
+                                src={logo.src}
+                                alt={logo.alt}
+                                width={logo.width}
+                                height={logo.height}
+                                sizes='152px'
+                                className='h-auto w-full'
+                            />
+                        </li>
+                    ))}
+                </ul>
+            </Container>
+        </section>
+    );
+}

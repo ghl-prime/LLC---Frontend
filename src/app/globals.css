@@ -1,0 +1,390 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+/* -------------------------------------------------------------------------- */
+/*  Design tokens — measured from the live site (londonlanguageclub.co.uk)     */
+/* -------------------------------------------------------------------------- */
+
+@theme inline {
+    --font-heading: var(--font-sf-pro), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-body: var(--font-sf-pro), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-poppins: var(--font-poppins-family), ui-sans-serif, system-ui, sans-serif;
+    --font-sans: var(--font-sf-pro), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: var(--font-sf-pro), ui-monospace, monospace;
+}
+
+@theme {
+    /* Brand (Elementor kit globals) */
+    --color-navy: #20326a;
+    --color-navy-dark: #18275a;
+    --color-coral: #ff6575;
+    --color-crimson: #a82f2c;
+
+    /* Text */
+    --color-ink: #1a1a1a;
+    --color-text: #222222;
+    --color-ink-muted: #676767;
+    --color-link: #046bd2;
+    --color-footer-text: #d9d9d9;
+
+    /* Surfaces & lines */
+    --color-surface: #ffffff;
+    --color-surface-soft: #f2f2f2;
+    --color-surface-alt: #f1f1f1;
+    --color-surface-review: #f4f4f4;
+    --color-surface-strong: #e9eef3;
+    --color-line: #e5e5e5;
+    --color-track: #e8e8e8;
+
+    /* Accents */
+    --color-star: #f6bb06;
+    --color-whatsapp: #25d366;
+    --color-on-whatsapp: #ffffff;
+
+    /* Radii */
+    --radius-sm: 4px;
+    --radius-control: 8px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --radius-2xl: 16px;
+
+    /* Elevation */
+    --shadow-card: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-raised: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-float: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    --shadow-header: 0 0 24px 0 rgb(0 0 0 / 0.11);
+    --shadow-bubble: 0 0 10px 0 rgb(0 0 0 / 0.22);
+
+    /* Containers — 1200px boxed width with 20px gutters = 1160px of content (as on the live site) */
+    --container-wide: 1200px;
+    --container-site: 1200px;
+    --container-narrow: 960px;
+    --container-faq: 920px;
+    --container-banner: 1000px;
+    --container-intro: 780px;
+    --container-cta: 680px;
+
+    /* Motion */
+    --ease-card: cubic-bezier(0.2, 0, 0, 1);
+    --animate-accordion-down: accordion-down 200ms var(--ease-card);
+    --animate-accordion-up: accordion-up 200ms var(--ease-card);
+    --animate-marquee-left: marquee-left var(--marquee-duration, 60s) linear infinite;
+    --animate-marquee-right: marquee-right var(--marquee-duration, 60s) linear infinite;
+
+    @keyframes accordion-down {
+        from {
+            height: 0;
+        }
+        to {
+            height: var(--radix-accordion-content-height);
+        }
+    }
+    @keyframes accordion-up {
+        from {
+            height: var(--radix-accordion-content-height);
+        }
+        to {
+            height: 0;
+        }
+    }
+    @keyframes marquee-left {
+        from {
+            transform: translateX(0);
+        }
+        to {
+            transform: translateX(-50%);
+        }
+    }
+    @keyframes marquee-right {
+        from {
+            transform: translateX(-50%);
+        }
+        to {
+            transform: translateX(0);
+        }
+    }
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Typography System — every text style resolves to one of these roles        */
+/*  (sizes/weights/line-heights measured from the live site's computed styles) */
+/* -------------------------------------------------------------------------- */
+
+/* Page title / hero intro — SF Pro 36/50.4 600 */
+@utility type-display {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 26px;
+    line-height: 36px;
+    @media (width >= 64rem) {
+        font-size: 36px;
+        line-height: 50.4px;
+    }
+}
+
+/* Sub-page hero title — SF Pro 68/95.2 600 */
+@utility type-hero {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 40px;
+    line-height: 52px;
+    @media (width >= 64rem) {
+        font-size: 68px;
+        line-height: 95.2px;
+    }
+}
+
+/* Big stat figure — Poppins 68/68 600 */
+@utility type-h1 {
+    font-family: var(--font-poppins);
+    font-weight: 600;
+    font-size: 48px;
+    line-height: 52px;
+    @media (width >= 64rem) {
+        font-size: 68px;
+        line-height: 68px;
+    }
+}
+
+/* Section heading — SF Pro 34/44.2 600 */
+@utility type-h2 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 28px;
+    line-height: 36px;
+    @media (width >= 64rem) {
+        font-size: 34px;
+        line-height: 44.2px;
+    }
+}
+
+/* Compact section heading — SF Pro 30/39 600 */
+@utility type-h2-sm {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 26px;
+    line-height: 34px;
+    @media (width >= 64rem) {
+        font-size: 30px;
+        line-height: 39px;
+    }
+}
+
+/* Centred band heading — Poppins 36/46.8 600 */
+@utility type-h2-alt {
+    font-family: var(--font-poppins);
+    font-weight: 600;
+    font-size: 28px;
+    line-height: 36px;
+    @media (width >= 64rem) {
+        font-size: 36px;
+        line-height: 46.8px;
+    }
+}
+
+@utility type-h3 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 32px;
+}
+
+/* Card title — SF Pro 20/24 600 */
+@utility type-h4 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 26px;
+}
+
+/* Service card title — Poppins 20/26 600 */
+@utility type-h4-alt {
+    font-family: var(--font-poppins);
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 26px;
+}
+
+@utility type-h5 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 20px;
+}
+
+/* Eyebrow — SF Pro 20/33 500 */
+@utility type-eyebrow {
+    font-family: var(--font-heading);
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 28px;
+    @media (width >= 64rem) {
+        font-size: 20px;
+        line-height: 33px;
+    }
+}
+
+/* Large lead — SF Pro 24/39.6 400 */
+@utility type-lead-lg {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 33px;
+    @media (width >= 64rem) {
+        font-size: 24px;
+        line-height: 39.6px;
+    }
+}
+
+/* Lead — SF Pro 20/33 400 */
+@utility type-lead {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 29.7px;
+    @media (width >= 64rem) {
+        font-size: 20px;
+        line-height: 33px;
+    }
+}
+
+/* Body — SF Pro 16/26.4 400 */
+@utility type-body {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 26.4px;
+}
+
+/* Body (Poppins) — section intros under centred headings, 16/26.4 400 */
+@utility type-body-alt {
+    font-family: var(--font-poppins);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 26.4px;
+}
+
+/* Lead (fixed) — SF Pro 18/29.7 400 (copy on photo bands) */
+@utility type-lead-md {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 29.7px;
+}
+
+/* Review widget text — Poppins 15/22 400 */
+@utility type-review {
+    font-family: var(--font-poppins);
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 22px;
+}
+
+/* Small — SF Pro 14/23.1 400 */
+@utility type-small {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 23.1px;
+}
+
+/* Button — SF Pro 16 500 */
+@utility type-button {
+    font-family: var(--font-heading);
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 16px;
+}
+
+/* Main navigation — Poppins 16/20 600 */
+@utility type-nav {
+    font-family: var(--font-poppins);
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 20px;
+}
+
+/* Pill buttons in the chrome — Poppins 14 500 */
+@utility type-pill {
+    font-family: var(--font-poppins);
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 14px;
+}
+
+/* Top bar labels — Poppins 12/19.8 400 */
+@utility type-label {
+    font-family: var(--font-poppins);
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 19.8px;
+}
+
+/* Footer column heading — Poppins 24/31.2 500 */
+@utility type-footer-heading {
+    font-family: var(--font-poppins);
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 31.2px;
+}
+
+@utility type-mono {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 16px;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Base                                                                       */
+/* -------------------------------------------------------------------------- */
+
+@layer base {
+    *,
+    ::after,
+    ::before {
+        border-color: var(--color-line);
+    }
+
+    html {
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+        background-color: var(--color-surface);
+        color: var(--color-text);
+        font-family: var(--font-body);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        overflow-x: clip;
+    }
+
+    button:not(:disabled),
+    [role='button']:not(:disabled) {
+        cursor: pointer;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    summary:focus-visible,
+    [role='button']:focus-visible {
+        outline: 2px solid var(--color-coral);
+        outline-offset: 2px;
+        border-radius: var(--radius-sm);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+        *,
+        ::before,
+        ::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+}

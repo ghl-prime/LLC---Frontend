@@ -1,0 +1,57 @@
+import Image from 'next/image';
+
+import { Container } from '@/components/layout/container';
+import { Heading } from '@/components/shared/typography';
+import { languages, languagesTitle } from '@/content/languages';
+import type { Language } from '@/types';
+
+/** White pill: 36px round flag + SF Pro 20/600 name; hovering shows the greeting in a speech bubble. */
+function LanguagePill({ language }: { language: Language }) {
+    return (
+        <div
+            tabIndex={0}
+            className='group relative inline-flex h-[59px] items-center gap-2.5 rounded-full bg-surface py-3 pr-4 pl-2.5 outline-none focus-visible:ring-2 focus-visible:ring-coral'>
+            <Image
+                src={language.flagSrc}
+                alt=''
+                aria-hidden='true'
+                width={36}
+                height={36}
+                unoptimized
+                className='size-9'
+            />
+            <span className='type-h4 leading-[33px] text-ink'>{language.name}</span>
+            <span
+                role='tooltip'
+                className='pointer-events-none absolute bottom-full left-[calc(100%-54px)] z-10 mb-[7px] translate-y-1 rounded-[50px_50px_50px_0] bg-surface px-3.5 py-2.5 type-mono leading-5 whitespace-nowrap text-ink opacity-0 shadow-bubble transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100'>
+                {language.greeting}
+            </span>
+        </div>
+    );
+}
+
+export function LanguagePillsGrid({ items = languages }: { items?: ReadonlyArray<Language> }) {
+    return (
+        <ul className='mx-auto flex max-w-[1146px] flex-wrap justify-center gap-x-4 gap-y-5 lg:grid lg:grid-cols-6 lg:gap-x-0 lg:pl-2.5 lg:[&>li:nth-child(13)]:col-start-2'>
+            {items.map((language) => (
+                <li key={language.name}>
+                    <LanguagePill language={language} />
+                </li>
+            ))}
+        </ul>
+    );
+}
+
+/** "We Speak Your Language" band (Home + Services) — #F1F1F1 background, Poppins 36 heading. */
+export function LanguagesSection() {
+    return (
+        <section className='bg-surface-alt py-16 lg:py-20'>
+            <Container>
+                <Heading variant='h2-alt' tone='ink' className='mb-10 text-center lg:mb-12'>
+                    {languagesTitle}
+                </Heading>
+                <LanguagePillsGrid />
+            </Container>
+        </section>
+    );
+}

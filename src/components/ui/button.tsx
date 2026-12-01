@@ -1,0 +1,61 @@
+import type { ComponentProps } from 'react';
+
+import { Slot } from '@radix-ui/react-slot';
+import { type VariantProps, cva } from 'class-variance-authority';
+
+import { cn } from '@/lib/utils';
+
+/**
+ * Brand button. Variants map 1:1 to the button treatments found in the export:
+ * - `primary`        coral → navy on hover (light backgrounds)
+ * - `primaryOnDark`  coral → white on hover (navy backgrounds; the export's coral→coral hover was invisible)
+ * - `outline`        white with hairline border (secondary actions, e.g. "Call …")
+ * - `soft`           soft-surface chip button ("Write a review")
+ * - `navy`           navy → navy-dark (search submit)
+ */
+const buttonVariants = cva(
+    'inline-flex shrink-0 items-center justify-center gap-2 rounded-control whitespace-nowrap transition-colors duration-150 ease-out disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0',
+    {
+        variants: {
+            variant: {
+                primary: 'bg-coral text-white hover:bg-navy',
+                primaryOnDark: 'bg-coral text-white hover:bg-surface hover:text-navy',
+                outline: 'border border-line bg-surface text-navy hover:bg-surface-strong',
+                soft: 'border border-line bg-surface-soft text-ink hover:bg-surface-strong',
+                navy: 'bg-navy text-white hover:bg-navy-dark'
+            },
+            size: {
+                xs: 'px-4 py-1 type-label',
+                sm: 'px-4 py-1 type-nav',
+                md: 'px-6 py-2 type-nav',
+                lg: 'px-6 py-2 type-button',
+                wide: 'px-8 py-2 type-nav',
+                icon: 'size-10 rounded-full',
+                /** Live-site CTA: 44px tall, 8px radius, SF Pro 16/500, 24px side padding. */
+                cta: 'h-11 gap-1.5 rounded-lg px-6 type-button'
+            }
+        },
+        defaultVariants: {
+            variant: 'primary',
+            size: 'lg'
+        }
+    }
+);
+
+export interface ButtonProps extends ComponentProps<'button'>, VariantProps<typeof buttonVariants> {
+    asChild?: boolean;
+}
+
+function Button({ className, variant, size, asChild = false, type, ...props }: ButtonProps) {
+    const Comp = asChild ? Slot : 'button';
+    return (
+        <Comp
+            data-slot='button'
+            className={cn(buttonVariants({ variant, size }), className)}
+            {...(asChild ? {} : { type: type ?? 'button' })}
+            {...props}
+        />
+    );
+}
+
+export { Button, buttonVariants };

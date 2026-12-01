@@ -1,0 +1,47 @@
+import Image from 'next/image';
+
+import { Container } from '@/components/layout/container';
+import { IconImage } from '@/components/shared/icon-image';
+import { Text } from '@/components/shared/typography';
+import { programmeAudience } from '@/content/medical-foundation';
+
+import { SplitIntro } from './split-intro';
+
+/** "Programme Overview": split intro, five audience cards (560px) beside the doctors photo (540 × 500). */
+export function AudienceSection() {
+    return (
+        <section className='bg-surface pt-20 pb-20 lg:pt-[160px] lg:pb-[150px]'>
+            <Container>
+                <SplitIntro
+                    eyebrow={programmeAudience.eyebrow}
+                    title={programmeAudience.title}
+                    description={programmeAudience.description}
+                />
+                <div className='mt-[50px] grid grid-cols-1 gap-10 lg:grid-cols-[560px_540px] lg:gap-[50px]'>
+                    <ul className='flex flex-col gap-3.5'>
+                        {programmeAudience.items.map((item) => (
+                            <li
+                                key={item.title}
+                                className='flex items-center gap-[15px] rounded-xl bg-surface p-5 shadow-[0_0_10px_0_color-mix(in_srgb,var(--color-navy)_8%,transparent)]'>
+                                <IconImage src={item.iconSrc} size={18} />
+                                <div>
+                                    <h3 className='type-h4 font-medium text-navy'>{item.title}</h3>
+                                    <Text>{item.description}</Text>
+                                </div>
+                            </li>
+                        ))}
+                    </ul>
+                    <div className='relative aspect-[540/500] overflow-hidden rounded-lg lg:mt-2.5 lg:aspect-auto lg:h-[500px]'>
+                        <Image
+                            src={programmeAudience.image.src}
+                            alt={programmeAudience.image.alt}
+                            fill
+                            sizes='(min-width: 1024px) 540px, 100vw'
+                            className='object-cover'
+                        />
+                    </div>
+                </div>
+            </Container>
+        </section>
+    );
+}
