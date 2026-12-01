@@ -28,12 +28,12 @@ export function AboutSection() {
                 <div>
                     <Reveal animation='zoomIn'>
                         <Link href={homeAbout.eyebrowHref} className='type-eyebrow text-link hover:underline'>
-                        {homeAbout.eyebrow}
-                    </Link>
-                    <Heading variant='h2' tone='ink' className='mt-6 max-w-[360px]'>
-                        {homeAbout.title}
-                    </Heading>
-                    <span className='mt-3 block h-[3px] w-[86px] bg-navy' aria-hidden='true' />
+                            {homeAbout.eyebrow}
+                        </Link>
+                        <Heading variant='h2' tone='ink' className='mt-6 max-w-[360px]'>
+                            {homeAbout.title}
+                        </Heading>
+                        <span className='mt-3 block h-[3px] w-[86px] bg-navy' aria-hidden='true' />
                     </Reveal>
 
                     <Reveal animation='fadeInLeft' className='relative mt-5 mb-[100px]'>
@@ -69,43 +69,43 @@ export function AboutSection() {
                 <div>
                     <Reveal animation='zoomIn'>
                         <Text variant='lead-lg' pretty>
-                        {homeAbout.lead.before}
-                        <Link href={homeAbout.lead.link.href} className='text-link hover:underline'>
-                            {homeAbout.lead.link.label}
-                        </Link>
-                        {homeAbout.lead.after}
-                    </Text>
+                            {homeAbout.lead.before}
+                            <Link href={homeAbout.lead.link.href} className='text-link hover:underline'>
+                                {homeAbout.lead.link.label}
+                            </Link>
+                            {homeAbout.lead.after}
+                        </Text>
                     </Reveal>
 
                     <Reveal animation='fadeInRight'>
-                    <div className='mt-16 grid grid-cols-1 gap-[15px] sm:grid-cols-2'>
-                        {homeAbout.cardsTop.map((card) => (
-                            <IconCard key={card.title} card={card} className='min-h-[148px]' />
-                        ))}
-                    </div>
+                        <div className='mt-16 grid grid-cols-1 gap-[15px] sm:grid-cols-2'>
+                            {homeAbout.cardsTop.map((card) => (
+                                <IconCard key={card.title} card={card} className='min-h-[148px]' />
+                            ))}
+                        </div>
 
-                    <div className='relative mt-5 h-[339px] overflow-hidden rounded-xl'>
-                        <Image
-                            src={homeAbout.collabImage.src}
-                            alt={homeAbout.collabImage.alt}
-                            fill
-                            sizes='(min-width: 1024px) 527px, 100vw'
-                            className='object-cover'
-                        />
-                    </div>
+                        <div className='relative mt-5 h-[339px] overflow-hidden rounded-xl'>
+                            <Image
+                                src={homeAbout.collabImage.src}
+                                alt={homeAbout.collabImage.alt}
+                                fill
+                                sizes='(min-width: 1024px) 527px, 100vw'
+                                className='object-cover'
+                            />
+                        </div>
 
-                    <div className='mt-5 grid grid-cols-1 gap-[15px] sm:grid-cols-2'>
-                        {homeAbout.cardsBottom.map((card) => (
-                            <IconCard key={card.title} card={card} className='min-h-[124px]' />
-                        ))}
-                    </div>
+                        <div className='mt-5 grid grid-cols-1 gap-[15px] sm:grid-cols-2'>
+                            {homeAbout.cardsBottom.map((card) => (
+                                <IconCard key={card.title} card={card} className='min-h-[124px]' />
+                            ))}
+                        </div>
 
-                    <Button asChild size='cta' className='mt-8 ml-0.5'>
-                        <Link href={homeAbout.cta.href}>
-                            {homeAbout.cta.label}
-                            <ArrowRight className='size-4' aria-hidden='true' />
-                        </Link>
-                    </Button>
+                        <Button asChild size='cta' className='mt-8 ml-0.5'>
+                            <Link href={homeAbout.cta.href}>
+                                {homeAbout.cta.label}
+                                <ArrowRight className='size-4' aria-hidden='true' />
+                            </Link>
+                        </Button>
                     </Reveal>
                 </div>
             </Container>

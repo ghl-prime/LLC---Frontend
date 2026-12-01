@@ -37,7 +37,10 @@ export function MissionVisionSection() {
                     {/* Live offsets this column 12px to the right of the content edge. */}
                     <div className='flex flex-col gap-[25px] lg:relative lg:left-3 lg:mt-0.5'>
                         {[missionVision.mission, missionVision.vision].map((block) => (
-                            <Reveal key={block.title} animation='fadeInRight' className='rounded-lg bg-surface-soft p-6'>
+                            <Reveal
+                                key={block.title}
+                                animation='fadeInRight'
+                                className='rounded-lg bg-surface-soft p-6'>
                                 <Heading as='h3' variant='h3'>
                                     {block.title}
                                 </Heading>

@@ -13,10 +13,10 @@ export function StudyFlexiblySection() {
             <Container className='grid grid-cols-1 gap-12 lg:grid-cols-[1fr_557px] lg:gap-[46px]'>
                 <div>
                     <Reveal animation='zoomIn'>
-                    <Eyebrow>{studyFlexibly.eyebrow}</Eyebrow>
-                    <Heading variant='h2' tone='ink' className='mt-4 max-w-[440px]'>
-                        {studyFlexibly.title}
-                    </Heading>
+                        <Eyebrow>{studyFlexibly.eyebrow}</Eyebrow>
+                        <Heading variant='h2' tone='ink' className='mt-4 max-w-[440px]'>
+                            {studyFlexibly.title}
+                        </Heading>
                     </Reveal>
                     <Reveal as='ul' animation='fadeInLeft' className='mt-11 flex flex-col gap-12'>
                         {studyFlexibly.subjects.map((subject) => (
@@ -34,9 +34,9 @@ export function StudyFlexiblySection() {
 
                 <div>
                     <Reveal animation='zoomIn'>
-                    <Text variant='lead' className='mt-2'>
-                        {studyFlexibly.intro}
-                    </Text>
+                        <Text variant='lead' className='mt-2'>
+                            {studyFlexibly.intro}
+                        </Text>
                     </Reveal>
                     <Reveal animation='fadeInRight' className='mt-[70px] rounded-xl p-2.5'>
                         <video

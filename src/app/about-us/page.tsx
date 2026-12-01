@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 export default function AboutUsPage() {
     return (
         <>
-            <PageHero title={aboutHero.title} image={aboutHero.image} position='top' />
+            <PageHero title={aboutHero.title} image={aboutHero.image} animateTitle position='top' />
             <OverviewSection />
             <MissionVisionSection />
             <StudentPortfolioSection />

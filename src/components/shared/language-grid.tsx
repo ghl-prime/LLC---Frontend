@@ -1,6 +1,7 @@
 import Image from 'next/image';
 
 import { Container } from '@/components/layout/container';
+import { Reveal } from '@/components/motion';
 import { Heading } from '@/components/shared/typography';
 import { languages, languagesTitle } from '@/content/languages';
 import type { Language } from '@/types';
@@ -47,10 +48,14 @@ export function LanguagesSection() {
     return (
         <section className='bg-surface-alt py-16 lg:py-20'>
             <Container>
-                <Heading variant='h2-alt' tone='ink' className='mb-10 text-center lg:mb-12'>
-                    {languagesTitle}
-                </Heading>
-                <LanguagePillsGrid />
+                <Reveal className='mb-10 lg:mb-12'>
+                    <Heading variant='h2-alt' tone='ink' className='text-center'>
+                        {languagesTitle}
+                    </Heading>
+                </Reveal>
+                <Reveal>
+                    <LanguagePillsGrid />
+                </Reveal>
             </Container>
         </section>
     );

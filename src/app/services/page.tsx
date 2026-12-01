@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
     return (
         <>
-            <PageHero title={servicesHero.title} image={servicesHero.image} />
+            <PageHero title={servicesHero.title} image={servicesHero.image} animateTitle />
             <IntroSection />
             <ContactStrip />
             <LanguagesSection />

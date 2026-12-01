@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 
 import { Container, type ContainerSize } from '@/components/layout/container';
+import { Reveal } from '@/components/motion';
 import { Eyebrow, Heading } from '@/components/shared/typography';
 import { Button } from '@/components/ui/button';
 import { ctaBanner } from '@/content/shared';
@@ -20,7 +21,9 @@ export function CtaBanner({ containerSize = 'site' }: { containerSize?: Extract<
             <Container
                 size={containerSize}
                 className='relative flex min-h-[366px] flex-col md:flex-row md:items-stretch'>
-                <div className='flex flex-col items-start justify-center py-12 md:w-1/2 md:pl-2.5'>
+                <Reveal
+                    animation='fadeInLeft'
+                    className='flex flex-col items-start justify-center py-12 md:w-1/2 md:pl-2.5'>
                     <Eyebrow as='span' size='sm'>
                         {ctaBanner.eyebrow}
                     </Eyebrow>
@@ -33,8 +36,8 @@ export function CtaBanner({ containerSize = 'site' }: { containerSize?: Extract<
                             <ArrowRight className='size-4' aria-hidden='true' />
                         </Link>
                     </Button>
-                </div>
-                <div className='relative min-h-[260px] md:w-1/2'>
+                </Reveal>
+                <Reveal animation='zoomIn' className='relative min-h-[260px] md:w-1/2'>
                     <Image
                         src={ctaBanner.photo.src}
                         alt={ctaBanner.photo.alt}
@@ -42,7 +45,7 @@ export function CtaBanner({ containerSize = 'site' }: { containerSize?: Extract<
                         sizes='(min-width: 768px) 520px, 100vw'
                         className='object-contain object-bottom md:object-right-bottom'
                     />
-                </div>
+                </Reveal>
             </Container>
         </section>
     );

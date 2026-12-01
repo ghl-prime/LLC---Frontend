@@ -11,16 +11,16 @@ export function ApplicationSection() {
         <section className='bg-surface-alt py-16 lg:py-20'>
             <Container className='grid grid-cols-1 items-start gap-10 lg:grid-cols-[568px_1fr] lg:gap-12'>
                 <Reveal animation='fadeInLeft'>
-                <video
-                    className='aspect-square w-full bg-black object-cover'
-                    src={video.src}
-                    poster={video.poster.src}
-                    controls
-                    preload='metadata'
-                    playsInline
-                    aria-label={applicationSubmission.title}>
-                    <track kind='captions' />
-                </video>
+                    <video
+                        className='aspect-square w-full bg-black object-cover'
+                        src={video.src}
+                        poster={video.poster.src}
+                        controls
+                        preload='metadata'
+                        playsInline
+                        aria-label={applicationSubmission.title}>
+                        <track kind='captions' />
+                    </video>
                 </Reveal>
 
                 <Reveal animation='fadeInRight'>

@@ -1,9 +1,13 @@
+import { Marquee, Reveal } from '@/components/motion';
 import { recruitingTicker } from '@/content/career';
+
+/** Live nested carousel `speed: 5000` with `autoplay_speed: 0` — one 238px card step every 5s, linear. */
+const SECONDS_PER_CARD = 5;
 
 /**
  * Live "We Are recruiting!!!" carousel: a full-bleed row of 208×80 outlined cards (6px radius, #D9D9D9 hairline,
- * 30px apart), faded out at both edges. Rendered static for now (motion comes later); the row is offset so a card
- * edge lands where the live carousel's does at 1440px.
+ * 30px apart), faded out at both edges, scrolling continuously (pauses on hover) and fading up into view. The row
+ * is offset so a card edge lands where the live carousel's does at 1440px.
  */
 export function RecruitingTicker() {
     return (
@@ -11,8 +15,12 @@ export function RecruitingTicker() {
             <h2 id='recruiting-title' className='sr-only'>
                 {recruitingTicker.label}
             </h2>
-            <div className='overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)] p-2.5'>
-                <ul className='ml-[calc(50%-1542px)] flex w-max items-center gap-[30px] py-2.5' aria-hidden='true'>
+            <Reveal className='overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)] p-2.5'>
+                <Marquee
+                    decorative
+                    duration={recruitingTicker.count * SECONDS_PER_CARD}
+                    className='ml-[calc(50%-1542px)] py-2.5'
+                    listClassName='flex items-center gap-[30px] pr-[30px]'>
                     {Array.from({ length: recruitingTicker.count }, (_, index) => (
                         <li
                             key={index}
@@ -20,8 +28,8 @@ export function RecruitingTicker() {
                             {recruitingTicker.label}
                         </li>
                     ))}
-                </ul>
-            </div>
+                </Marquee>
+            </Reveal>
         </section>
     );
 }

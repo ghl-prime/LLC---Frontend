@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function BlogPage() {
     return (
         <>
-            <PageHero title={blogHero.title} image={blogHero.image} />
+            <PageHero title={blogHero.title} image={blogHero.image} animateTitle />
             <LatestInsightsSection />
             <CtaBanner />
         </>

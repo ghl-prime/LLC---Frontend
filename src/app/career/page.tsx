@@ -15,7 +15,7 @@ export default function CareerPage() {
     return (
         <>
             {/* Live title runs on one line at 1440 (1021px box); PageHero caps titles at 1000px. */}
-            <PageHero title={careerHero.title} image={careerHero.image} className='lg:[&_h1]:max-w-none' />
+            <PageHero title={careerHero.title} image={careerHero.image} animateTitle className='lg:[&_h1]:max-w-none' />
             <RecruitingTicker />
             <JoinTeamSection />
             <CtaBanner />

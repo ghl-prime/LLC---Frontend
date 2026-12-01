@@ -18,6 +18,7 @@ export default function ContactPage() {
             <PageHero
                 title={contactHero.title}
                 image={contactHero.image}
+                animateTitle
                 className='lg:h-[500px] [&_h1]:font-poppins'
             />
             <ContactSection />

@@ -14,7 +14,9 @@ export function GeographicCoverageSection() {
     return (
         <section className='bg-surface'>
             <Container className='grid grid-cols-1 lg:grid-cols-2'>
-                <Reveal animation='zoomIn' className='relative overflow-hidden border-t-2 border-ink-muted px-6 pt-12 pb-14 sm:px-[58px] sm:pt-[58px] sm:pb-[94px]'>
+                <Reveal
+                    animation='zoomIn'
+                    className='relative overflow-hidden border-t-2 border-ink-muted px-6 pt-12 pb-14 sm:px-[58px] sm:pt-[58px] sm:pb-[94px]'>
                     <Image
                         src={geographicCoverage.backdrop}
                         alt=''
