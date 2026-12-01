@@ -1,7 +1,7 @@
 import Image from 'next/image';
 
 import { Container } from '@/components/layout/container';
-import { Reveal, rowEntrance } from '@/components/motion';
+import { Reveal, stagger } from '@/components/motion';
 import { Heading, Text } from '@/components/shared/typography';
 import { documentVerification } from '@/content/services';
 
@@ -11,15 +11,15 @@ export function DocumentVerificationSection() {
         <section className='bg-surface py-16 lg:py-20'>
             <Container>
                 <div className='text-center'>
-                    <Reveal as='p' animation='zoomIn' className='type-body-alt font-semibold text-coral'>
+                    <Reveal as='p' className='type-body-alt font-semibold text-coral'>
                         {documentVerification.eyebrow}
                     </Reveal>
-                    <Reveal animation='zoomIn'>
+                    <Reveal delay={stagger(1)}>
                         <Heading variant='h2' tone='ink' className='mt-4'>
                             {documentVerification.title}
                         </Heading>
                     </Reveal>
-                    <Reveal animation='zoomIn'>
+                    <Reveal delay={stagger(2)}>
                         <Text className='mx-auto mt-4 max-w-[585px]'>{documentVerification.description}</Text>
                     </Reveal>
                 </div>
@@ -28,7 +28,7 @@ export function DocumentVerificationSection() {
                     {documentVerification.items.map((item, index) => (
                         <Reveal
                             key={item.title}
-                            animation={rowEntrance(index, documentVerification.items.length)}
+                            delay={stagger(index, documentVerification.items.length)}
                             className='rounded-lg bg-surface-soft p-6'>
                             <Image
                                 src={item.iconSrc}

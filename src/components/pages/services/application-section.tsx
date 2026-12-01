@@ -1,5 +1,5 @@
 import { Container } from '@/components/layout/container';
-import { Reveal } from '@/components/motion';
+import { Reveal, stagger } from '@/components/motion';
 import { IconImage } from '@/components/shared/icon-image';
 import { Heading, Text } from '@/components/shared/typography';
 import { applicationSubmission } from '@/content/services';
@@ -23,28 +23,39 @@ export function ApplicationSection() {
                     </video>
                 </Reveal>
 
-                <Reveal animation='fadeInRight'>
-                    <p className='type-small font-semibold text-coral'>{applicationSubmission.eyebrow}</p>
-                    <Heading variant='h2' tone='ink' className='lg:max-w-[70%]'>
-                        {applicationSubmission.title}
-                    </Heading>
-                    <Text variant='lead-lg' className='mt-5 lg:max-w-[80%]'>
-                        {applicationSubmission.description}
-                    </Text>
+                <div>
+                    <Reveal as='p' animation='fadeInRight' className='type-small font-semibold text-coral'>
+                        {applicationSubmission.eyebrow}
+                    </Reveal>
+                    <Reveal animation='fadeInRight' delay={stagger(1)}>
+                        <Heading variant='h2' tone='ink' className='lg:max-w-[70%]'>
+                            {applicationSubmission.title}
+                        </Heading>
+                    </Reveal>
+                    <Reveal animation='fadeInRight' delay={stagger(2)}>
+                        <Text variant='lead-lg' className='mt-5 lg:max-w-[80%]'>
+                            {applicationSubmission.description}
+                        </Text>
+                    </Reveal>
 
                     <ul className='mt-[31px] flex flex-col gap-4'>
-                        {applicationSubmission.items.map((item) => (
-                            <li key={item} className='flex items-start gap-[5px]'>
+                        {applicationSubmission.items.map((item, index) => (
+                            <Reveal
+                                key={item}
+                                as='li'
+                                distance={24}
+                                delay={stagger(index, undefined, 0.07)}
+                                className='flex items-start gap-[5px]'>
                                 <IconImage
                                     src={applicationSubmission.checkIconSrc}
                                     size={20}
                                     className='mt-[7px] size-5 lg:mt-2.5'
                                 />
                                 <span className='pl-[5px] type-lead-lg text-ink'>{item}</span>
-                            </li>
+                            </Reveal>
                         ))}
                     </ul>
-                </Reveal>
+                </div>
             </Container>
         </section>
     );

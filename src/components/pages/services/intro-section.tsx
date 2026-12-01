@@ -1,7 +1,7 @@
 import Image from 'next/image';
 
 import { Container } from '@/components/layout/container';
-import { Reveal } from '@/components/motion';
+import { Reveal, stagger } from '@/components/motion';
 import { IconImage } from '@/components/shared/icon-image';
 import { Heading, Text } from '@/components/shared/typography';
 import { servicesIntro } from '@/content/services';
@@ -14,35 +14,49 @@ export function IntroSection() {
     return (
         <section className='bg-surface pt-6 pb-16 lg:pt-[25px] lg:pb-20'>
             <Container>
-                <Heading variant='display' tone='navy' className='text-center'>
-                    {servicesIntro.title}
-                </Heading>
+                <Reveal>
+                    <Heading variant='display' tone='navy' className='text-center'>
+                        {servicesIntro.title}
+                    </Heading>
+                </Reveal>
 
                 <div className='mt-12 grid grid-cols-1 gap-10 lg:mt-[90px] lg:grid-cols-[568px_1fr] lg:gap-12'>
                     <Reveal
                         animation='fadeInLeft'
                         className='relative min-h-[340px] overflow-hidden rounded-lg sm:min-h-[480px] lg:min-h-0'>
-                        <Image
-                            src={servicesIntro.image.src}
-                            alt={servicesIntro.image.alt}
-                            fill
-                            sizes='(min-width: 1024px) 568px, 100vw'
-                            className='object-cover'
-                        />
+                        <Reveal animation='imageReveal' className='absolute inset-0'>
+                            <Image
+                                src={servicesIntro.image.src}
+                                alt={servicesIntro.image.alt}
+                                fill
+                                sizes='(min-width: 1024px) 568px, 100vw'
+                                className='object-cover'
+                            />
+                        </Reveal>
                     </Reveal>
 
-                    <Reveal animation='fadeInRight'>
-                        <p className='type-body font-semibold text-coral'>{servicesIntro.eyebrow}</p>
-                        <Heading variant='h2' tone='ink' className='mt-4 lg:mt-[25px] lg:max-w-[70%]'>
-                            {servicesIntro.subtitle}
-                        </Heading>
-                        <Text variant='lead-lg' tone='text' className='mt-6'>
-                            {servicesIntro.text}
-                        </Text>
+                    <div>
+                        <Reveal as='p' animation='fadeInRight' className='type-body font-semibold text-coral'>
+                            {servicesIntro.eyebrow}
+                        </Reveal>
+                        <Reveal animation='fadeInRight' delay={stagger(1)}>
+                            <Heading variant='h2' tone='ink' className='mt-4 lg:mt-[25px] lg:max-w-[70%]'>
+                                {servicesIntro.subtitle}
+                            </Heading>
+                        </Reveal>
+                        <Reveal animation='fadeInRight' delay={stagger(2)}>
+                            <Text variant='lead-lg' tone='text' className='mt-6'>
+                                {servicesIntro.text}
+                            </Text>
+                        </Reveal>
 
                         <ul className='mt-6 flex flex-col gap-6'>
-                            {servicesIntro.features.map((feature) => (
-                                <li key={feature.title} className='flex items-start gap-[15px]'>
+                            {servicesIntro.features.map((feature, index) => (
+                                <Reveal
+                                    key={feature.title}
+                                    as='li'
+                                    delay={stagger(index + 1)}
+                                    className='flex items-start gap-[15px]'>
                                     <IconImage
                                         src={feature.iconSrc}
                                         size={feature.iconSize}
@@ -56,10 +70,10 @@ export function IntroSection() {
                                             {feature.description}
                                         </Text>
                                     </div>
-                                </li>
+                                </Reveal>
                             ))}
                         </ul>
-                    </Reveal>
+                    </div>
                 </div>
             </Container>
         </section>

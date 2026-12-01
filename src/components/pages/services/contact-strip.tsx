@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 
 import { Container } from '@/components/layout/container';
-import { Reveal, rowEntrance } from '@/components/motion';
+import { Reveal, stagger } from '@/components/motion';
 import { type ContactStripItem, contactStrip } from '@/content/services';
 import { cn } from '@/lib/utils';
 
@@ -42,7 +42,7 @@ export function ContactStrip() {
                 {contactStrip.items.map((item, index) => (
                     <Reveal
                         key={item.label}
-                        animation={rowEntrance(index, contactStrip.items.length)}
+                        delay={stagger(index)}
                         className={cn(
                             'flex flex-col items-center justify-center p-6 text-center',
                             index === 1 && 'border-y border-footer-text lg:border-x lg:border-y-0'

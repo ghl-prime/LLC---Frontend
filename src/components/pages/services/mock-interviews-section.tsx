@@ -1,7 +1,7 @@
 import Image from 'next/image';
 
 import { Container } from '@/components/layout/container';
-import { Reveal, rowEntrance } from '@/components/motion';
+import { Reveal, stagger } from '@/components/motion';
 import { Heading, Text } from '@/components/shared/typography';
 import { mockInterviews } from '@/content/services';
 
@@ -11,15 +11,15 @@ export function MockInterviewsSection() {
         <section className='bg-surface py-16 lg:py-20'>
             <Container>
                 <div className='text-center'>
-                    <Reveal as='p' animation='zoomIn' className='type-body font-semibold text-coral'>
+                    <Reveal as='p' className='type-body font-semibold text-coral'>
                         {mockInterviews.eyebrow}
                     </Reveal>
-                    <Reveal animation='zoomIn'>
+                    <Reveal delay={stagger(1)}>
                         <Heading variant='h2' tone='ink' className='mt-1.5'>
                             {mockInterviews.title}
                         </Heading>
                     </Reveal>
-                    <Reveal animation='zoomIn'>
+                    <Reveal delay={stagger(2)}>
                         <Text className='mx-auto mt-4 max-w-[631px]'>{mockInterviews.description}</Text>
                     </Reveal>
                 </div>
@@ -28,7 +28,7 @@ export function MockInterviewsSection() {
                     {mockInterviews.items.map((item, index) => (
                         <Reveal
                             key={item.title}
-                            animation={rowEntrance(index, mockInterviews.items.length)}
+                            delay={stagger(index, mockInterviews.items.length)}
                             className='relative flex h-[400px] items-end overflow-hidden rounded-lg p-5'>
                             <Image
                                 src={item.image.src}

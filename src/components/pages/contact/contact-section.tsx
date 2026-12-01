@@ -1,5 +1,5 @@
 import { Container } from '@/components/layout/container';
-import { Reveal } from '@/components/motion';
+import { Reveal, stagger } from '@/components/motion';
 import { ContactInfoCard } from '@/components/shared/contact-info-card';
 import { contactCard } from '@/content/contact';
 
@@ -14,7 +14,7 @@ export function ContactSection() {
                     <Reveal animation='fadeInLeft' className='lg:w-[342px] lg:shrink-0 lg:p-2.5'>
                         <ContactInfoCard {...contactCard} />
                     </Reveal>
-                    <Reveal animation='fadeInRight' className='rounded-lg bg-surface-alt p-4 sm:p-6 lg:w-[741px]'>
+                    <Reveal animation='fadeInRight' delay={stagger(1)} className='rounded-lg bg-surface-alt p-4 sm:p-6 lg:w-[741px]'>
                         <ContactForm />
                     </Reveal>
                 </div>

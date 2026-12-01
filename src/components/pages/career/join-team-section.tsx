@@ -1,5 +1,5 @@
 import { Container } from '@/components/layout/container';
-import { Reveal } from '@/components/motion';
+import { Reveal, stagger } from '@/components/motion';
 import { ContactInfoCard } from '@/components/shared/contact-info-card';
 import { Heading, Text } from '@/components/shared/typography';
 import { careerContactCard, joinTeam } from '@/content/career';
@@ -40,7 +40,7 @@ export function JoinTeamSection() {
                         <ContactInfoCard {...careerContactCard} className='w-full' />
                     </Reveal>
 
-                    <Reveal animation='fadeInRight' className='lg:w-[775px]'>
+                    <Reveal animation='fadeInRight' delay={stagger(1)} className='lg:w-[775px]'>
                         <div className='rounded-lg border border-surface-alt p-2.5 lg:w-4/5'>
                             <Heading variant='h2' tone='navy'>
                                 {joinTeam.title}

@@ -10,7 +10,7 @@ export function BlogCard({ post }: { post: BlogArticle }) {
             href={post.href}
             target='_blank'
             rel='noopener noreferrer'
-            className='flex h-full flex-col overflow-hidden rounded-xl bg-surface-alt transition-shadow duration-200 hover:shadow-raised'>
+            className='flex h-full flex-col overflow-hidden rounded-xl bg-surface-alt transition duration-300 hover:-translate-y-1 hover:shadow-raised'>
             <div className='relative h-[260px] w-full shrink-0 overflow-hidden rounded-t-xl'>
                 <Image
                     src={post.image.src}

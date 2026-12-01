@@ -1,5 +1,5 @@
 import { Container } from '@/components/layout/container';
-import { Reveal } from '@/components/motion';
+import { Reveal, stagger } from '@/components/motion';
 import { Heading, Text } from '@/components/shared/typography';
 import { blogIntro, blogPosts } from '@/content/blog';
 
@@ -20,22 +20,24 @@ export function LatestInsightsSection() {
                             {blogIntro.title}
                         </Heading>
                     </Reveal>
-                    <Reveal animation='fadeInRight' className='lg:flex-1 lg:p-2.5'>
+                    <Reveal animation='fadeInRight' delay={stagger(1)} className='lg:flex-1 lg:p-2.5'>
                         <Text variant='lead' className='lg:mt-4 lg:w-[89%]'>
                             {blogIntro.description}
                         </Text>
                     </Reveal>
                 </div>
-                <Reveal className='p-3'>
+                <div className='p-3'>
                     <ul className='grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3'>
-                        {blogPosts.map((post) => (
-                            <li key={post.href}>
+                        {blogPosts.map((post, index) => (
+                            <Reveal key={post.href} as='li' delay={stagger(index, 3)}>
                                 <BlogCard post={post} />
-                            </li>
+                            </Reveal>
                         ))}
                     </ul>
-                    <BlogPagination />
-                </Reveal>
+                    <Reveal animation='fadeIn'>
+                        <BlogPagination />
+                    </Reveal>
+                </div>
             </Container>
         </section>
     );
