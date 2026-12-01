@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 
 import { Container } from '@/components/layout/container';
-import { Reveal } from '@/components/motion';
+import { Reveal, stagger } from '@/components/motion';
 import { Eyebrow, Heading } from '@/components/shared/typography';
 import { Button } from '@/components/ui/button';
 import { subjectAreas } from '@/content/home';
@@ -48,25 +48,34 @@ export function SubjectAreasSection() {
     return (
         <section className='bg-surface pt-10 pb-16 lg:pb-20'>
             <Container>
-                <Reveal animation='zoomIn' className='mx-auto max-w-[560px] text-center'>
-                    <Eyebrow>{subjectAreas.eyebrow}</Eyebrow>
-                    <Heading variant='h2-sm' tone='ink' className='mt-5'>
-                        {subjectAreas.title}
-                    </Heading>
-                    <p className='mx-auto mt-5 max-w-[530px] type-body-alt text-ink-muted'>{subjectAreas.intro}</p>
-                </Reveal>
-                <div className='mt-14 flex flex-col gap-10 lg:mt-[76px]'>
+                <div className='mx-auto max-w-[560px] text-center'>
+                    <Reveal>
+                        <Eyebrow>{subjectAreas.eyebrow}</Eyebrow>
+                    </Reveal>
+                    <Reveal delay={stagger(1)}>
+                        <Heading variant='h2-sm' tone='ink' className='mt-5'>
+                            {subjectAreas.title}
+                        </Heading>
+                    </Reveal>
+                    <Reveal
+                        as='p'
+                        delay={stagger(2)}
+                        className='mx-auto mt-5 max-w-[530px] type-body-alt text-ink-muted'>
+                        {subjectAreas.intro}
+                    </Reveal>
+                </div>
+                <Reveal animation='fadeIn' duration='slow' className='mt-14 flex flex-col gap-10 lg:mt-[76px]'>
                     {rowOne ? <MarqueeRow courses={rowOne} direction='left' /> : null}
                     {rowTwo ? <MarqueeRow courses={rowTwo} direction='right' /> : null}
-                </div>
-                <div className='mt-8 text-center'>
+                </Reveal>
+                <Reveal className='mt-8 text-center'>
                     <Button asChild size='cta'>
                         <Link href={subjectAreas.cta.href}>
                             {subjectAreas.cta.label}
                             <ArrowRight className='size-4' aria-hidden='true' />
                         </Link>
                     </Button>
-                </div>
+                </Reveal>
             </Container>
         </section>
     );

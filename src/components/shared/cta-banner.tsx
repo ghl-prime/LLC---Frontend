@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 
 import { Container, type ContainerSize } from '@/components/layout/container';
-import { Reveal } from '@/components/motion';
+import { Reveal, stagger } from '@/components/motion';
 import { Eyebrow, Heading } from '@/components/shared/typography';
 import { Button } from '@/components/ui/button';
 import { ctaBanner } from '@/content/shared';
@@ -21,23 +21,27 @@ export function CtaBanner({ containerSize = 'site' }: { containerSize?: Extract<
             <Container
                 size={containerSize}
                 className='relative flex min-h-[366px] flex-col md:flex-row md:items-stretch'>
-                <Reveal
-                    animation='fadeInLeft'
-                    className='flex flex-col items-start justify-center py-12 md:w-1/2 md:pl-2.5'>
-                    <Eyebrow as='span' size='sm'>
-                        {ctaBanner.eyebrow}
-                    </Eyebrow>
-                    <Heading variant='h2' tone='ink' className='mt-1 lg:leading-[56.1px]'>
-                        {ctaBanner.titleLight} <span className='text-navy'>{ctaBanner.titleBold}</span>
-                    </Heading>
-                    <Button asChild size='cta' className='mt-6 h-[54px] shadow-raised'>
-                        <Link href={ctaBanner.cta.href}>
-                            {ctaBanner.cta.label}
-                            <ArrowRight className='size-4' aria-hidden='true' />
-                        </Link>
-                    </Button>
-                </Reveal>
-                <Reveal animation='zoomIn' className='relative min-h-[260px] md:w-1/2'>
+                <div className='flex flex-col items-start justify-center py-12 md:w-1/2 md:pl-2.5'>
+                    <Reveal>
+                        <Eyebrow as='span' size='sm'>
+                            {ctaBanner.eyebrow}
+                        </Eyebrow>
+                    </Reveal>
+                    <Reveal delay={stagger(1)}>
+                        <Heading variant='h2' tone='ink' className='mt-1 lg:leading-[56.1px]'>
+                            {ctaBanner.titleLight} <span className='text-navy'>{ctaBanner.titleBold}</span>
+                        </Heading>
+                    </Reveal>
+                    <Reveal delay={stagger(2)} className='mt-6'>
+                        <Button asChild size='cta' className='h-[54px] shadow-raised'>
+                            <Link href={ctaBanner.cta.href}>
+                                {ctaBanner.cta.label}
+                                <ArrowRight className='size-4' aria-hidden='true' />
+                            </Link>
+                        </Button>
+                    </Reveal>
+                </div>
+                <Reveal distance={40} delay={stagger(1)} className='relative min-h-[260px] md:w-1/2'>
                     <Image
                         src={ctaBanner.photo.src}
                         alt={ctaBanner.photo.alt}

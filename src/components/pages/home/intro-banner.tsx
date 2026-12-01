@@ -6,12 +6,14 @@ import { homeIntroHeadline } from '@/content/home';
 /** Page H1 under the video — SF Pro 36/50.4 600, navy, centred. */
 export function IntroBanner() {
     return (
-        <Reveal as='section' animation='zoomIn' className='bg-surface pt-10 pb-12 lg:pb-[100px]'>
+        <section className='bg-surface pt-10 pb-12 lg:pb-[100px]'>
             <Container>
+                <Reveal>
                 <Heading as='h1' variant='display' tone='navy' className='mx-auto max-w-[1110px] text-center'>
                     {homeIntroHeadline}
                 </Heading>
+                </Reveal>
             </Container>
-        </Reveal>
+        </section>
     );
 }

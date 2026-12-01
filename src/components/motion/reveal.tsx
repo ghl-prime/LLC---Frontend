@@ -4,7 +4,14 @@ import { type ReactNode, useRef } from 'react';
 
 import { m, useInView, useReducedMotion } from 'framer-motion';
 
-import { ENTRANCE_DURATION, type EntranceAnimation, type EntranceSpeed, entranceKeyframes } from './entrance';
+import {
+    ENTRANCE_DISTANCE,
+    ENTRANCE_DURATION,
+    ENTRANCE_VIEWPORT,
+    type EntranceAnimation,
+    type EntranceSpeed,
+    entranceKeyframes
+} from './entrance';
 
 const TAGS = {
     div: m.div,
@@ -24,12 +31,14 @@ export type RevealTag = keyof typeof TAGS;
 
 export interface RevealProps {
     children?: ReactNode;
-    /** Elementor animation name (default `fadeInUp`). */
+    /** Entrance preset (default `fadeInUp`). */
     animation?: EntranceAnimation;
-    /** Seconds before the animation starts once in view (Elementor `animation_delay` / 1000). */
+    /** Seconds before the animation starts once in view — use `stagger(index)` for groups. */
     delay?: number;
-    /** Elementor speed preset, or an explicit duration in seconds. */
+    /** Speed preset, or an explicit duration in seconds. */
     duration?: EntranceSpeed | number;
+    /** Travel in px for the directional presets (default 32). */
+    distance?: number;
     /** Element rendered (default `div`) — lets the wrapper *be* the existing element instead of adding DOM. */
     as?: RevealTag;
     className?: string;
@@ -37,23 +46,24 @@ export interface RevealProps {
 }
 
 /**
- * Elementor-style entrance on scroll into view (once). Children stay server-rendered; before the reveal the element
- * is only `opacity: 0` (no transform), so layout never shifts. Reduced motion → shown immediately.
+ * Entrance on scroll into view (once). Children stay server-rendered; before the reveal the element is only
+ * `opacity: 0` (no transform), so layout never shifts. Reduced motion → shown immediately in its final state.
  */
 export function Reveal({
     children,
     animation = 'fadeInUp',
     delay = 0,
     duration = 'normal',
+    distance = ENTRANCE_DISTANCE,
     as = 'div',
     className,
     id
 }: RevealProps) {
     const ref = useRef<HTMLElement | null>(null);
-    const inView = useInView(ref, { once: true });
+    const inView = useInView(ref, { once: true, ...ENTRANCE_VIEWPORT });
     const reduceMotion = useReducedMotion();
     const seconds = typeof duration === 'number' ? duration : ENTRANCE_DURATION[duration];
-    const { target, transition } = entranceKeyframes(animation, seconds, delay);
+    const { target, transition } = entranceKeyframes(animation, seconds, delay, distance);
     const Component = TAGS[as];
 
     return (

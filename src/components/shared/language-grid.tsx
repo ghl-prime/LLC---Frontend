@@ -1,7 +1,7 @@
 import Image from 'next/image';
 
 import { Container } from '@/components/layout/container';
-import { Reveal } from '@/components/motion';
+import { Reveal, stagger } from '@/components/motion';
 import { Heading } from '@/components/shared/typography';
 import { languages, languagesTitle } from '@/content/languages';
 import type { Language } from '@/types';
@@ -34,10 +34,10 @@ function LanguagePill({ language }: { language: Language }) {
 export function LanguagePillsGrid({ items = languages }: { items?: ReadonlyArray<Language> }) {
     return (
         <ul className='mx-auto flex max-w-[1146px] flex-wrap justify-center gap-x-4 gap-y-5 lg:grid lg:grid-cols-6 lg:gap-x-0 lg:pl-2.5 lg:[&>li:nth-child(13)]:col-start-2'>
-            {items.map((language) => (
-                <li key={language.name}>
+            {items.map((language, index) => (
+                <Reveal key={language.name} as='li' distance={24} delay={stagger(index, 6, 0.05)}>
                     <LanguagePill language={language} />
-                </li>
+                </Reveal>
             ))}
         </ul>
     );
@@ -53,9 +53,7 @@ export function LanguagesSection() {
                         {languagesTitle}
                     </Heading>
                 </Reveal>
-                <Reveal>
-                    <LanguagePillsGrid />
-                </Reveal>
+                <LanguagePillsGrid />
             </Container>
         </section>
     );

@@ -13,7 +13,7 @@ interface PageHeroProps {
     /** Add a navy tint — only for photos that are not already tinted like the live banners. */
     tint?: boolean;
     position?: 'center' | 'top';
-    /** Live sub-pages zoom the banner title in (Elementor `zoomIn`); opt-in per page. */
+    /** Live sub-pages fade the banner title up; opt-in per page. */
     animateTitle?: boolean;
     className?: string;
 }
@@ -52,7 +52,7 @@ export function PageHero({
             />
             {tint ? <div className='absolute inset-0 bg-navy/55' aria-hidden='true' /> : null}
             <div className='relative mx-auto w-full max-w-site px-5'>
-                {animateTitle ? <Reveal animation='zoomIn'>{heading}</Reveal> : heading}
+                {animateTitle ? <Reveal distance={24}>{heading}</Reveal> : heading}
             </div>
         </section>
     );

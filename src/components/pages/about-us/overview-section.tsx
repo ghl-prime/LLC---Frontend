@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 import { Container } from '@/components/layout/container';
-import { Reveal } from '@/components/motion';
+import { Reveal, stagger } from '@/components/motion';
 import { IconImage } from '@/components/shared/icon-image';
 import { Eyebrow, Heading, Text } from '@/components/shared/typography';
 import { type MatrixTile, aboutOverview } from '@/content/about-us';
@@ -64,19 +64,25 @@ export function OverviewSection() {
         <section className='bg-surface py-16 lg:py-20'>
             <Container className='grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,512px)_minmax(0,525px)] lg:justify-between lg:gap-8 lg:pr-[30px]'>
                 {/* 2×2 feature matrix */}
-                <Reveal animation='fadeInLeft' className='grid grid-cols-1 overflow-hidden rounded-lg sm:grid-cols-2'>
-                    {aboutOverview.matrix.map((tile) => (
-                        <MatrixCard key={tile.title} tile={tile} />
+                <div className='grid grid-cols-1 overflow-hidden rounded-lg sm:grid-cols-2'>
+                    {aboutOverview.matrix.map((tile, index) => (
+                        <Reveal key={tile.title} animation='fadeIn' delay={stagger(index)} className='grid'>
+                            <MatrixCard tile={tile} />
+                        </Reveal>
                     ))}
-                </Reveal>
+                </div>
 
                 {/* Overview copy */}
-                <Reveal animation='fadeInRight' className='lg:pt-2.5'>
-                    <Eyebrow>{aboutOverview.eyebrow}</Eyebrow>
-                    <Heading variant='h2' className='mt-1'>
-                        {aboutOverview.title}
-                    </Heading>
-                    <div className='mt-[33px] border-t border-footer-text pt-8'>
+                <div className='lg:pt-2.5'>
+                    <Reveal>
+                        <Eyebrow>{aboutOverview.eyebrow}</Eyebrow>
+                    </Reveal>
+                    <Reveal delay={stagger(1)}>
+                        <Heading variant='h2' className='mt-1'>
+                            {aboutOverview.title}
+                        </Heading>
+                    </Reveal>
+                    <Reveal delay={stagger(2)} className='mt-[33px] border-t border-footer-text pt-8'>
                         <Text>
                             {paragraphs.firstBefore}
                             <Link href={paragraphs.firstHighlight.href} className='text-link hover:underline'>
@@ -86,8 +92,10 @@ export function OverviewSection() {
                             <br />
                             {paragraphs.second}
                         </Text>
-                    </div>
-                    <div className='mt-10 flex flex-col items-start gap-4 sm:mt-[52px] sm:flex-row sm:gap-6'>
+                    </Reveal>
+                    <Reveal
+                        delay={stagger(3)}
+                        className='mt-10 flex flex-col items-start gap-4 sm:mt-[52px] sm:flex-row sm:gap-6'>
                         <IconImage src={aboutOverview.supportIcon} size={94} className='size-16 sm:size-[94px]' />
                         <div className='flex min-w-0 flex-col pt-px'>
                             <span className='type-lead-md leading-[23.4px] font-medium text-ink-muted'>
@@ -99,8 +107,8 @@ export function OverviewSection() {
                                 {siteConfig.email}
                             </a>
                         </div>
-                    </div>
-                </Reveal>
+                    </Reveal>
+                </div>
             </Container>
         </section>
     );

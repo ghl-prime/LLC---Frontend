@@ -1,7 +1,7 @@
 import Image from 'next/image';
 
 import { Container } from '@/components/layout/container';
-import { Reveal } from '@/components/motion';
+import { Reveal, stagger } from '@/components/motion';
 import { Eyebrow, Heading, Text } from '@/components/shared/typography';
 import { aboutStats, missionVision } from '@/content/about-us';
 
@@ -12,13 +12,17 @@ export function MissionVisionSection() {
         <section className='bg-surface py-16 lg:py-[90px]'>
             <Container>
                 <div className='grid grid-cols-1 items-start gap-10 lg:grid-cols-2 lg:gap-[46px]'>
-                    <Reveal animation='fadeInLeft' className='lg:pl-2.5'>
-                        <Eyebrow>{missionVision.eyebrow}</Eyebrow>
-                        <Heading variant='h2' tone='ink' className='mt-4 max-w-[376px]'>
-                            {missionVision.title}
-                        </Heading>
-                    </Reveal>
-                    <StatsRow stats={aboutStats} animation='fadeInRight' className='lg:mt-2.5 lg:ml-0.5' />
+                    <div className='lg:pl-2.5'>
+                        <Reveal>
+                            <Eyebrow>{missionVision.eyebrow}</Eyebrow>
+                        </Reveal>
+                        <Reveal delay={stagger(1)}>
+                            <Heading variant='h2' tone='ink' className='mt-4 max-w-[376px]'>
+                                {missionVision.title}
+                            </Heading>
+                        </Reveal>
+                    </div>
+                    <StatsRow stats={aboutStats} className='lg:mt-2.5 lg:ml-0.5' />
                 </div>
 
                 <div className='mt-12 grid grid-cols-1 items-start gap-6 lg:mt-[55px] lg:grid-cols-2 lg:gap-[46px]'>
@@ -36,10 +40,11 @@ export function MissionVisionSection() {
                     </Reveal>
                     {/* Live offsets this column 12px to the right of the content edge. */}
                     <div className='flex flex-col gap-[25px] lg:relative lg:left-3 lg:mt-0.5'>
-                        {[missionVision.mission, missionVision.vision].map((block) => (
+                        {[missionVision.mission, missionVision.vision].map((block, index) => (
                             <Reveal
                                 key={block.title}
                                 animation='fadeInRight'
+                                delay={stagger(index + 1)}
                                 className='rounded-lg bg-surface-soft p-6'>
                                 <Heading as='h3' variant='h3'>
                                     {block.title}

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 
 import { Container } from '@/components/layout/container';
-import { Reveal } from '@/components/motion';
+import { Reveal, stagger } from '@/components/motion';
 import { Eyebrow, Heading, Text } from '@/components/shared/typography';
 import { Button } from '@/components/ui/button';
 import { careerOpportunity } from '@/content/about-us';
@@ -17,11 +17,16 @@ export function CareerOpportunitySection() {
                 <Reveal animation='fadeInLeft' className='p-2.5'>
                     <AboutVideo video={careerOpportunity.video} />
                 </Reveal>
-                <Reveal animation='fadeInRight' className='flex flex-col items-start'>
-                    <Eyebrow>{careerOpportunity.eyebrow}</Eyebrow>
-                    <Heading variant='h2' tone='ink' className='mt-2'>
-                        {careerOpportunity.title}
-                    </Heading>
+                <div className='flex flex-col items-start'>
+                    <Reveal animation='fadeInRight'>
+                        <Eyebrow>{careerOpportunity.eyebrow}</Eyebrow>
+                    </Reveal>
+                    <Reveal animation='fadeInRight' delay={stagger(1)}>
+                        <Heading variant='h2' tone='ink' className='mt-2'>
+                            {careerOpportunity.title}
+                        </Heading>
+                    </Reveal>
+                    <Reveal animation='fadeInRight' delay={stagger(2)}>
                     <Text variant='lead' className='mt-8 max-w-[501px] lg:mt-[60px]'>
                         {careerOpportunity.textBefore}
                         <Link href={careerOpportunity.link.href} className='text-link hover:underline'>
@@ -29,13 +34,16 @@ export function CareerOpportunitySection() {
                         </Link>
                         {careerOpportunity.textAfter}
                     </Text>
-                    <Button asChild size='cta' className='mt-8 lg:mt-[60px]'>
+                    </Reveal>
+                    <Reveal animation='fadeInRight' delay={stagger(3)} className='mt-8 lg:mt-[60px]'>
+                    <Button asChild size='cta'>
                         <Link href={careerOpportunity.cta.href}>
                             {careerOpportunity.cta.label}
                             <ArrowRight className='size-4' aria-hidden='true' />
                         </Link>
                     </Button>
-                </Reveal>
+                    </Reveal>
+                </div>
             </Container>
         </section>
     );

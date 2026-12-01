@@ -1,7 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 
 import { Container } from '@/components/layout/container';
-import { Reveal } from '@/components/motion';
+import { Reveal, stagger } from '@/components/motion';
 import { Heading } from '@/components/shared/typography';
 import { Button } from '@/components/ui/button';
 import { videoShorts } from '@/content/home';
@@ -18,11 +18,17 @@ export function VideoShortsSection() {
                             {videoShorts.title}
                         </Heading>
                     </Reveal>
-                    <p className='mt-4 type-body-alt text-ink-muted'>{videoShorts.description}</p>
+                    <Reveal as='p' delay={stagger(1)} className='mt-4 type-body-alt text-ink-muted'>
+                        {videoShorts.description}
+                    </Reveal>
                 </div>
                 <ul className='mt-11 grid grid-cols-1 gap-[15px] sm:grid-cols-2 lg:grid-cols-4'>
-                    {videoShorts.items.map((short) => (
-                        <li key={short.youtubeId} className='mx-auto aspect-[9/16] w-full max-w-[279px] bg-black'>
+                    {videoShorts.items.map((short, index) => (
+                        <Reveal
+                            key={short.youtubeId}
+                            as='li'
+                            delay={stagger(index, 4)}
+                            className='mx-auto aspect-[9/16] w-full max-w-[279px] bg-black'>
                             <iframe
                                 className='size-full'
                                 src={`https://www.youtube-nocookie.com/embed/${short.youtubeId}?controls=0&rel=0&playsinline=0&modestbranding=1`}
@@ -31,17 +37,17 @@ export function VideoShortsSection() {
                                 allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture'
                                 allowFullScreen
                             />
-                        </li>
+                        </Reveal>
                     ))}
                 </ul>
-                <div className='mt-8 text-center'>
+                <Reveal className='mt-8 text-center'>
                     <Button asChild size='cta'>
                         <a href={siteConfig.youtubeShorts} target='_blank' rel='noopener noreferrer'>
                             {videoShorts.cta.label}
                             <ArrowRight className='size-4' aria-hidden='true' />
                         </a>
                     </Button>
-                </div>
+                </Reveal>
             </Container>
         </section>
     );

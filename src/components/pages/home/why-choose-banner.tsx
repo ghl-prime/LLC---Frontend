@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 
 import { Container } from '@/components/layout/container';
-import { Reveal } from '@/components/motion';
+import { Reveal, stagger } from '@/components/motion';
 import { Heading } from '@/components/shared/typography';
 import { Button } from '@/components/ui/button';
 import { whyChooseBanner } from '@/content/home';
@@ -27,19 +27,21 @@ export function WhyChooseBanner() {
                         {whyChooseBanner.title}
                     </Heading>
                 </Reveal>
-                <Reveal as='p' className='mt-6 max-w-[1000px] type-lead-md text-white'>
+                <Reveal as='p' delay={stagger(1)} className='mt-6 max-w-[1000px] type-lead-md text-white'>
                     {whyChooseBanner.textBefore}
                     <Link href={whyChooseBanner.link.href} className='text-link hover:underline'>
                         {whyChooseBanner.link.label}
                     </Link>
                     {whyChooseBanner.textAfter}
                 </Reveal>
-                <Button asChild size='cta' variant='primaryOnDark' className='mt-12'>
+                <Reveal delay={stagger(2)} className='mt-12'>
+                <Button asChild size='cta' variant='primaryOnDark'>
                     <Link href={whyChooseBanner.cta.href}>
                         {whyChooseBanner.cta.label}
                         <ArrowRight className='size-4' aria-hidden='true' />
                     </Link>
                 </Button>
+                </Reveal>
             </Container>
         </section>
     );

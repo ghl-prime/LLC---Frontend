@@ -1,7 +1,7 @@
 import Image from 'next/image';
 
 import { Container } from '@/components/layout/container';
-import { CountUp, Reveal, rowEntrance } from '@/components/motion';
+import { CountUp, Reveal, stagger } from '@/components/motion';
 import { homeStats, homeStatsBackdrop } from '@/content/home';
 
 /** Navy-tinted photo band: SF Pro 24 label · Poppins 68 coral figure · SF Pro 16 caption. */
@@ -15,11 +15,11 @@ export function StatsBanner() {
                     {homeStats.map((stat, index) => (
                         <Reveal
                             key={stat.label}
-                            animation={rowEntrance(index, homeStats.length)}
+                            delay={stagger(index, homeStats.length)}
                             className='flex flex-col items-center'>
                             <dt className='max-w-[180px] type-lead-lg text-white'>{stat.label}</dt>
                             <dd className='mt-2 type-h1 text-coral tabular-nums'>
-                                <CountUp value={stat.value} />
+                                <CountUp value={stat.value} delay={stagger(index, homeStats.length) * 1000} />
                             </dd>
                             <dd className='mt-3 type-body text-surface-alt'>{stat.caption}</dd>
                         </Reveal>

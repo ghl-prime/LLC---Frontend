@@ -1,5 +1,5 @@
 import { Container } from '@/components/layout/container';
-import { Reveal } from '@/components/motion';
+import { Reveal, stagger } from '@/components/motion';
 import { Heading } from '@/components/shared/typography';
 import { lifeAtLlc } from '@/content/home';
 
@@ -15,11 +15,13 @@ export function LifeAtLlcSection() {
                             {lifeAtLlc.title}
                         </Heading>
                     </Reveal>
-                    <p className='mt-2 type-body-alt text-ink-muted'>{lifeAtLlc.description}</p>
+                    <Reveal as='p' delay={stagger(1)} className='mt-2 type-body-alt text-ink-muted'>
+                        {lifeAtLlc.description}
+                    </Reveal>
                 </div>
-                <div className='mt-11'>
+                <Reveal delay={stagger(2)} className='mt-11'>
                     <LifeCarousel photos={lifeAtLlc.photos} />
-                </div>
+                </Reveal>
             </Container>
         </section>
     );

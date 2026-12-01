@@ -4,9 +4,12 @@ import { useEffect, useLayoutEffect, useRef } from 'react';
 
 import { useInView, useReducedMotion } from 'framer-motion';
 
+import { ENTRANCE_VIEWPORT } from './entrance';
+import { tween } from './tween';
+
 const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
-interface ParsedValue {
+export interface ParsedValue {
     prefix: string;
     number: number;
     suffix: string;
@@ -15,7 +18,7 @@ interface ParsedValue {
 }
 
 /** Splits a display value such as `1,000+`, `98%` or `£2.5k` into prefix / number / suffix. */
-function parseValue(value: string): ParsedValue | null {
+export function parseValue(value: string): ParsedValue | null {
     const match = /^(\D*?)(\d[\d,]*(?:\.\d+)?)(.*)$/.exec(value);
     if (!match) return null;
     const [, prefix = '', digits = '0', suffix = ''] = match;
@@ -23,7 +26,8 @@ function parseValue(value: string): ParsedValue | null {
     return { prefix, number: Number(digits.replace(/,/g, '')), suffix, decimals, grouped: digits.includes(',') };
 }
 
-function format(parsed: ParsedValue, current: number): string {
+/** Formats `current` with the same prefix/suffix, decimals and thousands separators as the original value. */
+export function formatValue(parsed: ParsedValue, current: number): string {
     const number = current.toLocaleString('en-GB', {
         minimumFractionDigits: parsed.decimals,
         maximumFractionDigits: parsed.decimals,
@@ -32,58 +36,58 @@ function format(parsed: ParsedValue, current: number): string {
     return `${parsed.prefix}${number}${parsed.suffix}`;
 }
 
-/** jQuery "swing" easing — what Elementor's counter widget (jquery-numerator) uses. */
-const swing = (progress: number) => 0.5 - Math.cos(progress * Math.PI) / 2;
-
 interface CountUpProps {
     /** Final display value, e.g. `1,000+`; it is what the server renders. */
-    value: string;
-    /** Milliseconds (Elementor counter default 2000). */
+    value: string | number;
+    /** Milliseconds (default 1800). */
     duration?: number;
+    /** Milliseconds to wait after entering the view. */
+    delay?: number;
     className?: string;
 }
 
 /**
- * Elementor counter: counts from 0 to the value when scrolled into view, keeping its formatting. The final value is
- * server-rendered (SEO/no-JS); reduced motion keeps it static.
+ * Counts from 0 to the value when scrolled into view, keeping its formatting (`1,000+`, `98%`). The final value is
+ * server-rendered (SEO/no-JS) and exposed to assistive tech; reduced motion keeps it static. Pair with
+ * `tabular-nums` so the width doesn't jitter.
  */
-export function CountUp({ value, duration = 2000, className }: CountUpProps) {
+export function CountUp({ value, duration = 1800, delay = 0, className }: CountUpProps) {
+    const text = String(value);
     const ref = useRef<HTMLSpanElement>(null);
-    const inView = useInView(ref, { once: true });
+    const inView = useInView(ref, { once: true, ...ENTRANCE_VIEWPORT });
     const reduceMotion = useReducedMotion();
-    const parsed = parseValue(value);
 
-    // Before paint on hydration: show the starting value (Elementor renders 0 until the counter runs).
+    // Before paint on hydration: show the starting value.
     useIsomorphicLayoutEffect(() => {
-        if (!ref.current || !parsed || reduceMotion) return;
-        ref.current.textContent = format(parsed, 0);
-        // Only on mount — the count itself is driven by the in-view effect below.
+        const parsed = parseValue(text);
+        if (ref.current && parsed && !reduceMotion) ref.current.textContent = formatValue(parsed, 0);
+        // Mount only — the count itself is driven by the in-view effect below.
     }, []);
 
     useEffect(() => {
         const node = ref.current;
+        const parsed = parseValue(text);
         if (!node || !parsed) return;
         if (reduceMotion) {
-            node.textContent = value;
+            node.textContent = text;
             return;
         }
         if (!inView) return;
-        let frame = 0;
-        const start = performance.now();
-        const tick = (now: number) => {
-            const progress = Math.min((now - start) / duration, 1);
-            node.textContent = progress < 1 ? format(parsed, parsed.number * swing(progress)) : value;
-            if (progress < 1) frame = requestAnimationFrame(tick);
-        };
-        frame = requestAnimationFrame(tick);
-        return () => cancelAnimationFrame(frame);
-        // `parsed` is derived from `value`.
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [inView, reduceMotion, value, duration]);
+        return tween(
+            duration,
+            (eased) => {
+                node.textContent = eased < 1 ? formatValue(parsed, parsed.number * eased) : text;
+            },
+            delay
+        );
+    }, [inView, reduceMotion, text, duration, delay]);
 
     return (
-        <span ref={ref} className={className}>
-            {value}
+        <span className={className}>
+            <span className='sr-only'>{text}</span>
+            <span ref={ref} aria-hidden='true'>
+                {text}
+            </span>
         </span>
     );
 }

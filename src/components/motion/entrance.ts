@@ -1,9 +1,9 @@
 import type { Easing } from 'framer-motion';
 
 /**
- * Elementor entrance-animation presets, reproduced from Elementor's `animations.min.css`
- * (`@keyframes fadeInUp { from { opacity: 0; transform: translate3d(0, 100%, 0) } }` etc.).
- * Plain module (no 'use client') so server components can import the helpers below.
+ * Entrance presets: short travel, soft ease-out. Names follow the familiar Elementor vocabulary, but the motion is
+ * deliberately subtler (24–40px instead of 100%, ~0.7s). Plain module (no 'use client') so server components can
+ * import the helpers below.
  */
 export type EntranceAnimation =
     | 'fadeIn'
@@ -11,70 +11,62 @@ export type EntranceAnimation =
     | 'fadeInDown'
     | 'fadeInLeft'
     | 'fadeInRight'
+    /** Gentle scale-up from 96% — for compact blocks, never whole sections. */
     | 'zoomIn'
-    | 'slideInUp'
-    | 'slideInLeft'
-    | 'slideInRight';
+    /** Media: fade + settle from 104% to 100% (put it on the image inside an `overflow-hidden` frame). */
+    | 'imageReveal';
 
-/** Elementor `.animated` durations: `animated-fast` .75s, default 1.25s, `animated-slow` 2s. */
-export const ENTRANCE_DURATION = { fast: 0.75, normal: 1.25, slow: 2 } as const;
+/** Duration presets in seconds. */
+export const ENTRANCE_DURATION = { fast: 0.5, normal: 0.7, slow: 0.9 } as const;
 
 export type EntranceSpeed = keyof typeof ENTRANCE_DURATION;
 
-/** CSS `ease` — the timing function Elementor's keyframe animations run with. */
-export const CSS_EASE: Easing = [0.25, 0.1, 0.25, 1];
+/** Smooth "ease-out-quint"-like curve used by every entrance. */
+export const EASE_OUT: Easing = [0.22, 1, 0.36, 1];
 
-/** CSS `ease-in-out` (Elementor progress bars). */
-export const CSS_EASE_IN_OUT: Easing = [0.42, 0, 0.58, 1];
+/** Default travel distance in px for the directional presets. */
+export const ENTRANCE_DISTANCE = 32;
 
-/** Start transform of each preset; every preset ends at opacity 1 / no transform. */
-const FROM: Record<EntranceAnimation, { x?: string; y?: string; scale?: number; fade: boolean }> = {
-    fadeIn: { fade: true },
-    fadeInUp: { y: '100%', fade: true },
-    fadeInDown: { y: '-100%', fade: true },
-    fadeInLeft: { x: '-100%', fade: true },
-    fadeInRight: { x: '100%', fade: true },
-    zoomIn: { scale: 0.3, fade: true },
-    slideInUp: { y: '100%', fade: false },
-    slideInLeft: { x: '-100%', fade: false },
-    slideInRight: { x: '100%', fade: false }
-};
+/** Delay between siblings in a staggered group (seconds). */
+export const STAGGER_STEP = 0.09;
+
+/** In-view trigger: fires when ~20% is visible, slightly before the element reaches the bottom edge. */
+export const ENTRANCE_VIEWPORT = { amount: 0.2, margin: '0px 0px -10% 0px' } as const;
 
 /**
- * Keyframes + per-value transitions for one entrance. The start transform lives in the keyframes (not in the
- * pre-animation state) so the element keeps its real box until it is revealed — the in-view observer measures the
- * untransformed position, like Elementor's waypoint on an `elementor-invisible` element.
+ * Keyframes + transition for one entrance. The start offset lives in the keyframes (the pre-animation state is
+ * only `opacity: 0`), so the in-view observer measures the element's real, untransformed box.
  */
-export function entranceKeyframes(animation: EntranceAnimation, duration: number, delay: number) {
-    const from = FROM[animation];
-    const base = { duration, delay, ease: CSS_EASE };
-    const target: Record<string, Array<string | number>> = { opacity: from.fade ? [0, 1] : [1, 1] };
-    const transition: Record<string, typeof base & { times?: number[] }> = { opacity: base };
+export function entranceKeyframes(animation: EntranceAnimation, duration: number, delay: number, distance: number) {
+    const transition = { duration, delay, ease: EASE_OUT };
+    const target: Record<string, Array<string | number>> = { opacity: [0, 1] };
 
-    if (from.x !== undefined) {
-        target.x = [from.x, '0%'];
-        transition.x = base;
-    }
-    if (from.y !== undefined) {
-        target.y = [from.y, '0%'];
-        transition.y = base;
-    }
-    if (from.scale !== undefined) {
-        target.scale = [from.scale, 1];
-        transition.scale = base;
-        // zoomIn: `50% { opacity: 1 }` — the fade completes halfway through while the scale keeps easing.
-        transition.opacity = { ...base, duration: duration / 2 };
+    switch (animation) {
+        case 'fadeInUp':
+            target.y = [distance, 0];
+            break;
+        case 'fadeInDown':
+            target.y = [-distance, 0];
+            break;
+        case 'fadeInLeft':
+            target.x = [-distance, 0];
+            break;
+        case 'fadeInRight':
+            target.x = [distance, 0];
+            break;
+        case 'zoomIn':
+            target.scale = [0.96, 1];
+            break;
+        case 'imageReveal':
+            target.scale = [1.04, 1];
+            return { target, transition: { ...transition, duration: duration * 1.4 } };
+        case 'fadeIn':
+            break;
     }
     return { target, transition };
 }
 
-/**
- * Elementor card-row pattern used across the live site: first column slides in from the left, last column from
- * the right, the ones in between fade up.
- */
-export function rowEntrance(index: number, columns: number): EntranceAnimation {
-    const column = index % columns;
-    if (column === 0) return 'fadeInLeft';
-    if (column === columns - 1) return 'fadeInRight';
-    return 'fadeInUp';
+/** Stagger delay for the n-th item; pass `columns` so every grid row restarts from the left. */
+export function stagger(index: number, columns?: number, step: number = STAGGER_STEP): number {
+    return (columns ? index % columns : index) * step;
 }

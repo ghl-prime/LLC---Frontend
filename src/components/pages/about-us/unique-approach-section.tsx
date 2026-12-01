@@ -1,7 +1,7 @@
 import Image from 'next/image';
 
 import { Container } from '@/components/layout/container';
-import { Reveal, rowEntrance } from '@/components/motion';
+import { Reveal, stagger } from '@/components/motion';
 import { Eyebrow, Heading, Text } from '@/components/shared/typography';
 import { uniqueApproach } from '@/content/about-us';
 
@@ -10,13 +10,17 @@ export function UniqueApproachSection() {
         <section className='bg-surface py-16 lg:pt-[100px] lg:pb-[92px]'>
             <Container>
                 <div className='grid grid-cols-1 items-start gap-6 lg:grid-cols-2 lg:gap-[46px]'>
-                    <Reveal animation='fadeInLeft' className='lg:pl-5'>
-                        <Eyebrow>{uniqueApproach.eyebrow}</Eyebrow>
-                        <Heading variant='h2' tone='ink' className='mt-4 max-w-[493px]'>
-                            {uniqueApproach.title}
-                        </Heading>
-                    </Reveal>
-                    <Reveal animation='fadeInRight' className='lg:max-w-[545px] lg:pl-[21px]'>
+                    <div className='lg:pl-5'>
+                        <Reveal>
+                            <Eyebrow>{uniqueApproach.eyebrow}</Eyebrow>
+                        </Reveal>
+                        <Reveal delay={stagger(1)}>
+                            <Heading variant='h2' tone='ink' className='mt-4 max-w-[493px]'>
+                                {uniqueApproach.title}
+                            </Heading>
+                        </Reveal>
+                    </div>
+                    <Reveal delay={stagger(2)} className='lg:max-w-[545px] lg:pl-[21px]'>
                         <Text variant='lead' className='font-poppins'>
                             {uniqueApproach.description}
                         </Text>
@@ -27,7 +31,7 @@ export function UniqueApproachSection() {
                     {uniqueApproach.items.map((item, index) => (
                         <Reveal
                             key={item.title}
-                            animation={rowEntrance(index, uniqueApproach.items.length)}
+                            delay={stagger(index, uniqueApproach.items.length)}
                             className='rounded-lg bg-surface-soft p-6'>
                             <div className='flex h-[46px] items-start'>
                                 <Image
