@@ -1,6 +1,7 @@
 import Image from 'next/image';
 
 import { Container } from '@/components/layout/container';
+import { Reveal, stagger } from '@/components/motion';
 import { partnerSchools } from '@/content/medical-foundation';
 
 import { CenteredIntro } from './centered-intro';
@@ -18,8 +19,13 @@ export function PartnersSection() {
                     descriptionClassName='max-w-[710px]'
                 />
                 <ul className='mt-10 grid grid-cols-2 items-center justify-items-center gap-x-5 gap-y-10 sm:grid-cols-3 lg:grid-cols-[repeat(6,152px)] lg:justify-between lg:gap-y-[52px]'>
-                    {partnerSchools.logos.map((logo) => (
-                        <li key={logo.src} className='w-[152px]'>
+                    {partnerSchools.logos.map((logo, index) => (
+                        <Reveal
+                            key={logo.src}
+                            as='li'
+                            distance={24}
+                            delay={stagger(index, 6, 0.06)}
+                            className='w-[152px]'>
                             <Image
                                 src={logo.src}
                                 alt={logo.alt}
@@ -28,7 +34,7 @@ export function PartnersSection() {
                                 sizes='152px'
                                 className='h-auto w-full'
                             />
-                        </li>
+                        </Reveal>
                     ))}
                 </ul>
             </Container>

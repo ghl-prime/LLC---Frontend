@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 import { Container } from '@/components/layout/container';
+import { Reveal, stagger } from '@/components/motion';
 import { Heading, Text } from '@/components/shared/typography';
 import { Button } from '@/components/ui/button';
 import { applicationJourney } from '@/content/medical-foundation';
@@ -22,13 +23,19 @@ export function JourneySection() {
                 />
                 <div className='relative mt-[70px] lg:px-2.5'>
                     {/* Connector: badge centre of step 1 → badge centre of step 5 (5 × 212px columns, 20px gaps) */}
-                    <span
+                    <Reveal
+                        as='span'
+                        animation='fadeIn'
+                        duration='slow'
                         className='absolute top-[28px] right-[110px] left-[110px] hidden h-0.5 bg-navy lg:block'
-                        aria-hidden='true'
                     />
                     <ol className='relative grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-5 lg:gap-5'>
                         {applicationJourney.steps.map((step, index) => (
-                            <li key={step.title} className='flex flex-col items-center text-center'>
+                            <Reveal
+                                key={step.title}
+                                as='li'
+                                delay={stagger(index, applicationJourney.steps.length)}
+                                className='flex flex-col items-center text-center'>
                                 <Image
                                     src={step.badge}
                                     alt={`Step ${index + 1}`}
@@ -43,15 +50,15 @@ export function JourneySection() {
                                 <Text variant='small' className='mt-4'>
                                     {step.description}
                                 </Text>
-                            </li>
+                            </Reveal>
                         ))}
                     </ol>
                 </div>
-                <div className='mt-[50px] flex justify-center'>
+                <Reveal className='mt-[50px] flex justify-center'>
                     <Button asChild size='cta'>
                         <Link href={applicationJourney.cta.href}>{applicationJourney.cta.label}</Link>
                     </Button>
-                </div>
+                </Reveal>
             </Container>
         </section>
     );

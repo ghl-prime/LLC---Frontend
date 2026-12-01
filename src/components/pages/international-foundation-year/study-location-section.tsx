@@ -1,6 +1,7 @@
 import Image from 'next/image';
 
 import { Container } from '@/components/layout/container';
+import { Reveal, stagger } from '@/components/motion';
 import { IconImage } from '@/components/shared/icon-image';
 import { Heading, Text } from '@/components/shared/typography';
 import { ifyStudyLocation } from '@/content/international-foundation-year';
@@ -32,8 +33,9 @@ export function StudyLocationSection() {
                 />
                 <dl className='mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:mt-[34px] lg:grid-cols-4 lg:gap-0 lg:px-2.5'>
                     {facts.map((fact, index) => (
-                        <div
+                        <Reveal
                             key={fact.label}
+                            delay={stagger(index)}
                             className={cn(
                                 'flex flex-col items-center justify-center text-center lg:min-h-[130px]',
                                 index < facts.length - 1 && 'lg:border-r lg:border-white/50'
@@ -50,7 +52,7 @@ export function StudyLocationSection() {
                                     </Text>
                                 ) : null}
                             </dd>
-                        </div>
+                        </Reveal>
                     ))}
                 </dl>
             </Container>

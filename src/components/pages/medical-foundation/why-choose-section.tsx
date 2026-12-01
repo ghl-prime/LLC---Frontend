@@ -1,4 +1,5 @@
 import { Container } from '@/components/layout/container';
+import { Reveal, stagger } from '@/components/motion';
 import { IconImage } from '@/components/shared/icon-image';
 import { Text } from '@/components/shared/typography';
 import { whyChooseMedical } from '@/content/medical-foundation';
@@ -30,13 +31,15 @@ export function WhyChooseSection() {
                     description={whyChooseMedical.description}
                 />
                 <div className='mt-[50px] grid grid-cols-1 gap-5 md:grid-cols-2'>
-                    {whyChooseMedical.items.map((item) => (
-                        <WhyCard key={item.title} card={item} />
+                    {whyChooseMedical.items.map((item, index) => (
+                        <Reveal key={item.title} delay={stagger(index, 2)} className='grid'>
+                            <WhyCard card={item} />
+                        </Reveal>
                     ))}
                 </div>
-                <div className='mt-8'>
+                <Reveal className='mt-8'>
                     <WhyCard card={whyChooseMedical.highlight} navy />
-                </div>
+                </Reveal>
             </Container>
         </section>
     );

@@ -1,4 +1,5 @@
 import { Container } from '@/components/layout/container';
+import { Reveal, stagger } from '@/components/motion';
 import { IconImage } from '@/components/shared/icon-image';
 import { Heading, Text } from '@/components/shared/typography';
 import { progressionPathways } from '@/content/medical-foundation';
@@ -16,9 +17,11 @@ export function ProgressionSection() {
                     description={progressionPathways.description}
                 />
                 <ul className='mt-[60px] grid grid-cols-1 gap-[15px] md:grid-cols-2 lg:grid-cols-3 lg:px-2.5'>
-                    {progressionPathways.items.map((item) => (
-                        <li
+                    {progressionPathways.items.map((item, index) => (
+                        <Reveal
                             key={item.title}
+                            as='li'
+                            delay={stagger(index, 3)}
                             className='flex min-h-[126px] items-center gap-[25px] rounded-lg bg-surface p-6 shadow-[0_0_10px_0_color-mix(in_srgb,var(--color-navy)_8%,transparent)]'>
                             <IconImage src={item.iconSrc} size={42} />
                             <div className='self-start'>
@@ -27,7 +30,7 @@ export function ProgressionSection() {
                                 </Heading>
                                 <Text className='mt-[11px] leading-5'>{item.description}</Text>
                             </div>
-                        </li>
+                        </Reveal>
                     ))}
                 </ul>
             </Container>

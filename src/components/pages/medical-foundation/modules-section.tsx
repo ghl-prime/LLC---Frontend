@@ -1,4 +1,5 @@
 import { Container } from '@/components/layout/container';
+import { Reveal, stagger } from '@/components/motion';
 import { Heading, Text } from '@/components/shared/typography';
 import { coreModules } from '@/content/medical-foundation';
 import { cn } from '@/lib/utils';
@@ -20,8 +21,10 @@ export function ModulesSection() {
                 />
                 <ol className='mt-[68px] grid grid-cols-1 gap-5 md:grid-cols-2 lg:flex lg:flex-wrap lg:px-2.5'>
                     {coreModules.items.map((module, index) => (
-                        <li
+                        <Reveal
                             key={module.code}
+                            as='li'
+                            delay={stagger(index, 3)}
                             className={cn(
                                 'rounded-xl bg-surface p-6.5',
                                 WIDE_MODULES.has(index) ? 'lg:basis-[41%]' : 'lg:basis-[27%]'
@@ -33,7 +36,7 @@ export function ModulesSection() {
                                 {module.title}
                             </Heading>
                             <Text className='mt-[18px]'>{module.description}</Text>
-                        </li>
+                        </Reveal>
                     ))}
                 </ol>
             </Container>

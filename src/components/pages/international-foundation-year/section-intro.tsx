@@ -1,3 +1,4 @@
+import { Reveal, stagger } from '@/components/motion';
 import { Heading, Text } from '@/components/shared/typography';
 import { cn } from '@/lib/utils';
 
@@ -33,26 +34,34 @@ export function SectionIntro({
     return (
         <div className={cn(centered ? 'text-center' : 'grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-10', className)}>
             <div>
-                {eyebrow ? <IntroEyebrow>{eyebrow}</IntroEyebrow> : null}
-                <Heading
-                    variant={titleVariant}
-                    className={cn(onDark ? 'text-white' : 'text-navy-dark', titleClassName)}>
-                    {title}
-                </Heading>
+                {eyebrow ? (
+                    <Reveal>
+                        <IntroEyebrow>{eyebrow}</IntroEyebrow>
+                    </Reveal>
+                ) : null}
+                <Reveal delay={stagger(1)}>
+                    <Heading
+                        variant={titleVariant}
+                        className={cn(onDark ? 'text-white' : 'text-navy-dark', titleClassName)}>
+                        {title}
+                    </Heading>
+                </Reveal>
             </div>
             {description ? (
-                <Text
-                    variant='lead'
-                    tone={onDark ? 'inherit' : 'muted'}
-                    pretty
-                    className={cn(
-                        'lg:leading-[34px]',
-                        centered && 'mx-auto mt-[17px]',
-                        onDark && 'text-surface-strong',
-                        descriptionClassName
-                    )}>
-                    {description}
-                </Text>
+                <Reveal delay={stagger(2)}>
+                    <Text
+                        variant='lead'
+                        tone={onDark ? 'inherit' : 'muted'}
+                        pretty
+                        className={cn(
+                            'lg:leading-[34px]',
+                            centered && 'mx-auto mt-[17px]',
+                            onDark && 'text-surface-strong',
+                            descriptionClassName
+                        )}>
+                        {description}
+                    </Text>
+                </Reveal>
             ) : null}
         </div>
     );

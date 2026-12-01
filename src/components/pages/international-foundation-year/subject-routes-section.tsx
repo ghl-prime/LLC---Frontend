@@ -1,4 +1,5 @@
 import { Container } from '@/components/layout/container';
+import { Reveal, stagger } from '@/components/motion';
 import { Heading, Text } from '@/components/shared/typography';
 import { ifySubjectRoutes } from '@/content/international-foundation-year';
 import { cn } from '@/lib/utils';
@@ -27,8 +28,12 @@ export function SubjectRoutesSection() {
                 />
                 <div className='mt-12 lg:mt-[68px] lg:px-2.5'>
                     <ul className='grid grid-cols-1 gap-5 md:grid-cols-2'>
-                        {ifySubjectRoutes.coreModules.map((module) => (
-                            <li key={module.title} className='rounded-[14px] bg-navy-dark p-[26px]'>
+                        {ifySubjectRoutes.coreModules.map((module, index) => (
+                            <Reveal
+                                key={module.title}
+                                as='li'
+                                delay={stagger(index, 2)}
+                                className='rounded-[14px] bg-navy-dark p-[26px]'>
                                 <Text tone='coral' className='tracking-[0.5px] uppercase'>
                                     {module.label}
                                 </Text>
@@ -38,13 +43,15 @@ export function SubjectRoutesSection() {
                                 <Text tone='inherit' className='mt-[18px] leading-[24.8px] text-surface-strong'>
                                     {module.description}
                                 </Text>
-                            </li>
+                            </Reveal>
                         ))}
                     </ul>
                     <ul className='mt-5 grid grid-cols-2 gap-5 lg:mr-[15px] lg:grid-cols-7'>
                         {ifySubjectRoutes.subjectModules.map((module, index) => (
-                            <li
+                            <Reveal
                                 key={module.title}
+                                as='li'
+                                delay={stagger(index, 3, 0.07)}
                                 className={cn(
                                     'rounded-[14px] bg-surface p-[26px] lg:min-h-[121px]',
                                     isWide(index) ? 'lg:col-span-3' : 'lg:col-span-2'
@@ -55,7 +62,7 @@ export function SubjectRoutesSection() {
                                 <Heading as='h3' variant='h4' className='mt-[11px] leading-[25px] text-navy-dark'>
                                     {module.title}
                                 </Heading>
-                            </li>
+                            </Reveal>
                         ))}
                     </ul>
                 </div>

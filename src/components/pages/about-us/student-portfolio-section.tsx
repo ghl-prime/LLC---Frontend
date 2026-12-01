@@ -45,13 +45,13 @@ export function StudentPortfolioSection() {
                     <div className='p-2.5'>
                         <div className='relative aspect-[535/502] overflow-hidden rounded-lg'>
                             <Reveal animation='imageReveal' className='absolute inset-0'>
-                            <Image
-                                src={studentPortfolio.image.src}
-                                alt={studentPortfolio.image.alt}
-                                fill
-                                sizes='(min-width: 1024px) 535px, 100vw'
-                                className='object-cover'
-                            />
+                                <Image
+                                    src={studentPortfolio.image.src}
+                                    alt={studentPortfolio.image.alt}
+                                    fill
+                                    sizes='(min-width: 1024px) 535px, 100vw'
+                                    className='object-cover'
+                                />
                             </Reveal>
                         </div>
                     </div>

@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 import { Container } from '@/components/layout/container';
+import { Reveal, stagger } from '@/components/motion';
 import { Heading, Text } from '@/components/shared/typography';
 import { Button } from '@/components/ui/button';
 import { medicalHero } from '@/content/medical-foundation';
@@ -22,18 +23,26 @@ export function HeroSection() {
             <div className='absolute inset-0 bg-navy-dark/35' aria-hidden='true' />
             <Container className='relative pt-14 pb-[120px] md:py-[120px] lg:py-[150px]'>
                 <div className='max-w-[696px]'>
-                    <Text as='span' variant='body' tone='coral' className='block leading-none tracking-[0.5px]'>
-                        {medicalHero.eyebrow}
-                    </Text>
-                    <Heading as='h1' variant='hero' tone='white' className='mt-2.5'>
-                        {medicalHero.title}
-                    </Heading>
-                    <Text variant='lead' tone='white-muted' className='mt-[22px] lg:leading-[34px]'>
-                        {medicalHero.text}
-                    </Text>
-                    <Button asChild variant='primaryOnDark' size='cta' className='mt-[30px]'>
-                        <Link href={medicalHero.cta.href}>{medicalHero.cta.label}</Link>
-                    </Button>
+                    <Reveal distance={24}>
+                        <Text as='span' variant='body' tone='coral' className='block leading-none tracking-[0.5px]'>
+                            {medicalHero.eyebrow}
+                        </Text>
+                    </Reveal>
+                    <Reveal distance={24} delay={stagger(1)}>
+                        <Heading as='h1' variant='hero' tone='white' className='mt-2.5'>
+                            {medicalHero.title}
+                        </Heading>
+                    </Reveal>
+                    <Reveal distance={24} delay={stagger(2)}>
+                        <Text variant='lead' tone='white-muted' className='mt-[22px] lg:leading-[34px]'>
+                            {medicalHero.text}
+                        </Text>
+                    </Reveal>
+                    <Reveal distance={24} delay={stagger(3)} className='mt-[30px]'>
+                        <Button asChild variant='primaryOnDark' size='cta'>
+                            <Link href={medicalHero.cta.href}>{medicalHero.cta.label}</Link>
+                        </Button>
+                    </Reveal>
                 </div>
             </Container>
         </section>

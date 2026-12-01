@@ -1,4 +1,5 @@
 import { Container } from '@/components/layout/container';
+import { Reveal, stagger } from '@/components/motion';
 import { IconImage } from '@/components/shared/icon-image';
 import { studentExperience } from '@/content/medical-foundation';
 
@@ -15,17 +16,22 @@ export function StudentExperienceSection() {
                     description={studentExperience.description}
                 />
                 <div className='mt-[60px] grid grid-cols-1 gap-10 md:grid-cols-2 lg:gap-[68px] lg:px-2.5'>
-                    {studentExperience.columns.map((column) => (
+                    {studentExperience.columns.map((column, columnIndex) => (
                         <div key={column.title}>
-                            <h3 className='type-lead text-navy'>{column.title}</h3>
+                            <Reveal delay={stagger(columnIndex)}>
+                                <h3 className='type-lead text-navy'>{column.title}</h3>
+                            </Reveal>
                             <ul className='mt-[30px] flex flex-col gap-3'>
-                                {column.items.map((item) => (
-                                    <li
+                                {column.items.map((item, index) => (
+                                    <Reveal
                                         key={item}
+                                        as='li'
+                                        distance={20}
+                                        delay={stagger(columnIndex) + stagger(index, undefined, 0.05)}
                                         className='flex items-center gap-1 rounded-lg border border-line p-2.5 type-small text-ink'>
                                         <IconImage src={studentExperience.checkIcon} size={14} />
                                         {item}
-                                    </li>
+                                    </Reveal>
                                 ))}
                             </ul>
                         </div>

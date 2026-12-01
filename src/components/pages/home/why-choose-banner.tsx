@@ -35,12 +35,12 @@ export function WhyChooseBanner() {
                     {whyChooseBanner.textAfter}
                 </Reveal>
                 <Reveal delay={stagger(2)} className='mt-12'>
-                <Button asChild size='cta' variant='primaryOnDark'>
-                    <Link href={whyChooseBanner.cta.href}>
-                        {whyChooseBanner.cta.label}
-                        <ArrowRight className='size-4' aria-hidden='true' />
-                    </Link>
-                </Button>
+                    <Button asChild size='cta' variant='primaryOnDark'>
+                        <Link href={whyChooseBanner.cta.href}>
+                            {whyChooseBanner.cta.label}
+                            <ArrowRight className='size-4' aria-hidden='true' />
+                        </Link>
+                    </Button>
                 </Reveal>
             </Container>
         </section>

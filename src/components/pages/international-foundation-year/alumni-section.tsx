@@ -1,4 +1,5 @@
 import { Container } from '@/components/layout/container';
+import { Reveal, stagger } from '@/components/motion';
 import { IconImage } from '@/components/shared/icon-image';
 import { Button } from '@/components/ui/button';
 import { ifyAlumni } from '@/content/international-foundation-year';
@@ -15,12 +16,14 @@ export function AlumniSection() {
                     description={ifyAlumni.description}
                     descriptionClassName='max-w-[555px]'
                 />
-                <Button asChild size='cta' className='mt-[50px] gap-2.5 px-[30px]'>
-                    <a href={ifyAlumni.cta.href}>
-                        <IconImage src={ifyAlumni.phoneIconSrc} size={15} className='size-[15px]' />
-                        {ifyAlumni.cta.label}
-                    </a>
-                </Button>
+                <Reveal delay={stagger(2)} className='mt-[50px]'>
+                    <Button asChild size='cta' className='gap-2.5 px-[30px]'>
+                        <a href={ifyAlumni.cta.href}>
+                            <IconImage src={ifyAlumni.phoneIconSrc} size={15} className='size-[15px]' />
+                            {ifyAlumni.cta.label}
+                        </a>
+                    </Button>
+                </Reveal>
             </Container>
         </section>
     );

@@ -1,6 +1,7 @@
 import Image from 'next/image';
 
 import { Container } from '@/components/layout/container';
+import { Reveal, stagger } from '@/components/motion';
 import { IconImage } from '@/components/shared/icon-image';
 import { programmeFacts } from '@/content/medical-foundation';
 import { cn } from '@/lib/utils';
@@ -20,8 +21,9 @@ export function ProgrammeFactsStrip() {
             <Container className='relative py-16 lg:py-[134px]'>
                 <dl className='grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-0'>
                     {programmeFacts.items.map((fact, index) => (
-                        <div
+                        <Reveal
                             key={fact.label}
+                            delay={stagger(index)}
                             className={cn(
                                 'flex flex-col items-center py-[11px] text-center',
                                 index < programmeFacts.items.length - 1 && 'md:border-r md:border-white/70'
@@ -29,7 +31,7 @@ export function ProgrammeFactsStrip() {
                             <IconImage src={fact.iconSrc} size={25} className='opacity-85' />
                             <dt className='mt-[17px] type-body text-white/80'>{fact.label}</dt>
                             <dd className='mt-[11px] type-h3 text-coral'>{fact.value}</dd>
-                        </div>
+                        </Reveal>
                     ))}
                 </dl>
             </Container>

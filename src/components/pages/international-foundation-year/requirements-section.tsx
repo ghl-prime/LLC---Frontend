@@ -1,4 +1,5 @@
 import { Container } from '@/components/layout/container';
+import { Reveal, stagger } from '@/components/motion';
 import { IconImage } from '@/components/shared/icon-image';
 import { Heading } from '@/components/shared/typography';
 import { ifyRequirements } from '@/content/international-foundation-year';
@@ -18,8 +19,12 @@ export function RequirementsSection() {
                     className='lg:px-2.5'
                 />
                 <ul className='mt-10 grid grid-cols-1 gap-5 md:grid-cols-3 lg:mt-[50px]'>
-                    {ifyRequirements.groups.map((group) => (
-                        <li key={group.title} className='rounded-[14px] bg-surface p-[26px] lg:min-h-[300px]'>
+                    {ifyRequirements.groups.map((group, index) => (
+                        <Reveal
+                            key={group.title}
+                            as='li'
+                            delay={stagger(index, 3)}
+                            className='rounded-[14px] bg-surface p-[26px] lg:min-h-[300px]'>
                             <Heading
                                 as='h3'
                                 variant='h5'
@@ -38,7 +43,7 @@ export function RequirementsSection() {
                                     </li>
                                 ))}
                             </ul>
-                        </li>
+                        </Reveal>
                     ))}
                 </ul>
             </Container>

@@ -1,4 +1,5 @@
 import { Container } from '@/components/layout/container';
+import { Reveal, stagger } from '@/components/motion';
 import { IconImage } from '@/components/shared/icon-image';
 import { Heading } from '@/components/shared/typography';
 import { entryRequirements } from '@/content/medical-foundation';
@@ -16,8 +17,8 @@ export function RequirementsSection() {
                     description={entryRequirements.description}
                 />
                 <div className='mt-[50px] grid grid-cols-1 gap-5 md:grid-cols-3'>
-                    {entryRequirements.groups.map((group) => (
-                        <div key={group.title} className='rounded-xl bg-surface p-6.5'>
+                    {entryRequirements.groups.map((group, index) => (
+                        <Reveal key={group.title} delay={stagger(index, 3)} className='rounded-xl bg-surface p-6.5'>
                             <Heading as='h3' variant='h5' className='font-extrabold'>
                                 {group.title}
                             </Heading>
@@ -29,7 +30,7 @@ export function RequirementsSection() {
                                     </li>
                                 ))}
                             </ul>
-                        </div>
+                        </Reveal>
                     ))}
                 </div>
             </Container>

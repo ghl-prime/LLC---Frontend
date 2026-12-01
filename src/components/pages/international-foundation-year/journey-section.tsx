@@ -1,6 +1,7 @@
 import Image from 'next/image';
 
 import { Container } from '@/components/layout/container';
+import { Reveal, stagger } from '@/components/motion';
 import { Text } from '@/components/shared/typography';
 import { Button } from '@/components/ui/button';
 import { ifyJourney } from '@/content/international-foundation-year';
@@ -20,22 +21,30 @@ export function JourneySection() {
                     descriptionClassName='max-w-[500px]'
                 />
                 <ol className='relative mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:mt-[70px] lg:grid-cols-4 lg:gap-0'>
-                    <span
+                    <Reveal
+                        as='span'
+                        animation='fadeIn'
+                        duration='slow'
                         className='absolute top-7 right-[12.5%] left-[12.5%] hidden h-0.5 bg-navy lg:block'
-                        aria-hidden='true'
                     />
                     {ifyJourney.steps.map((step, index) => (
-                        <li key={step.text} className='relative flex flex-col items-center'>
+                        <Reveal
+                            key={step.text}
+                            as='li'
+                            delay={stagger(index, ifyJourney.steps.length)}
+                            className='relative flex flex-col items-center'>
                             <Image src={step.imageSrc} alt={`Step ${index + 1}`} width={58} height={58} />
                             <Text variant='small' className='mt-2.5 max-w-[270px] leading-[21px]'>
                                 {step.text}
                             </Text>
-                        </li>
+                        </Reveal>
                     ))}
                 </ol>
-                <Button asChild size='cta' className='mt-12 px-[30px]'>
-                    <a href={ifyJourney.cta.href}>{ifyJourney.cta.label}</a>
-                </Button>
+                <Reveal className='mt-12'>
+                    <Button asChild size='cta' className='px-[30px]'>
+                        <a href={ifyJourney.cta.href}>{ifyJourney.cta.label}</a>
+                    </Button>
+                </Reveal>
             </Container>
         </section>
     );

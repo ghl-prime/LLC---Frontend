@@ -27,21 +27,21 @@ export function CareerOpportunitySection() {
                         </Heading>
                     </Reveal>
                     <Reveal animation='fadeInRight' delay={stagger(2)}>
-                    <Text variant='lead' className='mt-8 max-w-[501px] lg:mt-[60px]'>
-                        {careerOpportunity.textBefore}
-                        <Link href={careerOpportunity.link.href} className='text-link hover:underline'>
-                            {careerOpportunity.link.label}
-                        </Link>
-                        {careerOpportunity.textAfter}
-                    </Text>
+                        <Text variant='lead' className='mt-8 max-w-[501px] lg:mt-[60px]'>
+                            {careerOpportunity.textBefore}
+                            <Link href={careerOpportunity.link.href} className='text-link hover:underline'>
+                                {careerOpportunity.link.label}
+                            </Link>
+                            {careerOpportunity.textAfter}
+                        </Text>
                     </Reveal>
                     <Reveal animation='fadeInRight' delay={stagger(3)} className='mt-8 lg:mt-[60px]'>
-                    <Button asChild size='cta'>
-                        <Link href={careerOpportunity.cta.href}>
-                            {careerOpportunity.cta.label}
-                            <ArrowRight className='size-4' aria-hidden='true' />
-                        </Link>
-                    </Button>
+                        <Button asChild size='cta'>
+                            <Link href={careerOpportunity.cta.href}>
+                                {careerOpportunity.cta.label}
+                                <ArrowRight className='size-4' aria-hidden='true' />
+                            </Link>
+                        </Button>
                     </Reveal>
                 </div>
             </Container>
