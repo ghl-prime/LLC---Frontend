@@ -2,7 +2,8 @@ import { Container } from '@/components/layout/container';
 import { Reveal, stagger } from '@/components/motion';
 import { IconImage } from '@/components/shared/icon-image';
 import { Text } from '@/components/shared/typography';
-import { whyChooseMedical } from '@/content/medical-foundation';
+import { whyChooseMedical as whyChooseMedicalFallback } from '@/content/medical-foundation';
+import { getPageSection } from '@/lib/api';
 import { cn } from '@/lib/utils';
 import type { IconCard } from '@/types';
 
@@ -21,7 +22,8 @@ function WhyCard({ card, navy = false }: { card: IconCard; navy?: boolean }) {
 }
 
 /** "Why Choose LLC": split intro, 2 × 2 white cards and a full-width navy highlight card. */
-export function WhyChooseSection() {
+export async function WhyChooseSection() {
+    const whyChooseMedical = await getPageSection('medical-foundation', 'whyChooseMedical', whyChooseMedicalFallback);
     return (
         <section className='bg-surface-review py-20 lg:pt-[120px] lg:pb-[110px]'>
             <Container>

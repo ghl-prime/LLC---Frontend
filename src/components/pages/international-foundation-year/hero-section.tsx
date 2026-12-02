@@ -1,15 +1,18 @@
 import Image from 'next/image';
+import Link from 'next/link';
 
 import { Container } from '@/components/layout/container';
 import { Reveal, stagger } from '@/components/motion';
 import { Heading, Text } from '@/components/shared/typography';
 import { Button } from '@/components/ui/button';
-import { ifyHero } from '@/content/international-foundation-year';
+import { ifyHero as ifyHeroFallback } from '@/content/international-foundation-year';
+import { getPageSection } from '@/lib/api';
 
 import { IntroEyebrow } from './section-intro';
 
 /** Live banner: photo under a 60% navy overlay with a left-aligned eyebrow, title, lead and "Apply now" button. */
-export function HeroSection() {
+export async function HeroSection() {
+    const ifyHero = await getPageSection('international-foundation-year', 'ifyHero', ifyHeroFallback);
     return (
         <section className='relative overflow-hidden bg-navy-dark'>
             <Image
@@ -38,7 +41,7 @@ export function HeroSection() {
                     </Reveal>
                     <Reveal distance={24} delay={stagger(3)} className='mt-[30px]'>
                         <Button asChild size='cta' className='px-[30px]'>
-                            <a href={ifyHero.cta.href}>{ifyHero.cta.label}</a>
+                            <Link href={ifyHero.cta.href}>{ifyHero.cta.label}</Link>
                         </Button>
                     </Reveal>
                 </div>

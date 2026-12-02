@@ -34,7 +34,9 @@ const twMerge = extendTailwindMerge<'typography'>({
                         'body-alt',
                         'lead-md',
                         'review',
-                        'hero'
+                        'hero',
+                        'hero-sm',
+                        'subtitle'
                     ]
                 }
             ]

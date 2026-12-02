@@ -4,10 +4,12 @@ import { Container } from '@/components/layout/container';
 import { Reveal, stagger } from '@/components/motion';
 import { IconImage } from '@/components/shared/icon-image';
 import { Eyebrow, Heading, Text } from '@/components/shared/typography';
-import { studyFlexibly } from '@/content/home';
+import { studyFlexibly as studyFlexiblyFallback } from '@/content/home';
+import { getPageSection } from '@/lib/api';
 
 /** Subject list with flag bullets (left) and the LLC intro video with native controls (right). */
-export function StudyFlexiblySection() {
+export async function StudyFlexiblySection() {
+    const studyFlexibly = await getPageSection('home', 'studyFlexibly', studyFlexiblyFallback);
     return (
         <section className='bg-surface py-16 lg:py-20'>
             <Container className='grid grid-cols-1 gap-12 lg:grid-cols-[1fr_557px] lg:gap-[46px]'>

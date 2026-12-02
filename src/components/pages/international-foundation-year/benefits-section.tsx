@@ -2,12 +2,14 @@ import { Container } from '@/components/layout/container';
 import { Reveal, stagger } from '@/components/motion';
 import { IconImage } from '@/components/shared/icon-image';
 import { Heading, Text } from '@/components/shared/typography';
-import { ifyBenefits } from '@/content/international-foundation-year';
+import { ifyBenefits as ifyBenefitsFallback } from '@/content/international-foundation-year';
+import { getPageSection } from '@/lib/api';
 
 import { SectionIntro } from './section-intro';
 
 /** "Key benefits" – 2-column grid of bordered icon cards plus a full-width navy "98%" highlight card. */
-export function BenefitsSection() {
+export async function BenefitsSection() {
+    const ifyBenefits = await getPageSection('international-foundation-year', 'ifyBenefits', ifyBenefitsFallback);
     const { highlight } = ifyBenefits;
 
     return (

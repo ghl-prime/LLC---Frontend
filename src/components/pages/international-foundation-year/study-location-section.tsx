@@ -4,13 +4,19 @@ import { Container } from '@/components/layout/container';
 import { Reveal, stagger } from '@/components/motion';
 import { IconImage } from '@/components/shared/icon-image';
 import { Heading, Text } from '@/components/shared/typography';
-import { ifyStudyLocation } from '@/content/international-foundation-year';
+import { ifyStudyLocation as ifyStudyLocationFallback } from '@/content/international-foundation-year';
+import { getPageSection } from '@/lib/api';
 import { cn } from '@/lib/utils';
 
 import { SectionIntro } from './section-intro';
 
 /** "Where can you study?" – navy-tinted campus photo with four programme facts split by hairlines. */
-export function StudyLocationSection() {
+export async function StudyLocationSection() {
+    const ifyStudyLocation = await getPageSection(
+        'international-foundation-year',
+        'ifyStudyLocation',
+        ifyStudyLocationFallback
+    );
     const { facts } = ifyStudyLocation;
 
     return (

@@ -4,9 +4,11 @@ import { Container } from '@/components/layout/container';
 import { Reveal, stagger } from '@/components/motion';
 import { IconImage } from '@/components/shared/icon-image';
 import { Eyebrow, Heading, Text } from '@/components/shared/typography';
-import { studentPortfolio } from '@/content/about-us';
+import { studentPortfolio as studentPortfolioFallback } from '@/content/about-us';
+import { getPageSection } from '@/lib/api';
 
-export function StudentPortfolioSection() {
+export async function StudentPortfolioSection() {
+    const studentPortfolio = await getPageSection('about-us', 'studentPortfolio', studentPortfolioFallback);
     return (
         <section className='bg-surface py-16 lg:py-20'>
             <Container>

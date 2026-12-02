@@ -242,30 +242,71 @@ export const testimonials = {
     title: 'Read More Reviews on Google',
     summary: {
         name: 'London Language Club - LLC',
+        avatar: { src: '/images/home/reviews/llc-profile.webp', alt: 'London Language Club - LLC on Google' },
         writeReview: 'Write a review'
     },
     readMore: 'Read more',
+    /** Google reviews as shown by the live site's review widget. */
     reviews: [
         {
+            name: 'Mădălina Valentina Bodescu',
+            avatar: '/images/home/reviews/madalina-valentina-bodescu.webp',
+            date: '2026-10-30',
+            text: 'Thank you for your support'
+        },
+        {
+            name: 'Cîrciumaru Andreea',
+            avatar: '/images/home/reviews/circiumaru-andreea.webp',
+            date: '2026-10-03',
+            text: "I had an excellent experience with these wonderful people. Petruța is a truly special person; whenever I had questions, she was quick to respond and helped me with everything I needed ♥️. And I mustn't forget Sakina —I couldn't have done it without her help and patience . Thank you, and I highly recommend you!"
+        },
+        {
+            name: 'Luis De Sousa',
+            avatar: '/images/home/reviews/luis-de-sousa.webp',
+            date: '2026-10-03',
+            text: 'Petruta Botezatu, Great agent, using pre-assessments and creating multiple paths to work toward mastery, has helped myself to become confident learner who sees myself as capable of growth and change, creating pathways to personalized learning, and deeper growth. Also Sakina has supported through out the process.Highly recommended.'
+        },
+        {
             name: 'Aurelia Vasconcelos',
-            initial: 'A',
-            timeAgo: '2 months ago',
-            text: 'I had an excellent experience! I was so excited with my advisor Petruta she is very helpful during my admission.',
-            avatarTone: 'navy'
+            avatar: '/images/home/reviews/aurelia-vasconcelos.webp',
+            date: '2026-10-02',
+            text: 'I had an excellent experience I was so excited with my advisor Petruta she is very helpful during my admition proses she is attention to details outstanding she is always make sure document,step,requirements was correct and complete. I appreciate it mos was that she explained everything is clearly,patiently quiding me trough each stage so I always understood what was happening and what I need to do next. Her professionalism,kindness and dedition truly make a difference.i am very grateful for all her help,and I highly recommended anyone going through any university admissions proses. Thank you so much Petruita you’re so amazing advisor by Aurelia'
         },
         {
-            name: 'Iela Ionela',
-            initial: 'I',
-            timeAgo: '4 months ago',
-            text: "A dream come true, thanks entirely to Petruta's guidance, professionalism, trust, support and patience.",
-            avatarTone: 'coral'
+            name: 'Lela Ionela',
+            avatar: '/images/home/reviews/lela-ionela.webp',
+            date: '2026-09-25',
+            text: "A dream come true, thanks entirely to Petruta’s guidance—characterized by professionalism, trust, support, and flawless communication. I wouldn't miss the chance to give an outstanding recommendation. I highly recommend her services; it was a true pleasure to rely on her guidance for university enrollment! Thank you for all your support, Petruta!"
         },
         {
-            name: 'Gheorghe Vilsagi',
-            initial: 'G',
-            timeAgo: '5 months ago',
-            text: 'Very good helpful staff. I have got a lot of help. Nice clear staff. I recommend for everyone.',
-            avatarTone: 'navy'
+            name: 'Gheorghe Vilagi',
+            avatar: '/images/home/reviews/gheorghe-vilagi.webp',
+            date: '2026-09-25',
+            text: 'Very good helpfull stuff. I have get a lot of help. Nice clear stuff. I recommend for everyone. Thank you so much . Appreciated.'
+        },
+        {
+            name: 'Eugen anastasie',
+            avatar: '/images/home/reviews/eugen-anastasie.webp',
+            date: '2026-09-25',
+            text: ''
+        },
+        {
+            name: 'Rahimullah Saighani',
+            avatar: '/images/home/reviews/rahimullah-saighani.webp',
+            date: '2026-09-24',
+            text: 'LLC truly has an experienced and professional team, with excellent educational services and highly knowledgeable advisors'
+        },
+        {
+            name: 'Pathmasri Vimalendira',
+            avatar: '/images/home/reviews/pathmasri-vimalendira.webp',
+            date: '2026-09-23',
+            text: 'Overall experience was great, all credit to Sakina and Mahfuz. They were both extremely helpful and understanding throughout the process.'
+        },
+        {
+            name: 'Straus Herbert',
+            avatar: '/images/home/reviews/straus-herbert.webp',
+            date: '2026-09-23',
+            text: 'Most profesionall stuff i recommend you all'
         }
     ] satisfies Review[]
 } as const;

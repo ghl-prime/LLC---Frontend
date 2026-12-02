@@ -1,7 +1,8 @@
 import { Container } from '@/components/layout/container';
 import { Reveal, stagger } from '@/components/motion';
 import { Heading, Text } from '@/components/shared/typography';
-import { coreModules } from '@/content/medical-foundation';
+import { coreModules as coreModulesFallback } from '@/content/medical-foundation';
+import { getPageSection } from '@/lib/api';
 import { cn } from '@/lib/utils';
 
 import { CenteredIntro } from './centered-intro';
@@ -9,7 +10,8 @@ import { CenteredIntro } from './centered-intro';
 /** Live grid alternates wide (467px) and narrow (308px) cards: W N N / N W N / W. */
 const WIDE_MODULES = new Set([0, 4, 6]);
 
-export function ModulesSection() {
+export async function ModulesSection() {
+    const coreModules = await getPageSection('medical-foundation', 'coreModules', coreModulesFallback);
     return (
         <section className='bg-surface-alt py-20 lg:py-[120px]'>
             <Container>

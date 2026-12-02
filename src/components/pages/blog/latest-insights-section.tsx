@@ -1,13 +1,15 @@
 import { Container } from '@/components/layout/container';
 import { Reveal, stagger } from '@/components/motion';
 import { Heading, Text } from '@/components/shared/typography';
-import { blogIntro, blogPosts } from '@/content/blog';
+import { blogIntro as blogIntroFallback } from '@/content/blog';
+import { type BlogPage, getPageSection } from '@/lib/api';
 
 import { BlogCard } from './blog-card';
 import { BlogPagination } from './blog-pagination';
 
 /** "Our Blog / Latest Insights & Student Guides" split header, 3-column article grid and pagination. */
-export function LatestInsightsSection() {
+export async function LatestInsightsSection({ blogPage }: { blogPage: BlogPage }) {
+    const blogIntro = await getPageSection('blog', 'blogIntro', blogIntroFallback);
     return (
         <section className='bg-surface py-14 lg:py-20'>
             <Container>
@@ -28,14 +30,14 @@ export function LatestInsightsSection() {
                 </div>
                 <div className='p-3'>
                     <ul className='grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3'>
-                        {blogPosts.map((post, index) => (
+                        {blogPage.posts.map((post, index) => (
                             <Reveal key={post.href} as='li' delay={stagger(index, 3)}>
                                 <BlogCard post={post} />
                             </Reveal>
                         ))}
                     </ul>
                     <Reveal animation='fadeIn'>
-                        <BlogPagination />
+                        <BlogPagination links={blogPage.pagination} />
                     </Reveal>
                 </div>
             </Container>

@@ -4,7 +4,8 @@ import { Container } from '@/components/layout/container';
 import { Reveal, stagger } from '@/components/motion';
 import { IconImage } from '@/components/shared/icon-image';
 import { Eyebrow, Heading, Text } from '@/components/shared/typography';
-import { keyServices } from '@/content/home';
+import { keyServices as keyServicesFallback } from '@/content/home';
+import { getPageSection } from '@/lib/api';
 import type { IconCard } from '@/types';
 
 function ServiceCard({ item }: { item: IconCard }) {
@@ -31,7 +32,8 @@ function ServiceCard({ item }: { item: IconCard }) {
     );
 }
 
-export function KeyServicesSection() {
+export async function KeyServicesSection() {
+    const keyServices = await getPageSection('home', 'keyServices', keyServicesFallback);
     return (
         <section id='services' className='bg-surface pt-16 pb-16 lg:pt-[100px] lg:pb-20'>
             <Container>

@@ -1,4 +1,3 @@
-import { siteConfig } from '@/lib/site-config';
 import type { LinkAction, NavItem } from '@/types';
 
 /** Header navigation (order and labels verbatim from the export). */
@@ -40,10 +39,9 @@ export const footerContent = {
                 { label: 'Blog', href: '/blog' },
                 { label: 'Career', href: '/career' },
                 { label: 'Contact', href: '/contact' },
-                // Legal pages are not part of the export — linked to the live site's existing pages.
-                { label: 'Privacy Policy', href: `${siteConfig.url}/privacy-policy/`, external: true },
-                { label: 'Cookie Policy', href: `${siteConfig.url}/cookies-policy/`, external: true },
-                { label: 'Legal Disclaimer', href: `${siteConfig.url}/legal-disclaimer/`, external: true }
+                { label: 'Privacy Policy', href: '/privacy-policy' },
+                { label: 'Cookie Policy', href: '/cookies-policy' },
+                { label: 'Legal Disclaimer', href: '/legal-disclaimer' }
             ]
         }
     ] satisfies ReadonlyArray<{ title: string; items: ReadonlyArray<NavItem> }>,

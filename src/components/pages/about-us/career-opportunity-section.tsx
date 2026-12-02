@@ -6,11 +6,13 @@ import { Container } from '@/components/layout/container';
 import { Reveal, stagger } from '@/components/motion';
 import { Eyebrow, Heading, Text } from '@/components/shared/typography';
 import { Button } from '@/components/ui/button';
-import { careerOpportunity } from '@/content/about-us';
+import { careerOpportunity as careerOpportunityFallback } from '@/content/about-us';
+import { getPageSection } from '@/lib/api';
 
 import { AboutVideo } from './about-video';
 
-export function CareerOpportunitySection() {
+export async function CareerOpportunitySection() {
+    const careerOpportunity = await getPageSection('about-us', 'careerOpportunity', careerOpportunityFallback);
     return (
         <section className='bg-surface py-16 lg:pt-[110px] lg:pb-20'>
             <Container className='grid grid-cols-1 items-start gap-8 lg:grid-cols-2 lg:gap-[46px]'>

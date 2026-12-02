@@ -7,10 +7,12 @@ import { Container } from '@/components/layout/container';
 import { Reveal, stagger } from '@/components/motion';
 import { Eyebrow, Heading, Text } from '@/components/shared/typography';
 import { Button } from '@/components/ui/button';
-import { geographicCoverage } from '@/content/about-us';
+import { geographicCoverage as geographicCoverageFallback } from '@/content/about-us';
+import { getPageSection } from '@/lib/api';
 
 /** Two 580px halves: navy-tinted student photo with copy, and the map photo on a solid navy panel. */
-export function GeographicCoverageSection() {
+export async function GeographicCoverageSection() {
+    const geographicCoverage = await getPageSection('about-us', 'geographicCoverage', geographicCoverageFallback);
     return (
         <section className='bg-surface'>
             <Container className='grid grid-cols-1 lg:grid-cols-2'>

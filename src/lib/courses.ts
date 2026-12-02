@@ -48,9 +48,11 @@ export function coursePath(course: Pick<Course, 'slug'>): string {
  * Detail-page tabs: the live page's tabs when imported, otherwise a graceful About / Quick facts pair built from the
  * data we have (same headings as the live template).
  */
-export function getCourseTabs(course: Course): ReadonlyArray<CourseTab> {
+export function getCourseTabs(
+    course: Course,
+    labels: typeof courseDetailPage.fallbackTabs = courseDetailPage.fallbackTabs
+): ReadonlyArray<CourseTab> {
     if (course.tabs && course.tabs.length > 0) return course.tabs;
-    const labels = courseDetailPage.fallbackTabs;
     const about: CourseBlock[] = [{ type: 'heading', text: course.title }];
     if (course.description) about.push({ type: 'text', content: course.description });
     const tabs: CourseTab[] = [{ label: labels.about, sections: [about] }];

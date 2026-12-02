@@ -1,10 +1,18 @@
 import type { MetadataRoute } from 'next';
 
-import { absoluteUrl } from '@/lib/site-config';
+import { getSiteConfig } from '@/lib/api';
 
-export default function robots(): MetadataRoute.Robots {
+export default async function robots(): Promise<MetadataRoute.Robots> {
+    const site = await getSiteConfig();
     return {
-        rules: [{ userAgent: '*', allow: '/' }],
-        sitemap: absoluteUrl('/sitemap.xml')
+        // The admin dashboard and its auth screens live under these paths: keep them out of search.
+        rules: [
+            {
+                userAgent: '*',
+                allow: '/',
+                disallow: ['/dashboard', '/login', '/forgot-password', '/reset-password', '/api/']
+            }
+        ],
+        sitemap: new URL('/sitemap.xml', site.url).toString()
     };
 }

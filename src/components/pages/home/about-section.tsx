@@ -7,11 +7,12 @@ import { Container } from '@/components/layout/container';
 import { ProgressFill, Reveal, stagger } from '@/components/motion';
 import { Heading, Text } from '@/components/shared/typography';
 import { Button } from '@/components/ui/button';
-import { homeAbout } from '@/content/home';
+import { homeAbout as homeAboutFallback } from '@/content/home';
+import { getPageSection } from '@/lib/api';
 
 import { IconCard } from './icon-card';
 
-type ProgressValue = (typeof homeAbout.progress)[number]['value'];
+type ProgressValue = (typeof homeAboutFallback.progress)[number]['value'];
 
 /** Static width classes so Tailwind can see them at build time. */
 const PROGRESS_WIDTH: Record<ProgressValue, string> = {
@@ -20,7 +21,8 @@ const PROGRESS_WIDTH: Record<ProgressValue, string> = {
     98: 'w-[98%]'
 };
 
-export function AboutSection() {
+export async function AboutSection() {
+    const homeAbout = await getPageSection('home', 'homeAbout', homeAboutFallback);
     return (
         <section id='about' className='bg-surface pt-12 pb-16 lg:pt-[88px] lg:pb-[90px]'>
             <Container className='grid grid-cols-1 gap-12 lg:grid-cols-[547px_527px] lg:justify-between lg:gap-0 lg:pr-10 lg:pl-[30px]'>

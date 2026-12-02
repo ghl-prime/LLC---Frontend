@@ -8,6 +8,8 @@ const headingVariants = cva('', {
     variants: {
         variant: {
             hero: 'type-hero',
+            'hero-sm': 'type-hero-sm',
+            subtitle: 'type-subtitle',
             display: 'type-display',
             h1: 'type-h1',
             h2: 'type-h2',

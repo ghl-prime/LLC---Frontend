@@ -1,5 +1,24 @@
 import type { NextConfig } from 'next';
 
+type RemotePattern = NonNullable<NonNullable<NextConfig['images']>['remotePatterns']>[number];
+
+/** Host that serves the backend's `/uploads/...` files (media library, gallery, form attachments). */
+function apiUploadsPattern(): RemotePattern | undefined {
+    const api = process.env.API_URL ?? process.env.NEXT_PUBLIC_API_URL;
+    if (!api) return undefined;
+    try {
+        const url = new URL(api);
+        return {
+            protocol: url.protocol === 'https:' ? 'https' : 'http',
+            hostname: url.hostname,
+            port: url.port,
+            pathname: '/uploads/**'
+        };
+    } catch {
+        return undefined;
+    }
+}
+
 /**
  * Legacy static-export paths → App Router routes.
  * Covers both the exported screen file names and conventional `.html` page names.
@@ -28,7 +47,15 @@ const legacyHtmlRedirects: ReadonlyArray<{ source: string; destination: string }
 const nextConfig: NextConfig = {
     output: 'standalone',
     images: {
-        formats: ['image/avif', 'image/webp']
+        formats: ['image/avif', 'image/webp'],
+        remotePatterns: [
+            // Most imported blog posts still point at their original WordPress uploads.
+            { protocol: 'https', hostname: 'londonlanguageclub.co.uk', pathname: '/wp-content/uploads/**' },
+            { protocol: 'https', hostname: 'www.londonlanguageclub.co.uk', pathname: '/wp-content/uploads/**' },
+            ...(apiUploadsPattern() ? [apiUploadsPattern() as RemotePattern] : [])
+        ],
+        // The local API (localhost) is a private address; allow optimising its images in development only.
+        dangerouslyAllowLocalIP: process.env.NODE_ENV !== 'production'
     },
     async redirects() {
         return [

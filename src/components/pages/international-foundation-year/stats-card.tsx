@@ -1,10 +1,12 @@
 import { Container } from '@/components/layout/container';
 import { CountUp, Reveal, stagger } from '@/components/motion';
 import { IconImage } from '@/components/shared/icon-image';
-import { ifyStats } from '@/content/international-foundation-year';
+import { ifyStats as ifyStatsFallback } from '@/content/international-foundation-year';
+import { getPageSection } from '@/lib/api';
 
 /** White 4-stat card pulled up over the bottom of the hero (navy hairline along its bottom edge). */
-export function StatsCard() {
+export async function StatsCard() {
+    const ifyStats = await getPageSection('international-foundation-year', 'ifyStats', ifyStatsFallback);
     return (
         <section className='relative z-10'>
             <Container className='-mt-10 lg:-mt-[70px]'>

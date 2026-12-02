@@ -2,10 +2,16 @@ import { Container } from '@/components/layout/container';
 import { Reveal, stagger } from '@/components/motion';
 import { IconImage } from '@/components/shared/icon-image';
 import { Heading, Text } from '@/components/shared/typography';
-import { applicationSubmission } from '@/content/services';
+import { applicationSubmission as applicationSubmissionFallback } from '@/content/services';
+import { getPageSection } from '@/lib/api';
 
 /** Grey band: 568px square native video (left) beside the "Your Next Step" copy and a navy check list. */
-export function ApplicationSection() {
+export async function ApplicationSection() {
+    const applicationSubmission = await getPageSection(
+        'services',
+        'applicationSubmission',
+        applicationSubmissionFallback
+    );
     const { video } = applicationSubmission;
     return (
         <section className='bg-surface-alt py-16 lg:py-20'>

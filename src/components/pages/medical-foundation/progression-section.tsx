@@ -2,12 +2,18 @@ import { Container } from '@/components/layout/container';
 import { Reveal, stagger } from '@/components/motion';
 import { IconImage } from '@/components/shared/icon-image';
 import { Heading, Text } from '@/components/shared/typography';
-import { progressionPathways } from '@/content/medical-foundation';
+import { progressionPathways as progressionPathwaysFallback } from '@/content/medical-foundation';
+import { getPageSection } from '@/lib/api';
 
 import { SplitIntro } from './split-intro';
 
 /** "Progression Pathways": split intro and a 3 × 2 grid of icon cards (370 × 126). */
-export function ProgressionSection() {
+export async function ProgressionSection() {
+    const progressionPathways = await getPageSection(
+        'medical-foundation',
+        'progressionPathways',
+        progressionPathwaysFallback
+    );
     return (
         <section className='bg-surface-review py-20 lg:py-[110px]'>
             <Container>

@@ -3,10 +3,12 @@ import Image from 'next/image';
 import { Container } from '@/components/layout/container';
 import { Reveal, stagger } from '@/components/motion';
 import { Heading, Text } from '@/components/shared/typography';
-import { mockInterviews } from '@/content/services';
+import { mockInterviews as mockInterviewsFallback } from '@/content/services';
+import { getPageSection } from '@/lib/api';
 
 /** Centred header over three 400px photo cards, each with a 90% navy caption panel inset 20px from the bottom. */
-export function MockInterviewsSection() {
+export async function MockInterviewsSection() {
+    const mockInterviews = await getPageSection('services', 'mockInterviews', mockInterviewsFallback);
     return (
         <section className='bg-surface py-16 lg:py-20'>
             <Container>

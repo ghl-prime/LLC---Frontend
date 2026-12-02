@@ -1,5 +1,7 @@
 import { Container } from '@/components/layout/container';
 import { CourseContactAside } from '@/components/shared/course-contact-aside';
+import { courseDetailPage as courseDetailPageFallback } from '@/content/courses';
+import { getPageSection } from '@/lib/api';
 import { getCourseTabs } from '@/lib/courses';
 import type { Course } from '@/types';
 
@@ -11,8 +13,9 @@ import { CourseTabs } from './course-tabs';
  * Live course template body: 300px navy contact card on the left, tabbed course content (About, Quick facts,
  * Modules, …) and the "Interested in this course?" box on the right.
  */
-export function CourseBodySection({ course }: { course: Course }) {
-    const tabs = getCourseTabs(course);
+export async function CourseBodySection({ course }: { course: Course }) {
+    const detail = await getPageSection('course-detail', 'courseDetailPage', courseDetailPageFallback);
+    const tabs = getCourseTabs(course, detail.fallbackTabs);
     return (
         <section className='bg-surface py-10 lg:py-20'>
             <Container>

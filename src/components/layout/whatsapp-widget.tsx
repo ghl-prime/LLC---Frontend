@@ -1,14 +1,13 @@
 import { BrandGlyph } from '@/components/layout/social-icon';
-import { whatsAppLabels } from '@/content/navigation';
-import { siteConfig } from '@/lib/site-config';
+import { getNavigation, getSiteConfig } from '@/lib/api';
 
 /** Floating WhatsApp chat (live site: green label pill + 54px round WhatsApp button, bottom-right). */
-export function WhatsAppWidget() {
-    const label = whatsAppLabels.default;
+export async function WhatsAppWidget() {
+    const [site, { whatsAppLabel: label }] = await Promise.all([getSiteConfig(), getNavigation()]);
 
     return (
         <a
-            href={siteConfig.whatsapp.href}
+            href={site.whatsapp.href}
             target='_blank'
             rel='noopener noreferrer'
             aria-label={`${label} — chat with us on WhatsApp`}

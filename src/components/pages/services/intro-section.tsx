@@ -4,13 +4,15 @@ import { Container } from '@/components/layout/container';
 import { Reveal, stagger } from '@/components/motion';
 import { IconImage } from '@/components/shared/icon-image';
 import { Heading, Text } from '@/components/shared/typography';
-import { servicesIntro } from '@/content/services';
+import { servicesIntro as servicesIntroFallback } from '@/content/services';
+import { getPageSection } from '@/lib/api';
 
 /**
  * Centred navy page intro (SF Pro 36) above a 568px rounded photo beside the "UK Partnerships" copy column with two
  * icon features.
  */
-export function IntroSection() {
+export async function IntroSection() {
+    const servicesIntro = await getPageSection('services', 'servicesIntro', servicesIntroFallback);
     return (
         <section className='bg-surface pt-6 pb-16 lg:pt-[25px] lg:pb-20'>
             <Container>

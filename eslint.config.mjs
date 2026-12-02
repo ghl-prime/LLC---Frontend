@@ -15,6 +15,11 @@ const eslintConfig = defineConfig([
             'react/jsx-no-useless-fragment': 'error'
         }
     },
+    {
+        // Dashboard screens load data and sync form state from fetched records inside effects by design.
+        files: ['src/components/dashboard/**', 'src/lib/admin-api/**', 'src/app/(admin)/**'],
+        rules: { 'react-hooks/set-state-in-effect': 'off' }
+    },
     globalIgnores(['.next/**', 'out/**', 'build/**', 'next-env.d.ts', 'scripts/**'])
 ]);
 

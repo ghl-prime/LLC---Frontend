@@ -4,11 +4,21 @@ import { Container } from '@/components/layout/container';
 import { Reveal, stagger } from '@/components/motion';
 import { Heading } from '@/components/shared/typography';
 import { Button } from '@/components/ui/button';
-import { videoShorts } from '@/content/home';
-import { siteConfig } from '@/lib/site-config';
+import { videoShorts as videoShortsFallback } from '@/content/home';
+import { getPageSection, getSiteConfig, getVideoShorts } from '@/lib/api';
 
 /** Four embedded YouTube Shorts (279×496 at desktop), as on the live site. */
-export function VideoShortsSection() {
+export async function VideoShortsSection() {
+    const copyFallback = {
+        title: videoShortsFallback.title,
+        description: videoShortsFallback.description,
+        cta: videoShortsFallback.cta
+    };
+    const [videoShorts, items, site] = await Promise.all([
+        getPageSection('home', 'videoShorts', copyFallback),
+        getVideoShorts(),
+        getSiteConfig()
+    ]);
     return (
         <section className='bg-surface py-16 lg:pt-[90px] lg:pb-20'>
             <Container>
@@ -23,7 +33,7 @@ export function VideoShortsSection() {
                     </Reveal>
                 </div>
                 <ul className='mt-11 grid grid-cols-1 gap-[15px] sm:grid-cols-2 lg:grid-cols-4'>
-                    {videoShorts.items.map((short, index) => (
+                    {items.map((short, index) => (
                         <Reveal
                             key={short.youtubeId}
                             as='li'
@@ -42,7 +52,7 @@ export function VideoShortsSection() {
                 </ul>
                 <Reveal className='mt-8 text-center'>
                     <Button asChild size='cta'>
-                        <a href={siteConfig.youtubeShorts} target='_blank' rel='noopener noreferrer'>
+                        <a href={site.youtubeShorts} target='_blank' rel='noopener noreferrer'>
                             {videoShorts.cta.label}
                             <ArrowRight className='size-4' aria-hidden='true' />
                         </a>

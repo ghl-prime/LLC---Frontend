@@ -5,7 +5,8 @@ import { ArrowRight } from 'lucide-react';
 
 import { Container } from '@/components/layout/container';
 import { Reveal, stagger } from '@/components/motion';
-import { type ContactStripItem, contactStrip } from '@/content/services';
+import { type ContactStripItem, contactStrip as contactStripFallback } from '@/content/services';
+import { getPageSection } from '@/lib/api';
 import { cn } from '@/lib/utils';
 
 function StripLink({ item }: { item: ContactStripItem }) {
@@ -26,7 +27,8 @@ function StripLink({ item }: { item: ContactStripItem }) {
 }
 
 /** 439px navy-tinted photo band: three centred contact columns split by light hairlines. */
-export function ContactStrip() {
+export async function ContactStrip() {
+    const contactStrip = await getPageSection('services', 'contactStrip', contactStripFallback);
     return (
         <section className='relative flex items-center overflow-hidden bg-navy py-12 text-white lg:min-h-[439px] lg:py-0'>
             <Image

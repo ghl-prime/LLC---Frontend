@@ -8,8 +8,8 @@ import type { ImageAsset, LinkAction } from '@/types';
 const IMAGES = '/images/international-foundation-year';
 const ICONS = `${IMAGES}/icons`;
 
-/** The live "Apply now" buttons point at the application form, which has no route on our site yet. */
-const APPLY_HREF = 'https://londonlanguageclub.co.uk/international-foundation-year-application/';
+/** Both "Apply now" buttons open our application page (live: /international-foundation-year-application/). */
+const APPLY_HREF = '/international-foundation-year-application';
 
 export interface IfyIconText {
     iconSrc: string;

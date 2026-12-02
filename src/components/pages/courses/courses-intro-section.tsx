@@ -1,10 +1,11 @@
 import { Container } from '@/components/layout/container';
 import { Heading } from '@/components/shared/typography';
-import { coursesPage } from '@/content/courses';
+import { coursesPage as coursesPageFallback } from '@/content/courses';
+import { getPageSection } from '@/lib/api';
 
 /** Live intro band under the banner: coral eyebrow, two-line SF 34 heading, two centred grey lines. */
-export function CoursesIntroSection() {
-    const { intro } = coursesPage;
+export async function CoursesIntroSection() {
+    const { intro } = await getPageSection('courses', 'coursesPage', coursesPageFallback);
     const lines = intro.description.split(/(?<=\.)\s+/).map((line, index, all) =>
         // Live prints the first sentence without its full stop.
         index < all.length - 1 ? line.replace(/\.$/, '') : line

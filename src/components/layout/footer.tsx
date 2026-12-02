@@ -12,8 +12,7 @@ import {
     SocialIcon,
     WhatsAppSquareIcon
 } from '@/components/layout/social-icon';
-import { footerContent } from '@/content/navigation';
-import { siteConfig } from '@/lib/site-config';
+import { getNavigation, getSiteConfig } from '@/lib/api';
 
 const linkClasses = 'type-body leading-5 transition-colors duration-150';
 const contactClasses =
@@ -31,7 +30,8 @@ function ColumnHeading({ children }: { children: string }) {
 }
 
 /** Navy footer — brand column, Quick Links, Site Resources, Contact Us, full-width rule, legal line. */
-export function Footer() {
+export async function Footer() {
+    const [site, { footer: footerContent }] = await Promise.all([getSiteConfig(), getNavigation()]);
     return (
         <footer className='bg-navy pt-[70px] pb-16 text-footer-text'>
             <ChromeContainer>
@@ -45,7 +45,7 @@ export function Footer() {
                         <Link
                             href={footerContent.readMore.href}
                             className='mt-0.5 inline-flex w-fit items-center gap-1.5 type-small font-medium text-footer-text hover:text-white'>
-                            Read More
+                            {footerContent.readMore.label.replace(/\s*→\s*$/, '')}
                             <ArrowRight className='size-4' aria-hidden='true' />
                         </Link>
                         <p className='mt-14 mb-3.5 type-small text-footer-text'>{footerContent.socialHeading}</p>
@@ -53,7 +53,7 @@ export function Footer() {
                             {SOCIAL_ORDER.map((platform) => (
                                 <li key={platform}>
                                     <a
-                                        href={siteConfig.socials[platform]}
+                                        href={site.socials[platform]}
                                         target='_blank'
                                         rel='noopener noreferrer'
                                         aria-label={SOCIAL_LABELS[platform]}
@@ -64,7 +64,7 @@ export function Footer() {
                             ))}
                             <li>
                                 <a
-                                    href={siteConfig.googleReviews.url}
+                                    href={site.googleReviews.url}
                                     target='_blank'
                                     rel='noopener noreferrer'
                                     aria-label='Google reviews'
@@ -108,31 +108,31 @@ export function Footer() {
                         <ColumnHeading>{footerContent.contactTitle}</ColumnHeading>
                         <ul className='flex flex-col gap-3.5'>
                             <li>
-                                <a href={siteConfig.phone.href} className={contactClasses}>
+                                <a href={site.phone.href} className={contactClasses}>
                                     <Phone
                                         className='mt-1.5 size-3.5 shrink-0 fill-white stroke-0'
                                         aria-hidden='true'
                                     />
-                                    <span className='tabular-nums'>{siteConfig.phone.display}</span>
+                                    <span className='tabular-nums'>{site.phone.display}</span>
                                 </a>
                             </li>
                             <li>
                                 <a
-                                    href={siteConfig.whatsapp.href}
+                                    href={site.whatsapp.href}
                                     target='_blank'
                                     rel='noopener noreferrer'
                                     className={contactClasses}>
                                     <WhatsAppSquareIcon className='mt-1.5 size-3.5 shrink-0 text-white' />
-                                    <span className='tabular-nums'>{siteConfig.whatsapp.display}</span>
+                                    <span className='tabular-nums'>{site.whatsapp.display}</span>
                                 </a>
                             </li>
                             <li>
-                                <a href={`mailto:${siteConfig.email}`} className={contactClasses}>
+                                <a href={`mailto:${site.email}`} className={contactClasses}>
                                     <Mail
                                         className='mt-1.5 size-3.5 shrink-0 fill-white stroke-navy'
                                         aria-hidden='true'
                                     />
-                                    <span className='break-all'>{siteConfig.email}</span>
+                                    <span className='break-all'>{site.email}</span>
                                 </a>
                             </li>
                             <li>
@@ -141,7 +141,7 @@ export function Footer() {
                                         className='mt-1.5 size-3.5 shrink-0 fill-white stroke-navy'
                                         aria-hidden='true'
                                     />
-                                    <span>{siteConfig.address}</span>
+                                    <span>{site.address}</span>
                                 </address>
                             </li>
                         </ul>
@@ -153,8 +153,8 @@ export function Footer() {
                 <div className='flex flex-col gap-2 px-[15px] pt-3 sm:flex-row sm:items-start sm:justify-between'>
                     <p className='type-small text-footer-text'>{footerContent.copyright}</p>
                     <div className='flex flex-col gap-2 sm:items-end'>
-                        <p className='type-small text-footer-text'>{siteConfig.companyRegistration}</p>
-                        <p className='type-small text-footer-text'>{siteConfig.developer}</p>
+                        <p className='type-small text-footer-text'>{site.companyRegistration}</p>
+                        <p className='type-small text-footer-text'>{site.developer}</p>
                     </div>
                 </div>
             </ChromeContainer>

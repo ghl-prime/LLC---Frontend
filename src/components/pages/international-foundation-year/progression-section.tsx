@@ -1,11 +1,17 @@
 import { Container } from '@/components/layout/container';
 import { Reveal, stagger } from '@/components/motion';
-import { ifyProgression } from '@/content/international-foundation-year';
+import { ifyProgression as ifyProgressionFallback } from '@/content/international-foundation-year';
+import { getPageSection } from '@/lib/api';
 
 import { SectionIntro } from './section-intro';
 
 /** "University progression" – 3-column list of NCUK University Partners and the conditional disclaimer. */
-export function ProgressionSection() {
+export async function ProgressionSection() {
+    const ifyProgression = await getPageSection(
+        'international-foundation-year',
+        'ifyProgression',
+        ifyProgressionFallback
+    );
     return (
         <section className='bg-surface py-16 lg:py-[110px]'>
             <Container>

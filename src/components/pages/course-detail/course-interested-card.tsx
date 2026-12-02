@@ -2,13 +2,18 @@ import Link from 'next/link';
 
 import { Heading } from '@/components/shared/typography';
 import { Button } from '@/components/ui/button';
-import { courseDetailPage } from '@/content/courses';
+import { courseDetailPage as courseDetailPageFallback } from '@/content/courses';
+import { getPageSection } from '@/lib/api';
 
 import { CourseRichText } from './course-rich-text';
 
 /** Live grey "Interested in this course?" box under the tabs: Apply Now (coral) + Contact us (grey outline). */
-export function CourseInterestedCard() {
-    const { interested, applyCta, contactCta } = courseDetailPage;
+export async function CourseInterestedCard() {
+    const { interested, applyCta, contactCta } = await getPageSection(
+        'course-detail',
+        'courseDetailPage',
+        courseDetailPageFallback
+    );
     return (
         <div className='flex flex-col rounded-lg bg-surface-alt p-3'>
             <Heading variant='h2-sm' tone='navy'>

@@ -10,11 +10,18 @@ import { BrandLogo } from '@/components/layout/brand-logo';
 import { NavLink } from '@/components/layout/nav-link';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
-import { mainNav, mobileExtraNav, topBarCta } from '@/content/navigation';
-import { siteConfig } from '@/lib/site-config';
+import type { SiteConfig } from '@/lib/site-config';
+import type { LinkAction, NavItem } from '@/types';
+
+interface MobileNavProps {
+    items: ReadonlyArray<NavItem>;
+    cta: LinkAction;
+    phones: SiteConfig['phones'];
+    email: string;
+}
 
 /** Below `lg` the header navigation collapses into this Sheet (missing entirely in the export). */
-export function MobileNav() {
+export function MobileNav({ items, cta, phones, email }: MobileNavProps) {
     const [open, setOpen] = useState(false);
 
     return (
@@ -35,7 +42,7 @@ export function MobileNav() {
                 </div>
 
                 <nav aria-label='Mobile' className='flex flex-col px-3'>
-                    {[...mainNav, ...mobileExtraNav].map((item) => (
+                    {items.map((item) => (
                         <SheetClose asChild key={item.href}>
                             <NavLink
                                 href={item.href}
@@ -51,10 +58,10 @@ export function MobileNav() {
                 <div className='mt-auto flex flex-col gap-3 border-t border-line px-6 py-6'>
                     <SheetClose asChild>
                         <Button asChild size='lg' className='w-full'>
-                            <Link href={topBarCta.href}>{topBarCta.label}</Link>
+                            <Link href={cta.href}>{cta.label}</Link>
                         </Button>
                     </SheetClose>
-                    {siteConfig.phones.map((phone) => (
+                    {phones.map((phone) => (
                         <a
                             key={phone.href}
                             href={phone.href}
@@ -64,10 +71,10 @@ export function MobileNav() {
                         </a>
                     ))}
                     <a
-                        href={`mailto:${siteConfig.email}`}
+                        href={`mailto:${email}`}
                         className='inline-flex items-center gap-2 type-small text-ink-muted hover:text-navy'>
                         <Mail className='size-3.5' aria-hidden='true' />
-                        <span>{siteConfig.email}</span>
+                        <span>{email}</span>
                     </a>
                 </div>
             </SheetContent>

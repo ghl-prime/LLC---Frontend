@@ -1,32 +1,44 @@
 'use client';
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 
-import { contactForm } from '@/content/contact';
-import { siteConfig } from '@/lib/site-config';
+import { submitContact } from '@/lib/forms';
 import { cn } from '@/lib/utils';
 
-const { fields, messages } = contactForm;
+interface FieldCopy {
+    label: string;
+    placeholder: string;
+}
 
-const contactSchema = z.object({
-    fullName: z.string().trim().min(1, messages.required),
-    email: z.string().trim().min(1, messages.required).pipe(z.email(messages.email)),
-    phone: z
-        .string()
-        .trim()
-        .min(1, messages.required)
-        .regex(/^\+?[0-9\s()-]{7,20}$/, messages.phone),
-    subject: z.string().trim().min(1, messages.required),
-    note: z.string().trim(),
-    terms: z.boolean().refine((value) => value, messages.terms)
-});
+/** Labels, placeholders and messages of the form (the Contact page's `contactForm` section). */
+export interface ContactFormCopy {
+    fields: { fullName: FieldCopy; email: FieldCopy; phone: FieldCopy; subject: FieldCopy; note: FieldCopy };
+    terms: string;
+    submit: string;
+    messages: { required: string; email: string; phone: string; terms: string; success: string };
+}
 
-type ContactValues = z.infer<typeof contactSchema>;
-type TextFieldName = Exclude<keyof ContactValues, 'terms' | 'note'>;
+const buildSchema = ({ messages }: ContactFormCopy) =>
+    z.object({
+        fullName: z.string().trim().min(1, messages.required),
+        email: z.string().trim().min(1, messages.required).pipe(z.email(messages.email)),
+        phone: z
+            .string()
+            .trim()
+            .min(1, messages.required)
+            .regex(/^\+?[0-9\s()-]{7,20}$/, messages.phone),
+        subject: z.string().trim().min(1, messages.required),
+        note: z.string().trim(),
+        website: z.string().optional(),
+        terms: z.boolean().refine((value) => value, messages.terms)
+    });
+
+type ContactValues = z.infer<ReturnType<typeof buildSchema>>;
+type TextFieldName = Exclude<keyof ContactValues, 'terms' | 'note' | 'website'>;
 
 const TEXT_FIELDS: ReadonlyArray<{ name: TextFieldName; type: 'text' | 'email' | 'tel'; autoComplete: string }> = [
     { name: 'fullName', type: 'text', autoComplete: 'name' },
@@ -41,40 +53,51 @@ const controlClasses =
     'block w-full border border-ink-muted bg-surface type-pill font-normal text-ink shadow-card placeholder:text-ink-muted/55 focus:outline-2 focus:outline-offset-0 focus:outline-navy aria-invalid:border-coral';
 const errorClasses = 'mt-1 type-small text-coral';
 
-function buildMailto(values: ContactValues): string {
-    const body = [
-        `${fields.fullName.label}: ${values.fullName}`,
-        `${fields.email.label}: ${values.email}`,
-        `${fields.phone.label}: ${values.phone}`,
-        '',
-        values.note
-    ].join('\n');
-    return `mailto:${siteConfig.email}?subject=${encodeURIComponent(values.subject)}&body=${encodeURIComponent(body)}`;
-}
-
 /**
- * Contact form matching the live Elementor form. No backend exists yet, so on a valid submit the message is handed
- * to the visitor's email client (pre-filled `mailto:`). Swap `onSubmit` for a server action / API route when an
- * email provider is chosen.
+ * Contact form matching the live Elementor form. A valid submit is POSTed to the backend (`POST /contact`); field
+ * errors, rate limiting (429) and network failures are reported under the form. Without `NEXT_PUBLIC_API_URL` the
+ * message is handed to the visitor's email client instead.
  */
-export function ContactForm() {
-    const [sent, setSent] = useState(false);
+export function ContactForm({ copy }: { copy: ContactFormCopy }) {
+    const { fields } = copy;
+    const schema = useMemo(() => buildSchema(copy), [copy]);
+    const [sent, setSent] = useState<string | null>(null);
+    const [failure, setFailure] = useState<string | null>(null);
     const {
         register,
         handleSubmit,
+        reset,
+        setError,
         formState: { errors, isSubmitting }
     } = useForm<ContactValues>({
-        resolver: zodResolver(contactSchema),
-        defaultValues: { fullName: '', email: '', phone: '', subject: '', note: '', terms: false }
+        resolver: zodResolver(schema),
+        defaultValues: { fullName: '', email: '', phone: '', subject: '', note: '', website: '', terms: false }
     });
 
-    const onSubmit = (values: ContactValues) => {
-        window.location.assign(buildMailto(values));
-        setSent(true);
+    const onSubmit = async (values: ContactValues) => {
+        setSent(null);
+        setFailure(null);
+        const result = await submitContact(values);
+        if (result.ok) {
+            setSent(result.message);
+            reset();
+            return;
+        }
+        for (const [name, message] of Object.entries(result.fieldErrors)) {
+            if (name === 'fullName' || name === 'email' || name === 'phone' || name === 'subject') {
+                setError(name, { message });
+            }
+        }
+        setFailure(result.message);
     };
 
     return (
-        <form noValidate onSubmit={handleSubmit(onSubmit)} className='flex flex-col gap-[22px] px-0.5'>
+        <form noValidate onSubmit={handleSubmit(onSubmit)} className='relative flex flex-col gap-[22px] px-0.5'>
+            {/* Honeypot: hidden from people, filled by bots. */}
+            <div className='absolute -left-[9999px] h-px w-px overflow-hidden' aria-hidden='true'>
+                <label htmlFor='contact-website'>Website</label>
+                <input id='contact-website' type='text' tabIndex={-1} autoComplete='off' {...register('website')} />
+            </div>
             {TEXT_FIELDS.map(({ name, type, autoComplete }) => {
                 const field = fields[name];
                 const id = `contact-${name}`;
@@ -131,7 +154,7 @@ export function ContactForm() {
                         {...register('terms')}
                     />
                     <label htmlFor='contact-terms' className='cursor-pointer type-pill leading-5 font-normal text-ink'>
-                        {contactForm.terms}
+                        {copy.terms}
                     </label>
                 </div>
                 {errors.terms?.message ? (
@@ -146,10 +169,13 @@ export function ContactForm() {
                     type='submit'
                     disabled={isSubmitting}
                     className='inline-flex h-10 w-full items-center justify-center rounded-lg bg-coral px-6 type-button text-white shadow-card transition-colors duration-150 hover:bg-navy disabled:opacity-50 sm:w-[205px]'>
-                    {contactForm.submit}
+                    {copy.submit}
                 </button>
                 <p role='status' aria-live='polite' className={cn('type-small text-navy', sent ? 'mt-3' : 'sr-only')}>
-                    {sent ? messages.success : null}
+                    {sent}
+                </p>
+                <p role='alert' className={cn(errorClasses, failure ? 'mt-3' : 'sr-only')}>
+                    {failure}
                 </p>
             </div>
         </form>

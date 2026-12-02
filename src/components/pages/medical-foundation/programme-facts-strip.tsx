@@ -3,11 +3,13 @@ import Image from 'next/image';
 import { Container } from '@/components/layout/container';
 import { Reveal, stagger } from '@/components/motion';
 import { IconImage } from '@/components/shared/icon-image';
-import { programmeFacts } from '@/content/medical-foundation';
+import { programmeFacts as programmeFactsFallback } from '@/content/medical-foundation';
+import { getPageSection } from '@/lib/api';
 import { cn } from '@/lib/utils';
 
 /** Location / Duration / Study Mode band over the campus photo with a navy wash and white dividers. */
-export function ProgrammeFactsStrip() {
+export async function ProgrammeFactsStrip() {
+    const programmeFacts = await getPageSection('medical-foundation', 'programmeFacts', programmeFactsFallback);
     return (
         <section className='relative overflow-hidden bg-navy-dark'>
             <Image

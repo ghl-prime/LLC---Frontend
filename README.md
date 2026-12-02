@@ -151,3 +151,7 @@ This project is licensed under the MIT License. See the [LICENSE](LICENSE) file 
 ---
 
 <p style="text-align: center;"> With ❤️ from 🇮🇳 </p>
+
+## Admin dashboard
+
+The CMS lives in the same app under `src/app/(admin)` (`/login`, `/forgot-password`, `/reset-password`, `/dashboard/**`); the public site is in `src/app/(site)`. It talks to the LLC API (`NEXT_PUBLIC_API_URL`, default `http://localhost:5000/api/v1`) with cookie auth. Code: `src/lib/admin-api/` (typed client, auth provider, `useQuery`) and `src/components/dashboard/` (shell, shared UI, one file per screen in `screens/`). Admin pages are `noindex` and disallowed in `robots.txt`.

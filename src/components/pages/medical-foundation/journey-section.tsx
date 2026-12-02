@@ -5,12 +5,18 @@ import { Container } from '@/components/layout/container';
 import { Reveal, stagger } from '@/components/motion';
 import { Heading, Text } from '@/components/shared/typography';
 import { Button } from '@/components/ui/button';
-import { applicationJourney } from '@/content/medical-foundation';
+import { applicationJourney as applicationJourneyFallback } from '@/content/medical-foundation';
+import { getPageSection } from '@/lib/api';
 
 import { CenteredIntro } from './centered-intro';
 
 /** "How to Apply": centred intro, five numbered steps joined by a navy line, and a CTA. */
-export function JourneySection() {
+export async function JourneySection() {
+    const applicationJourney = await getPageSection(
+        'medical-foundation',
+        'applicationJourney',
+        applicationJourneyFallback
+    );
     return (
         <section className='bg-surface py-20 lg:pt-[110px] lg:pb-[100px]'>
             <Container>

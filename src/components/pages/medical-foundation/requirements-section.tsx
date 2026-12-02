@@ -2,12 +2,18 @@ import { Container } from '@/components/layout/container';
 import { Reveal, stagger } from '@/components/motion';
 import { IconImage } from '@/components/shared/icon-image';
 import { Heading } from '@/components/shared/typography';
-import { entryRequirements } from '@/content/medical-foundation';
+import { entryRequirements as entryRequirementsFallback } from '@/content/medical-foundation';
+import { getPageSection } from '@/lib/api';
 
 import { SplitIntro } from './split-intro';
 
 /** "Entry Requirements": split intro and three white cards with arrow-bulleted lists. */
-export function RequirementsSection() {
+export async function RequirementsSection() {
+    const entryRequirements = await getPageSection(
+        'medical-foundation',
+        'entryRequirements',
+        entryRequirementsFallback
+    );
     return (
         <section className='bg-surface-review py-20 lg:pt-[110px] lg:pb-[100px]'>
             <Container>

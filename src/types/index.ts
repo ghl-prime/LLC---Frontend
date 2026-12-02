@@ -55,10 +55,13 @@ export interface Faq {
 
 export interface Review {
     name: string;
-    initial: string;
-    timeAgo: string;
+    /** Reviewer photo (downloaded from the live site's Google reviews widget). */
+    avatar: string;
+    /** ISO date (YYYY-MM-DD); the slider renders it as "2 months ago", like the live widget. */
+    date: string;
     text: string;
-    avatarTone: 'navy' | 'coral';
+    /** 1-5 stars (defaults to 5). */
+    rating?: number;
 }
 
 export interface Video {
@@ -123,7 +126,10 @@ export interface Course {
     title: string;
     /** Shorter label used in the Courses directory (defaults to `title`). */
     directoryTitle?: string;
-    category: CourseCategory;
+    /** Category name (one of the dashboard's course categories). */
+    category: CourseCategory | (string & {});
+    /** Study level, e.g. `Undergraduate` (API courses). */
+    level?: string;
     image?: ImageAsset;
     description?: string;
     duration?: string;

@@ -3,11 +3,14 @@ import Image from 'next/image';
 import { Container } from '@/components/layout/container';
 import { Reveal, stagger } from '@/components/motion';
 import { Eyebrow, Heading, Text } from '@/components/shared/typography';
-import { aboutStats, missionVision } from '@/content/about-us';
+import { aboutStats as aboutStatsFallback, missionVision as missionVisionFallback } from '@/content/about-us';
+import { getPageSection } from '@/lib/api';
 
 import { StatsRow } from './stats-row';
 
-export function MissionVisionSection() {
+export async function MissionVisionSection() {
+    const aboutStats = await getPageSection('about-us', 'aboutStats', aboutStatsFallback);
+    const missionVision = await getPageSection('about-us', 'missionVision', missionVisionFallback);
     return (
         <section className='bg-surface py-16 lg:py-[90px]'>
             <Container>

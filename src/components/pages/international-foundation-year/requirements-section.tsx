@@ -2,12 +2,18 @@ import { Container } from '@/components/layout/container';
 import { Reveal, stagger } from '@/components/motion';
 import { IconImage } from '@/components/shared/icon-image';
 import { Heading } from '@/components/shared/typography';
-import { ifyRequirements } from '@/content/international-foundation-year';
+import { ifyRequirements as ifyRequirementsFallback } from '@/content/international-foundation-year';
+import { getPageSection } from '@/lib/api';
 
 import { SectionIntro } from './section-intro';
 
 /** "Entry requirements" – split header and three white cards with arrow lists. */
-export function RequirementsSection() {
+export async function RequirementsSection() {
+    const ifyRequirements = await getPageSection(
+        'international-foundation-year',
+        'ifyRequirements',
+        ifyRequirementsFallback
+    );
     return (
         <section className='bg-surface-strong/35 py-16 lg:pt-[110px] lg:pb-[100px]'>
             <Container>

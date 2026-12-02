@@ -2,10 +2,13 @@ import Image from 'next/image';
 
 import { Container } from '@/components/layout/container';
 import { CountUp, Reveal, stagger } from '@/components/motion';
-import { homeStats, homeStatsBackdrop } from '@/content/home';
+import { homeStatsBackdrop as homeStatsBackdropFallback, homeStats as homeStatsFallback } from '@/content/home';
+import { getPageSection } from '@/lib/api';
 
 /** Navy-tinted photo band: SF Pro 24 label · Poppins 68 coral figure · SF Pro 16 caption. */
-export function StatsBanner() {
+export async function StatsBanner() {
+    const homeStats = await getPageSection('home', 'homeStats', homeStatsFallback);
+    const homeStatsBackdrop = await getPageSection('home', 'homeStatsBackdrop', homeStatsBackdropFallback);
     return (
         <section className='relative overflow-hidden bg-navy py-14 text-white lg:min-h-[331px] lg:py-[70px]'>
             <Image src={homeStatsBackdrop.src} alt='' aria-hidden='true' fill sizes='100vw' className='object-cover' />

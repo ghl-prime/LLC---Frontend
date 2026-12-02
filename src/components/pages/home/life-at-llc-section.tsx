@@ -1,11 +1,17 @@
 import { Container } from '@/components/layout/container';
 import { Reveal, stagger } from '@/components/motion';
 import { Heading } from '@/components/shared/typography';
-import { lifeAtLlc } from '@/content/home';
+import { lifeAtLlc as lifeAtLlcFallback } from '@/content/home';
+import { getLifeAtLlcPhotos, getPageSection } from '@/lib/api';
 
 import { LifeCarousel } from './life-carousel';
 
-export function LifeAtLlcSection() {
+export async function LifeAtLlcSection() {
+    const copyFallback = { title: lifeAtLlcFallback.title, description: lifeAtLlcFallback.description };
+    const [lifeAtLlc, photos] = await Promise.all([
+        getPageSection('home', 'lifeAtLlc', copyFallback),
+        getLifeAtLlcPhotos()
+    ]);
     return (
         <section className='bg-surface-alt py-16 lg:pt-[90px] lg:pb-[90px]'>
             <Container>
@@ -20,7 +26,7 @@ export function LifeAtLlcSection() {
                     </Reveal>
                 </div>
                 <Reveal delay={stagger(2)} className='mt-11'>
-                    <LifeCarousel photos={lifeAtLlc.photos} />
+                    <LifeCarousel photos={photos} />
                 </Reveal>
             </Container>
         </section>

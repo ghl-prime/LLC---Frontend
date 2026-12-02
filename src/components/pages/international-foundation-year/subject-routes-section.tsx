@@ -1,7 +1,8 @@
 import { Container } from '@/components/layout/container';
 import { Reveal, stagger } from '@/components/motion';
 import { Heading, Text } from '@/components/shared/typography';
-import { ifySubjectRoutes } from '@/content/international-foundation-year';
+import { ifySubjectRoutes as ifySubjectRoutesFallback } from '@/content/international-foundation-year';
+import { getPageSection } from '@/lib/api';
 import { cn } from '@/lib/utils';
 
 import { SectionIntro } from './section-intro';
@@ -16,7 +17,12 @@ function isWide(index: number) {
 }
 
 /** "Choose your subject route" – two navy core-module cards and the 12 white subject-module cards. */
-export function SubjectRoutesSection() {
+export async function SubjectRoutesSection() {
+    const ifySubjectRoutes = await getPageSection(
+        'international-foundation-year',
+        'ifySubjectRoutes',
+        ifySubjectRoutesFallback
+    );
     return (
         <section className='bg-surface-alt py-16 lg:pt-[120px] lg:pb-[121px]'>
             <Container>

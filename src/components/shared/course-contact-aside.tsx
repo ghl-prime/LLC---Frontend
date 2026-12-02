@@ -7,9 +7,9 @@ import { ArrowRight } from 'lucide-react';
 
 import { Heading, Text } from '@/components/shared/typography';
 import { Button } from '@/components/ui/button';
-import { coursesPage } from '@/content/courses';
-import { reachOut, sharedImages } from '@/content/shared';
-import { siteConfig } from '@/lib/site-config';
+import { coursesPage as coursesPageFallback } from '@/content/courses';
+import { reachOut as reachOutFallback, sharedImages } from '@/content/shared';
+import { getPageSection, getSiteConfig } from '@/lib/api';
 import { cn } from '@/lib/utils';
 
 /* Font Awesome glyphs used by the live sidebar (phone-alt, whatsapp-square, far envelope/clock/calendar). */
@@ -77,7 +77,12 @@ interface CourseContactAsideProps {
  * Live navy sidebar card of the Courses page and the course template: students photo under a 90% navy overlay,
  * "Contact Details / Business Hours / Reach Out" with 75%-wide white hairline dividers and a coral "Contact us 🡢".
  */
-export function CourseContactAside({ variant = 'listing', className }: CourseContactAsideProps) {
+export async function CourseContactAside({ variant = 'listing', className }: CourseContactAsideProps) {
+    const [site, coursesPage, reachOut] = await Promise.all([
+        getSiteConfig(),
+        getPageSection('courses', 'coursesPage', coursesPageFallback),
+        getPageSection('shared', 'reachOut', reachOutFallback)
+    ]);
     const { sidebar } = coursesPage;
     return (
         <aside
@@ -100,22 +105,18 @@ export function CourseContactAside({ variant = 'listing', className }: CourseCon
             </Heading>
             <ul className='flex flex-col pt-3 pb-[18px] type-small font-poppins text-surface-alt'>
                 <li>
-                    <a href={siteConfig.phone.href} className='hover:text-white'>
-                        <Row icon={<PhoneGlyph className={iconClass} />}>{siteConfig.phone.display}</Row>
+                    <a href={site.phone.href} className='hover:text-white'>
+                        <Row icon={<PhoneGlyph className={iconClass} />}>{site.phone.display}</Row>
                     </a>
                 </li>
                 <li>
-                    <a
-                        href={siteConfig.whatsapp.href}
-                        target='_blank'
-                        rel='noopener noreferrer'
-                        className='hover:text-white'>
-                        <Row icon={<WhatsappGlyph className={iconClass} />}>{siteConfig.whatsapp.display}</Row>
+                    <a href={site.whatsapp.href} target='_blank' rel='noopener noreferrer' className='hover:text-white'>
+                        <Row icon={<WhatsappGlyph className={iconClass} />}>{site.whatsapp.display}</Row>
                     </a>
                 </li>
                 <li>
-                    <a href={`mailto:${siteConfig.email}`} className='break-all hover:text-white'>
-                        <Row icon={<EnvelopeGlyph className={iconClass} />}>{siteConfig.email}</Row>
+                    <a href={`mailto:${site.email}`} className='break-all hover:text-white'>
+                        <Row icon={<EnvelopeGlyph className={iconClass} />}>{site.email}</Row>
                     </a>
                 </li>
             </ul>
@@ -126,10 +127,12 @@ export function CourseContactAside({ variant = 'listing', className }: CourseCon
             </Heading>
             <ul className='flex flex-col pt-3 type-body text-surface-alt'>
                 <li>
-                    <Row icon={<ClockGlyph className={iconClass} />}>{sidebar.hours[0]}</Row>
+                    <Row icon={<ClockGlyph className={iconClass} />}>{site.businessHours[0] ?? sidebar.hours[0]}</Row>
                 </li>
                 <li>
-                    <Row icon={<CalendarGlyph className={iconClass} />}>{sidebar.hours[1]}</Row>
+                    <Row icon={<CalendarGlyph className={iconClass} />}>
+                        {site.businessHours[1] ?? sidebar.hours[1]}
+                    </Row>
                 </li>
             </ul>
             <div className='w-full py-[29px]'>{divider}</div>

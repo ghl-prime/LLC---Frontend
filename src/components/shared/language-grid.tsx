@@ -3,7 +3,8 @@ import Image from 'next/image';
 import { Container } from '@/components/layout/container';
 import { Reveal, stagger } from '@/components/motion';
 import { Heading } from '@/components/shared/typography';
-import { languages, languagesTitle } from '@/content/languages';
+import { languages as languagesFallback, languagesTitle as languagesTitleFallback } from '@/content/languages';
+import { getPageSection } from '@/lib/api';
 import type { Language } from '@/types';
 
 /** White pill: 36px round flag + SF Pro 20/600 name; hovering shows the greeting in a speech bubble. */
@@ -31,10 +32,11 @@ function LanguagePill({ language }: { language: Language }) {
     );
 }
 
-export function LanguagePillsGrid({ items = languages }: { items?: ReadonlyArray<Language> }) {
+export async function LanguagePillsGrid({ items }: { items?: ReadonlyArray<Language> }) {
+    const languages = items ?? (await getPageSection('shared', 'languages', languagesFallback));
     return (
         <ul className='mx-auto flex max-w-[1146px] flex-wrap justify-center gap-x-4 gap-y-5 lg:grid lg:grid-cols-6 lg:gap-x-0 lg:pl-2.5 lg:[&>li:nth-child(13)]:col-start-2'>
-            {items.map((language, index) => (
+            {languages.map((language, index) => (
                 <Reveal key={language.name} as='li' distance={24} delay={stagger(index, 6, 0.05)}>
                     <LanguagePill language={language} />
                 </Reveal>
@@ -44,7 +46,8 @@ export function LanguagePillsGrid({ items = languages }: { items?: ReadonlyArray
 }
 
 /** "We Speak Your Language" band (Home + Services) — #F1F1F1 background, Poppins 36 heading. */
-export function LanguagesSection() {
+export async function LanguagesSection() {
+    const languagesTitle = await getPageSection('shared', 'languagesTitle', languagesTitleFallback);
     return (
         <section className='bg-surface-alt py-16 lg:py-20'>
             <Container>

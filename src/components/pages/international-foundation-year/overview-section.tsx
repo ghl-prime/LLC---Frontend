@@ -2,13 +2,15 @@ import { Container } from '@/components/layout/container';
 import { Reveal, stagger } from '@/components/motion';
 import { IconImage } from '@/components/shared/icon-image';
 import { Heading, Text } from '@/components/shared/typography';
-import { ifyOverview } from '@/content/international-foundation-year';
+import { ifyOverview as ifyOverviewFallback } from '@/content/international-foundation-year';
+import { getPageSection } from '@/lib/api';
 import { cn } from '@/lib/utils';
 
 import { SectionIntro } from './section-intro';
 
 /** "What is the International Foundation Year?" – intro copy, NCUK YouTube embed and five icon cards. */
-export function OverviewSection() {
+export async function OverviewSection() {
+    const ifyOverview = await getPageSection('international-foundation-year', 'ifyOverview', ifyOverviewFallback);
     const { features } = ifyOverview;
 
     return (

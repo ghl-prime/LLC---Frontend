@@ -2,7 +2,8 @@ import Image from 'next/image';
 
 import { Heading, Text } from '@/components/shared/typography';
 import type { ContactCardContent, ContactCardIcon, ContactCardLine } from '@/content/contact';
-import { reachOut, sharedImages } from '@/content/shared';
+import { reachOut as reachOutFallback, sharedImages } from '@/content/shared';
+import { getPageSection } from '@/lib/api';
 import { cn } from '@/lib/utils';
 
 /** Font Awesome glyphs used by the live card, as [viewBox width, path]. */
@@ -72,7 +73,8 @@ interface ContactInfoCardProps extends ContactCardContent {
  * Live navy "Contact Details / Business Hours / Reach Out" card (Career + Contact): the students photo under a
  * 90% navy overlay, 10px radius, white hairline dividers at 75% width.
  */
-export function ContactInfoCard({ detailsTitle, details, hoursTitle, hours, className }: ContactInfoCardProps) {
+export async function ContactInfoCard({ detailsTitle, details, hoursTitle, hours, className }: ContactInfoCardProps) {
+    const reachOut = await getPageSection('shared', 'reachOut', reachOutFallback);
     return (
         <aside
             className={cn(

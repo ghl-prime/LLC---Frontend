@@ -3,10 +3,12 @@ import Image from 'next/image';
 import { Container } from '@/components/layout/container';
 import { Reveal, stagger } from '@/components/motion';
 import { Heading, Text } from '@/components/shared/typography';
-import { documentVerification } from '@/content/services';
+import { documentVerification as documentVerificationFallback } from '@/content/services';
+import { getPageSection } from '@/lib/api';
 
 /** Centred header (Poppins coral eyebrow) over four grey cards: icon, navy title, hairline, grey copy. */
-export function DocumentVerificationSection() {
+export async function DocumentVerificationSection() {
+    const documentVerification = await getPageSection('services', 'documentVerification', documentVerificationFallback);
     return (
         <section className='bg-surface py-16 lg:py-20'>
             <Container>

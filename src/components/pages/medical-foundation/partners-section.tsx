@@ -2,12 +2,14 @@ import Image from 'next/image';
 
 import { Container } from '@/components/layout/container';
 import { Reveal, stagger } from '@/components/motion';
-import { partnerSchools } from '@/content/medical-foundation';
+import { partnerSchools as partnerSchoolsFallback } from '@/content/medical-foundation';
+import { getPageSection } from '@/lib/api';
 
 import { CenteredIntro } from './centered-intro';
 
 /** "Progression Universities": centred intro and a 6-per-row logo grid (152px logos spread across 1160px). */
-export function PartnersSection() {
+export async function PartnersSection() {
+    const partnerSchools = await getPageSection('medical-foundation', 'partnerSchools', partnerSchoolsFallback);
     return (
         <section className='bg-surface py-20 lg:pt-[110px] lg:pb-[100px]'>
             <Container>

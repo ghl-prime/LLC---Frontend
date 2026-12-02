@@ -1,10 +1,12 @@
 import { Container } from '@/components/layout/container';
 import { CountUp, Reveal, stagger } from '@/components/motion';
 import { IconImage } from '@/components/shared/icon-image';
-import { medicalStats } from '@/content/medical-foundation';
+import { medicalStats as medicalStatsFallback } from '@/content/medical-foundation';
+import { getPageSection } from '@/lib/api';
 
 /** Four-stat white card overlapping the bottom 70px of the hero (live: 1044px wide, 18px radius). */
-export function StatsStrip() {
+export async function StatsStrip() {
+    const medicalStats = await getPageSection('medical-foundation', 'medicalStats', medicalStatsFallback);
     return (
         <section className='relative z-10'>
             <Container className='-mt-[70px] max-w-[1084px]'>

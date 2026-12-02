@@ -5,7 +5,8 @@ import { Container } from '@/components/layout/container';
 import { Reveal, stagger } from '@/components/motion';
 import { IconImage } from '@/components/shared/icon-image';
 import { Eyebrow, Heading, Text } from '@/components/shared/typography';
-import { type MatrixTile, aboutOverview } from '@/content/about-us';
+import { type MatrixTile, aboutOverview as aboutOverviewFallback } from '@/content/about-us';
+import { getPageSection } from '@/lib/api';
 import { siteConfig } from '@/lib/site-config';
 import { cn } from '@/lib/utils';
 
@@ -58,7 +59,8 @@ function MatrixCard({ tile }: { tile: MatrixTile }) {
     );
 }
 
-export function OverviewSection() {
+export async function OverviewSection() {
+    const aboutOverview = await getPageSection('about-us', 'aboutOverview', aboutOverviewFallback);
     const { paragraphs } = aboutOverview;
     return (
         <section className='bg-surface py-16 lg:py-20'>

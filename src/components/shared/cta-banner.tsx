@@ -7,13 +7,19 @@ import { Container, type ContainerSize } from '@/components/layout/container';
 import { Reveal, stagger } from '@/components/motion';
 import { Eyebrow, Heading } from '@/components/shared/typography';
 import { Button } from '@/components/ui/button';
-import { ctaBanner } from '@/content/shared';
+import { ctaBanner as ctaBannerFallback } from '@/content/shared';
+import { getPageSection } from '@/lib/api';
 
 /**
  * "We Offer Free Consultations" (live site): faded full-width photo, two-tone heading, coral CTA, and a cut-out
  * student group anchored to the bottom-right of the 1160px content column. Rendered at the bottom of every page.
  */
-export function CtaBanner({ containerSize = 'site' }: { containerSize?: Extract<ContainerSize, 'site' | 'wide'> }) {
+export async function CtaBanner({
+    containerSize = 'site'
+}: {
+    containerSize?: Extract<ContainerSize, 'site' | 'wide'>;
+}) {
+    const ctaBanner = await getPageSection('shared', 'ctaBanner', ctaBannerFallback);
     return (
         <section className='relative overflow-hidden bg-surface'>
             <Image src={ctaBanner.backdrop.src} alt='' aria-hidden='true' fill sizes='100vw' className='object-cover' />

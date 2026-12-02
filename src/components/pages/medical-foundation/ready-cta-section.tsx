@@ -6,10 +6,12 @@ import { Container } from '@/components/layout/container';
 import { Reveal, stagger } from '@/components/motion';
 import { Heading, Text } from '@/components/shared/typography';
 import { Button } from '@/components/ui/button';
-import { medicalReadyCta } from '@/content/medical-foundation';
+import { medicalReadyCta as medicalReadyCtaFallback } from '@/content/medical-foundation';
+import { getPageSection } from '@/lib/api';
 
 /** "Ready To Start Your Medical Journey?": centred heading, lead and two CTAs (coral + navy outline). */
-export function ReadyCtaSection() {
+export async function ReadyCtaSection() {
+    const medicalReadyCta = await getPageSection('medical-foundation', 'medicalReadyCta', medicalReadyCtaFallback);
     return (
         <section className='bg-surface-review py-20 text-center lg:py-[120px]'>
             <Container>

@@ -3,9 +3,11 @@ import Image from 'next/image';
 import { Container } from '@/components/layout/container';
 import { Reveal, stagger } from '@/components/motion';
 import { Eyebrow, Heading, Text } from '@/components/shared/typography';
-import { uniqueApproach } from '@/content/about-us';
+import { uniqueApproach as uniqueApproachFallback } from '@/content/about-us';
+import { getPageSection } from '@/lib/api';
 
-export function UniqueApproachSection() {
+export async function UniqueApproachSection() {
+    const uniqueApproach = await getPageSection('about-us', 'uniqueApproach', uniqueApproachFallback);
     return (
         <section className='bg-surface py-16 lg:pt-[100px] lg:pb-[92px]'>
             <Container>

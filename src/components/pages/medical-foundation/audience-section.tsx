@@ -4,12 +4,18 @@ import { Container } from '@/components/layout/container';
 import { Reveal, stagger } from '@/components/motion';
 import { IconImage } from '@/components/shared/icon-image';
 import { Text } from '@/components/shared/typography';
-import { programmeAudience } from '@/content/medical-foundation';
+import { programmeAudience as programmeAudienceFallback } from '@/content/medical-foundation';
+import { getPageSection } from '@/lib/api';
 
 import { SplitIntro } from './split-intro';
 
 /** "Programme Overview": split intro, five audience cards (560px) beside the doctors photo (540 × 500). */
-export function AudienceSection() {
+export async function AudienceSection() {
+    const programmeAudience = await getPageSection(
+        'medical-foundation',
+        'programmeAudience',
+        programmeAudienceFallback
+    );
     return (
         <section className='bg-surface pt-20 pb-20 lg:pt-[160px] lg:pb-[150px]'>
             <Container>

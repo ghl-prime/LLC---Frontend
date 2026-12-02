@@ -2,12 +2,14 @@ import { Container } from '@/components/layout/container';
 import { Reveal, stagger } from '@/components/motion';
 import { IconImage } from '@/components/shared/icon-image';
 import { Button } from '@/components/ui/button';
-import { ifyAlumni } from '@/content/international-foundation-year';
+import { ifyAlumni as ifyAlumniFallback } from '@/content/international-foundation-year';
+import { getPageSection } from '@/lib/api';
 
 import { SectionIntro } from './section-intro';
 
 /** "NCUK International Foundation Year alumni!" – centred copy and a coral call button. */
-export function AlumniSection() {
+export async function AlumniSection() {
+    const ifyAlumni = await getPageSection('international-foundation-year', 'ifyAlumni', ifyAlumniFallback);
     return (
         <section className='bg-surface-strong/35 py-16 lg:pt-[110px] lg:pb-[121px]'>
             <Container className='text-center'>

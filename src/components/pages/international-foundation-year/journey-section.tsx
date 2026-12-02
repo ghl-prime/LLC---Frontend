@@ -1,15 +1,18 @@
 import Image from 'next/image';
+import Link from 'next/link';
 
 import { Container } from '@/components/layout/container';
 import { Reveal, stagger } from '@/components/motion';
 import { Text } from '@/components/shared/typography';
 import { Button } from '@/components/ui/button';
-import { ifyJourney } from '@/content/international-foundation-year';
+import { ifyJourney as ifyJourneyFallback } from '@/content/international-foundation-year';
+import { getPageSection } from '@/lib/api';
 
 import { SectionIntro } from './section-intro';
 
 /** "Get to where you want to be" – four numbered steps joined by a navy line, then "Apply Now". */
-export function JourneySection() {
+export async function JourneySection() {
+    const ifyJourney = await getPageSection('international-foundation-year', 'ifyJourney', ifyJourneyFallback);
     return (
         <section className='bg-surface py-16 lg:pt-[110px] lg:pb-[100px]'>
             <Container className='text-center'>
@@ -42,7 +45,7 @@ export function JourneySection() {
                 </ol>
                 <Reveal className='mt-12'>
                     <Button asChild size='cta' className='px-[30px]'>
-                        <a href={ifyJourney.cta.href}>{ifyJourney.cta.label}</a>
+                        <Link href={ifyJourney.cta.href}>{ifyJourney.cta.label}</Link>
                     </Button>
                 </Reveal>
             </Container>

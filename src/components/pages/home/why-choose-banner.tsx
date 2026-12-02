@@ -7,10 +7,12 @@ import { Container } from '@/components/layout/container';
 import { Reveal, stagger } from '@/components/motion';
 import { Heading } from '@/components/shared/typography';
 import { Button } from '@/components/ui/button';
-import { whyChooseBanner } from '@/content/home';
+import { whyChooseBanner as whyChooseBannerFallback } from '@/content/home';
+import { getPageSection } from '@/lib/api';
 
 /** 600px graduate photo band with navy overlay and centred white copy. */
-export function WhyChooseBanner() {
+export async function WhyChooseBanner() {
+    const whyChooseBanner = await getPageSection('home', 'whyChooseBanner', whyChooseBannerFallback);
     return (
         <section className='relative flex min-h-[520px] items-center overflow-hidden bg-navy py-20 text-white lg:min-h-[600px]'>
             <Image

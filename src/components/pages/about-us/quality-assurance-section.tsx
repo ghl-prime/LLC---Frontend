@@ -1,12 +1,15 @@
 import { Container } from '@/components/layout/container';
 import { Reveal, stagger } from '@/components/motion';
 import { Eyebrow, Heading, Text } from '@/components/shared/typography';
-import { aboutStats, qualityAssurance } from '@/content/about-us';
+import { aboutStats as aboutStatsFallback, qualityAssurance as qualityAssuranceFallback } from '@/content/about-us';
+import { getPageSection } from '@/lib/api';
 
 import { AboutVideo } from './about-video';
 import { StatsRow } from './stats-row';
 
-export function QualityAssuranceSection() {
+export async function QualityAssuranceSection() {
+    const aboutStats = await getPageSection('about-us', 'aboutStats', aboutStatsFallback);
+    const qualityAssurance = await getPageSection('about-us', 'qualityAssurance', qualityAssuranceFallback);
     return (
         <section className='bg-surface py-16 lg:py-20'>
             <Container className='grid grid-cols-1 items-start gap-10 lg:grid-cols-2 lg:gap-[46px]'>

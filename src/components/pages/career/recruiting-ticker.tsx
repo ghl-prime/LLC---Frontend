@@ -1,5 +1,6 @@
 import { Marquee, Reveal } from '@/components/motion';
-import { recruitingTicker } from '@/content/career';
+import { recruitingTicker as recruitingTickerFallback } from '@/content/career';
+import { getPageSection } from '@/lib/api';
 
 /** Live nested carousel `speed: 5000` with `autoplay_speed: 0` — one 238px card step every 5s, linear. */
 const SECONDS_PER_CARD = 5;
@@ -9,7 +10,8 @@ const SECONDS_PER_CARD = 5;
  * 30px apart), faded out at both edges, scrolling continuously (pauses on hover) and fading up into view. The row
  * is offset so a card edge lands where the live carousel's does at 1440px.
  */
-export function RecruitingTicker() {
+export async function RecruitingTicker() {
+    const recruitingTicker = await getPageSection('career', 'recruitingTicker', recruitingTickerFallback);
     return (
         <section aria-labelledby='recruiting-title' className='bg-surface pt-14 lg:pt-20'>
             <h2 id='recruiting-title' className='sr-only'>

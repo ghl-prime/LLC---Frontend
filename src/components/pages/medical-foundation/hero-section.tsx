@@ -5,10 +5,12 @@ import { Container } from '@/components/layout/container';
 import { Reveal, stagger } from '@/components/motion';
 import { Heading, Text } from '@/components/shared/typography';
 import { Button } from '@/components/ui/button';
-import { medicalHero } from '@/content/medical-foundation';
+import { medicalHero as medicalHeroFallback } from '@/content/medical-foundation';
+import { getPageSection } from '@/lib/api';
 
 /** Live custom hero: full-bleed photo under a deep navy overlay, left-aligned copy (696px column) and a CTA. */
-export function HeroSection() {
+export async function HeroSection() {
+    const medicalHero = await getPageSection('medical-foundation', 'medicalHero', medicalHeroFallback);
     return (
         <section className='relative overflow-hidden bg-navy-dark'>
             <Image

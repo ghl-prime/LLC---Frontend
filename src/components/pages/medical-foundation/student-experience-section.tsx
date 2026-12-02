@@ -1,12 +1,18 @@
 import { Container } from '@/components/layout/container';
 import { Reveal, stagger } from '@/components/motion';
 import { IconImage } from '@/components/shared/icon-image';
-import { studentExperience } from '@/content/medical-foundation';
+import { studentExperience as studentExperienceFallback } from '@/content/medical-foundation';
+import { getPageSection } from '@/lib/api';
 
 import { SplitIntro } from './split-intro';
 
 /** "Student Experience": split intro and two columns of outlined check-list rows. */
-export function StudentExperienceSection() {
+export async function StudentExperienceSection() {
+    const studentExperience = await getPageSection(
+        'medical-foundation',
+        'studentExperience',
+        studentExperienceFallback
+    );
     return (
         <section className='bg-surface py-20 lg:py-[110px]'>
             <Container>

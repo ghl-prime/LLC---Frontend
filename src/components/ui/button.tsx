@@ -22,7 +22,10 @@ const buttonVariants = cva(
                 primaryOnDark: 'bg-coral text-white hover:bg-surface hover:text-navy',
                 outline: 'border border-line bg-surface text-navy hover:bg-surface-strong',
                 soft: 'border border-line bg-surface-soft text-ink hover:bg-surface-strong',
-                navy: 'bg-navy text-white hover:bg-navy-dark'
+                navy: 'bg-navy text-white hover:bg-navy-dark',
+                ghost: 'text-ink-muted hover:bg-navy-soft hover:text-navy',
+                danger: 'bg-crimson text-white hover:bg-crimson/90',
+                dangerSoft: 'border border-crimson/30 bg-crimson-soft text-crimson hover:bg-crimson/15'
             },
             size: {
                 xs: 'px-4 py-1 type-label',
@@ -32,6 +35,9 @@ const buttonVariants = cva(
                 wide: 'px-8 py-2 type-nav',
                 icon: 'size-10 rounded-full',
                 /** Live-site CTA: 44px tall, 8px radius, SF Pro 16/500, 24px side padding. */
+                /** Dashboard controls: 36px tall, compact text. */
+                dash: 'h-9 gap-1.5 px-3.5 font-body text-sm font-medium',
+                dashIcon: 'size-9 rounded-control',
                 cta: 'h-11 gap-1.5 rounded-lg px-6 type-button'
             }
         },

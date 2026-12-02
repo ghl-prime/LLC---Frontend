@@ -2,7 +2,8 @@ import { Container } from '@/components/layout/container';
 import { Reveal, stagger } from '@/components/motion';
 import { ContactInfoCard } from '@/components/shared/contact-info-card';
 import { Heading, Text } from '@/components/shared/typography';
-import { careerContactCard, joinTeam } from '@/content/career';
+import { careerContactCard as careerContactCardFallback, joinTeam as joinTeamFallback } from '@/content/career';
+import { contactLines, getPageSection, getSiteConfig, hoursLines } from '@/lib/api';
 
 /** Live bullet: navy ring with a filled centre (21px). */
 function RingBullet() {
@@ -31,7 +32,13 @@ function HrGlyph({ icon }: { icon: 'phone' | 'whatsapp' }) {
  * Live "Join Our Growing Team" row: navy contact card (342px) beside a 620px outlined panel with the pitch, ring
  * bullets and the rounded HR-contact strip.
  */
-export function JoinTeamSection() {
+export async function JoinTeamSection() {
+    const [site, cardCopy, joinTeam] = await Promise.all([
+        getSiteConfig(),
+        getPageSection('career', 'careerContactCard', careerContactCardFallback),
+        getPageSection('career', 'joinTeam', joinTeamFallback)
+    ]);
+    const careerContactCard = { ...cardCopy, details: contactLines(site), hours: hoursLines(site) };
     return (
         <section className='bg-surface py-14 lg:py-20'>
             <Container>

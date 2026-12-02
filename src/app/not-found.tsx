@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 
 import { Container } from '@/components/layout/container';
+import { SiteChrome } from '@/components/layout/site-chrome';
 import { CtaBanner } from '@/components/shared';
 import { Eyebrow, Heading, Text } from '@/components/shared/typography';
 import { Button } from '@/components/ui/button';
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
     return (
-        <>
+        <SiteChrome>
             <section className='bg-surface py-16'>
                 <Container size='cta' className='flex flex-col items-center gap-4 text-center'>
                     <Eyebrow>404</Eyebrow>
@@ -37,6 +38,6 @@ export default function NotFound() {
                 </Container>
             </section>
             <CtaBanner />
-        </>
+        </SiteChrome>
     );
 }
