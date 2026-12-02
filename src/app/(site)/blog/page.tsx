@@ -27,7 +27,7 @@ export default async function BlogPage() {
             <PageHero title={blogHero.title} image={blogHero.image} animateTitle />
             <LatestInsightsSection blogPage={blogPage} />
             <CtaBanner />
-            <PageJsonLd path='/blog' />
+            <PageJsonLd path='/blog' breadcrumb={[{ name: 'Blog', path: '/blog' }]} />
         </>
     );
 }

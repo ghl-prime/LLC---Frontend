@@ -130,6 +130,9 @@ export interface Course {
     category: CourseCategory | (string & {});
     /** Study level, e.g. `Undergraduate` (API courses). */
     level?: string;
+    /** Quick-facts rows and tuition-fee rows from the dashboard (API courses). */
+    facts?: ReadonlyArray<{ label: string; value: string }>;
+    fees?: ReadonlyArray<{ label: string; value: string }>;
     image?: ImageAsset;
     description?: string;
     duration?: string;

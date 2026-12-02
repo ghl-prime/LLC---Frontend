@@ -36,7 +36,10 @@ export async function POST(request: Request): Promise<NextResponse> {
     if (!parsed.success) return NextResponse.json({ ok: false, message: 'Invalid body' }, { status: 400 });
     const { paths, tags } = parsed.data;
 
-    for (const tag of tags) revalidateTag(tag, { expire: 0 });
+    // A saved SEO row (`seo:<path>`) also feeds the sitemap, which is tagged plain `seo`.
+    const expire = new Set(tags);
+    if (tags.some((tag) => tag.startsWith('seo:'))) expire.add('seo');
+    for (const tag of expire) revalidateTag(tag, { expire: 0 });
     for (const path of paths) revalidatePath(path);
     return NextResponse.json({ ok: true, revalidated: { paths, tags } });
 }

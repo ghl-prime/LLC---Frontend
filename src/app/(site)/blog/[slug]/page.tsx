@@ -107,6 +107,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             <CtaBanner />
             <PageJsonLd
                 path={blogPath(slug)}
+                breadcrumb={[
+                    { name: 'Blog', path: '/blog' },
+                    { name: post.title, path: blogPath(slug) }
+                ]}
                 fallback={articleJsonLd({
                     slug,
                     title: post.title,

@@ -62,12 +62,20 @@ function SidebarContent({ onNavigate }: Readonly<{ onNavigate?: () => void }>) {
 
     return (
         <div className='flex h-full flex-col'>
-            <div className='px-5 pt-5 pb-4'>
-                <Link href='/dashboard' onClick={onNavigate} aria-label='LLC dashboard home'>
-                    <BrandLogo className='h-12' priority />
+            <div className='flex h-16 shrink-0 items-center gap-3 border-b border-dash-line px-5'>
+                <Link
+                    href='/dashboard'
+                    onClick={onNavigate}
+                    aria-label='LLC dashboard home'
+                    className='flex shrink-0 items-center'>
+                    <BrandLogo className='h-10' priority />
                 </Link>
-                <p className='mt-1 text-xs font-medium text-navy'>Admin Dashboard</p>
+                <span className='h-6 w-px bg-dash-line' aria-hidden='true' />
+                <span className='rounded-md bg-navy-soft px-2 py-1 text-[11px] leading-none font-semibold tracking-wider text-navy uppercase'>
+                    Admin
+                </span>
             </div>
+            <div className='h-3' aria-hidden='true' />
 
             <nav aria-label='Dashboard' className='flex-1 scrollbar-thin overflow-y-auto px-3 pb-3'>
                 <ul className='flex flex-col gap-1'>
@@ -223,7 +231,7 @@ export function DashboardShell({ children }: Readonly<{ children: ReactNode }>) 
                     </DialogPrimitive.Portal>
                 </DialogPrimitive.Root>
 
-                <header className='sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-dash-line bg-surface px-4 sm:px-6'>
+                <header className='sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-dash-line bg-surface px-4 shadow-xs sm:px-6'>
                     <button
                         type='button'
                         onClick={() => setDrawer(true)}

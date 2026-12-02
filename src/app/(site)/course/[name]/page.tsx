@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
-import { CourseBodySection } from '@/components/pages/course-detail';
+import { CourseBodySection, CourseHeroMeta, RelatedCoursesSection } from '@/components/pages/course-detail';
 import { CtaBanner, PageHero } from '@/components/shared';
+import { Breadcrumbs } from '@/components/shared/breadcrumbs';
 import { PageJsonLd } from '@/components/shared/json-ld';
 import { courseDetailPage as courseDetailPageFallback } from '@/content/courses';
 import {
@@ -37,17 +38,25 @@ export async function generateMetadata({ params }: CoursePageProps): Promise<Met
         course.description ??
         `${course.title} — ${course.category}. Free, expert guidance from ${site.name} to choose the right course and apply with confidence.`;
 
-    return buildMetadata(coursePath(course), {
-        title: course.title,
-        description,
-        alternates: { canonical: coursePath(course) },
-        openGraph: {
+    // Image chain: dashboard SEO image (when it is not just the site default) -> course photo -> site default.
+    const photo = course.image ?? course.heroImage;
+    const ogImage = photo ? { src: photo.src, alt: photo.alt || course.title } : undefined;
+
+    return buildMetadata(
+        coursePath(course),
+        {
             title: course.title,
             description,
-            url: coursePath(course),
-            images: course.image ? [{ url: course.image.src, alt: course.image.alt }] : undefined
-        }
-    });
+            alternates: { canonical: coursePath(course) },
+            openGraph: {
+                title: course.title,
+                description,
+                url: coursePath(course),
+                images: ogImage ? [{ url: ogImage.src, alt: ogImage.alt }] : undefined
+            }
+        },
+        { image: ogImage }
+    );
 }
 
 export default async function CoursePage({ params }: CoursePageProps) {
@@ -69,13 +78,23 @@ export default async function CoursePage({ params }: CoursePageProps) {
             {/* Live course banner: 80vh photo under a 63% navy overlay with the 68px title. */}
             <PageHero
                 title={course.title}
-                image={course.heroImage ?? detail.hero.image}
+                image={course.heroImage ?? course.image ?? detail.hero.image}
                 tint
-                className='md:h-[400px] lg:h-[80vh] lg:min-h-[400px]'
-            />
+                className='md:h-[400px] lg:h-[80vh] lg:min-h-[400px]'>
+                <CourseHeroMeta course={course} />
+            </PageHero>
+            <Breadcrumbs items={[{ label: 'Courses', href: '/courses' }, { label: course.title }]} />
             <CourseBodySection course={course} />
+            <RelatedCoursesSection slug={course.slug} />
             <CtaBanner />
-            <PageJsonLd path={coursePath(course)} fallback={courseJsonLd(course)} />
+            <PageJsonLd
+                path={coursePath(course)}
+                fallback={courseJsonLd(course)}
+                breadcrumb={[
+                    { name: 'Courses', path: '/courses' },
+                    { name: course.title, path: coursePath(course) }
+                ]}
+            />
         </>
     );
 }

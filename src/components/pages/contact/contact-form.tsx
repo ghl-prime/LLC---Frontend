@@ -33,12 +33,12 @@ const buildSchema = ({ messages }: ContactFormCopy) =>
             .regex(/^\+?[0-9\s()-]{7,20}$/, messages.phone),
         subject: z.string().trim().min(1, messages.required),
         note: z.string().trim(),
-        website: z.string().optional(),
+        hpTrap: z.string().optional(),
         terms: z.boolean().refine((value) => value, messages.terms)
     });
 
 type ContactValues = z.infer<ReturnType<typeof buildSchema>>;
-type TextFieldName = Exclude<keyof ContactValues, 'terms' | 'note' | 'website'>;
+type TextFieldName = Exclude<keyof ContactValues, 'terms' | 'note' | 'hpTrap'>;
 
 const TEXT_FIELDS: ReadonlyArray<{ name: TextFieldName; type: 'text' | 'email' | 'tel'; autoComplete: string }> = [
     { name: 'fullName', type: 'text', autoComplete: 'name' },
@@ -71,13 +71,13 @@ export function ContactForm({ copy }: { copy: ContactFormCopy }) {
         formState: { errors, isSubmitting }
     } = useForm<ContactValues>({
         resolver: zodResolver(schema),
-        defaultValues: { fullName: '', email: '', phone: '', subject: '', note: '', website: '', terms: false }
+        defaultValues: { fullName: '', email: '', phone: '', subject: '', note: '', hpTrap: '', terms: false }
     });
 
     const onSubmit = async (values: ContactValues) => {
         setSent(null);
         setFailure(null);
-        const result = await submitContact(values);
+        const result = await submitContact({ ...values, website: values.hpTrap });
         if (result.ok) {
             setSent(result.message);
             reset();
@@ -95,8 +95,8 @@ export function ContactForm({ copy }: { copy: ContactFormCopy }) {
         <form noValidate onSubmit={handleSubmit(onSubmit)} className='relative flex flex-col gap-[22px] px-0.5'>
             {/* Honeypot: hidden from people, filled by bots. */}
             <div className='absolute -left-[9999px] h-px w-px overflow-hidden' aria-hidden='true'>
-                <label htmlFor='contact-website'>Website</label>
-                <input id='contact-website' type='text' tabIndex={-1} autoComplete='off' {...register('website')} />
+                <label htmlFor='contact-hp-trap'>Leave this field empty</label>
+                <input id='contact-hp-trap' type='text' tabIndex={-1} autoComplete='off' {...register('hpTrap')} />
             </div>
             {TEXT_FIELDS.map(({ name, type, autoComplete }) => {
                 const field = fields[name];

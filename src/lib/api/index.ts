@@ -8,12 +8,16 @@ export { getSiteConfig, getNavigation, contactLines, hoursLines, staticNavigatio
 export { getPageSection, type PageSlug } from './pages';
 export {
     buildMetadata,
+    type MetadataOptions,
     getPageJsonLd,
     getPageSeo,
     getSitemapEntries,
     organizationJsonLd,
     courseJsonLd,
     articleJsonLd,
+    breadcrumbJsonLd,
+    contactJsonLd,
+    type Crumb,
     type JsonLdObject
 } from './seo';
 export {
@@ -21,6 +25,11 @@ export {
     getCourseCards,
     getCourseMap,
     getCourseSlugs,
+    getCourseListing,
+    getRelatedCourses,
+    COURSES_PAGE_SIZE,
+    type CourseListing,
+    type CourseListingParams,
     getDirectoryCourses,
     type CourseLookup
 } from './courses';

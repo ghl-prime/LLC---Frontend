@@ -24,12 +24,14 @@ export async function CourseBodySection({ course }: { course: Course }) {
                         <CourseContactAside variant='detail' className='w-full sm:max-w-[348px] lg:max-w-none' />
                     </div>
                     <div className='flex min-w-0 flex-1 flex-col gap-10 lg:p-6'>
-                        <CourseTabs
-                            labels={tabs.map((tab) => tab.label)}
-                            panels={tabs.map((tab) => (
-                                <CourseTabPanel key={tab.label} tab={tab} />
-                            ))}
-                        />
+                        {tabs.length > 0 ? (
+                            <CourseTabs
+                                labels={tabs.map((tab) => tab.label)}
+                                panels={tabs.map((tab) => (
+                                    <CourseTabPanel key={tab.label} tab={tab} />
+                                ))}
+                            />
+                        ) : null}
                         <CourseInterestedCard />
                     </div>
                 </div>

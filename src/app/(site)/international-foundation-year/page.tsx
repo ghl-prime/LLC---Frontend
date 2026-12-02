@@ -44,7 +44,7 @@ export default function InternationalFoundationYearPage() {
             <StudyLocationSection />
             <AlumniSection />
             <CtaBanner />
-            <PageJsonLd path='/international-foundation-year' />
+            <PageJsonLd path='/international-foundation-year' breadcrumb={[{ name: 'International Foundation Year', path: '/international-foundation-year' }]} />
         </>
     );
 }

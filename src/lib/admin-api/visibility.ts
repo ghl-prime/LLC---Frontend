@@ -192,7 +192,14 @@ export interface VisibilityOverview {
     overall: OverallSummary;
     byProvider: ProviderSummary[];
     schedule: VisibilitySchedule;
-    trafficMetrics: { available: boolean; note?: string };
+    /** Website traffic from the cookieless analytics; separate from answer mentions. */
+    trafficMetrics: {
+        available: boolean;
+        note?: string;
+        periodDays?: number;
+        aiReferrals?: { visits: number; byAssistant: { name: string; visits: number }[] };
+        aiCrawlers?: { hits: number; byBot: { bot: string; hits: number }[]; ingestConfigured: boolean };
+    };
 }
 
 export interface LatestCell {
@@ -240,7 +247,46 @@ export interface QuestionHistory {
     results: VisibilityResult[];
 }
 
+export type ConnectionId = 'gemini' | 'brave' | 'gsc' | 'bing' | 'business';
+export type ConnectionSource = 'database' | 'env' | 'none';
+
+export interface ConnectionField {
+    name: string;
+    label: string;
+    secret: boolean;
+    required: boolean;
+    configured: boolean;
+    source: ConnectionSource;
+    /** Last four characters of a saved secret (or ''); never the secret itself. */
+    hint: string;
+    /** Value of non-secret fields only. */
+    value: string | null;
+    updatedAt: string | null;
+    updatedBy: string | null;
+}
+
+export interface Connection {
+    id: ConnectionId;
+    label: string;
+    testable: boolean;
+    configured: boolean;
+    source: ConnectionSource;
+    status: 'connected' | 'env' | 'not_configured';
+    updatedAt: string | null;
+    updatedBy: string | null;
+    fields: ConnectionField[];
+}
+
+export interface ConnectionTestResult {
+    ok: boolean;
+    code: string;
+    message: string;
+    testedAt: string;
+    durationMs: number;
+}
+
 export const visibilityPaths = {
+    connections: `${BASE}/connections`,
     overview: `${BASE}/overview`,
     providers: `${BASE}/providers`,
     schedule: `${BASE}/schedule`,
@@ -261,17 +307,19 @@ export const visibilityApi = {
     updateSchedule: (patch: Partial<Omit<VisibilitySchedule, 'nextRunAt'>>) =>
         api.put<VisibilitySchedule>(visibilityPaths.schedule, patch),
 
-    listQuestions: (query: { page?: number; limit?: number; isActive?: boolean; topic?: string; search?: string } = {}) =>
-        api.get<VisibilityQuestion[]>(visibilityPaths.questions, query),
+    listQuestions: (
+        query: { page?: number; limit?: number; isActive?: boolean; topic?: string; search?: string } = {}
+    ) => api.get<VisibilityQuestion[]>(visibilityPaths.questions, query),
     createQuestion: (input: QuestionInput) => api.post<VisibilityQuestion>(visibilityPaths.questions, input),
     updateQuestion: (id: string, patch: Partial<QuestionInput>) =>
         api.patch<VisibilityQuestion>(`${visibilityPaths.questions}/${id}`, patch),
     setQuestionActive: (id: string, isActive: boolean) =>
         api.patch<VisibilityQuestion>(`${visibilityPaths.questions}/${id}`, { isActive }),
-    seedStarter: () =>
-        api.post<{ inserted: number; skipped: boolean }>(`${visibilityPaths.questions}/seed-starter`),
-    history: (id: string, query: { page?: number; limit?: number; provider?: ProviderId; from?: string; to?: string } = {}) =>
-        api.get<QuestionHistory>(visibilityPaths.history(id), query),
+    seedStarter: () => api.post<{ inserted: number; skipped: boolean }>(`${visibilityPaths.questions}/seed-starter`),
+    history: (
+        id: string,
+        query: { page?: number; limit?: number; provider?: ProviderId; from?: string; to?: string } = {}
+    ) => api.get<QuestionHistory>(visibilityPaths.history(id), query),
 
     listRuns: (limit = 10) => api.get<VisibilityRun[]>(visibilityPaths.runs, { limit }),
     currentRun: () => api.get<VisibilityRun | null>(visibilityPaths.currentRun),
@@ -286,6 +334,12 @@ export const visibilityApi = {
     trends: (weeks = 12, provider?: ProviderId) => api.get<TrendsReport>(visibilityPaths.trends, { weeks, provider }),
     competitors: (limit = 20, provider?: ProviderId) =>
         api.get<CompetitorsReport>(visibilityPaths.competitors, { limit, provider }),
+
+    saveConnection: (id: ConnectionId, values: Record<string, string>) =>
+        api.put<Connection>(`${visibilityPaths.connections}/${id}`, { values }),
+    clearConnection: (id: ConnectionId) => api.delete<Connection>(`${visibilityPaths.connections}/${id}`),
+    testConnection: (id: ConnectionId) =>
+        api.post<ConnectionTestResult>(`${visibilityPaths.connections}/${id}/test`),
 
     addManualResult: (input: ManualResultInput) => api.post<VisibilityResult>(`${BASE}/results/manual`, input)
 };

@@ -44,3 +44,18 @@ export function assetUrl(src: string): string {
     if (src.startsWith('/uploads/') && API_ORIGIN) return `${API_ORIGIN}${src}`;
     return src;
 }
+
+/** Remote hosts `next/image` may optimise (see next.config.ts); anything else must be served as-is, not crash. */
+const OPTIMISED_HOSTS = new Set(['londonlanguageclub.co.uk', 'www.londonlanguageclub.co.uk']);
+
+/** True for an absolute image URL on a host that is not allow-listed for optimisation. */
+export function imageUnoptimized(src: string): boolean {
+    if (!/^https?:\/\//.test(src)) return false;
+    try {
+        const url = new URL(src);
+        if (API_ORIGIN && url.origin === new URL(API_ORIGIN).origin) return false;
+        return !(OPTIMISED_HOSTS.has(url.hostname) && url.pathname.startsWith('/wp-content/uploads/'));
+    } catch {
+        return true;
+    }
+}

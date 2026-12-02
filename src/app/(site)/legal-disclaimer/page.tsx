@@ -23,7 +23,7 @@ export default async function LegalDisclaimerPage() {
         <>
             <LegalDocument content={legalDisclaimer} />
             <CtaBanner />
-            <PageJsonLd path='/legal-disclaimer' />
+            <PageJsonLd path='/legal-disclaimer' breadcrumb={[{ name: 'Legal Disclaimer', path: '/legal-disclaimer' }]} />
         </>
     );
 }

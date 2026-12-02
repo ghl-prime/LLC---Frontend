@@ -23,7 +23,7 @@ export default async function PrivacyPolicyPage() {
         <>
             <LegalDocument content={privacyPolicy} />
             <CtaBanner />
-            <PageJsonLd path='/privacy-policy' />
+            <PageJsonLd path='/privacy-policy' breadcrumb={[{ name: 'Privacy Policy', path: '/privacy-policy' }]} />
         </>
     );
 }

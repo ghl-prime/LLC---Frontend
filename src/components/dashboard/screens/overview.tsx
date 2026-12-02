@@ -17,6 +17,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/lib/admin-api/auth';
 
+import { VisitorsCard } from '../analytics-card';
 import { useShellData } from '../shell/shell';
 import {
     Badge,
@@ -64,6 +65,7 @@ export default function OverviewScreen() {
             ) : (
                 <>
                     <div className='grid gap-4 sm:grid-cols-2 xl:grid-cols-4'>
+                        <VisitorsCard />
                         <StatCard
                             label='Courses'
                             icon={GraduationCap}

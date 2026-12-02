@@ -24,7 +24,7 @@ export default async function CareerPage() {
             <RecruitingTicker />
             <JoinTeamSection />
             <CtaBanner />
-            <PageJsonLd path='/career' />
+            <PageJsonLd path='/career' breadcrumb={[{ name: 'Career', path: '/career' }]} />
         </>
     );
 }

@@ -33,7 +33,7 @@ export default async function ServicesPage() {
             <ApplicationSection />
             <MockInterviewsSection />
             <CtaBanner />
-            <PageJsonLd path='/services' />
+            <PageJsonLd path='/services' breadcrumb={[{ name: 'Services', path: '/services' }]} />
         </>
     );
 }

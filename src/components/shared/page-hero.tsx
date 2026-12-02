@@ -1,7 +1,10 @@
+import type { ReactNode } from 'react';
+
 import Image from 'next/image';
 
 import { Reveal } from '@/components/motion';
 import { Heading } from '@/components/shared/typography';
+import { imageUnoptimized } from '@/lib/api/config';
 import { cn } from '@/lib/utils';
 import type { ImageAsset } from '@/types';
 
@@ -15,6 +18,8 @@ interface PageHeroProps {
     position?: 'center' | 'top';
     /** Live sub-pages fade the banner title up; opt-in per page. */
     animateTitle?: boolean;
+    /** Extra content under the title (e.g. course category / level chips). */
+    children?: ReactNode;
     className?: string;
 }
 
@@ -29,6 +34,7 @@ export function PageHero({
     tint = false,
     position = 'center',
     animateTitle = false,
+    children,
     className
 }: PageHeroProps) {
     const heading = (
@@ -47,12 +53,14 @@ export function PageHero({
                 alt={image.alt}
                 fill
                 priority
+                unoptimized={imageUnoptimized(image.src)}
                 sizes='100vw'
                 className={cn('object-cover', position === 'top' ? 'object-top' : 'object-center')}
             />
             {tint ? <div className='absolute inset-0 bg-navy/55' aria-hidden='true' /> : null}
             <div className='relative mx-auto w-full max-w-site px-5'>
                 {animateTitle ? <Reveal distance={24}>{heading}</Reveal> : heading}
+                {children}
             </div>
         </section>
     );

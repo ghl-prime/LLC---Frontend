@@ -23,7 +23,7 @@ export default function InternationalFoundationYearApplicationPage() {
             <ApplicationHero />
             <ApplicationFormSection />
             <CtaBanner />
-            <PageJsonLd path={path} />
+            <PageJsonLd path={path} breadcrumb={[{ name: 'International Foundation Year', path: '/international-foundation-year' }, { name: 'Application', path }]} />
         </>
     );
 }

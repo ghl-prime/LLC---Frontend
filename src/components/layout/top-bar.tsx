@@ -14,7 +14,7 @@ const divider = <span className='hidden h-[19px] w-px bg-white sm:block' aria-hi
 export async function TopBar() {
     const [site, { topBarCta }] = await Promise.all([getSiteConfig(), getNavigation()]);
     return (
-        <div className='bg-navy text-white'>
+        <div className='hidden bg-navy text-white md:block'>
             <ChromeContainer className='flex min-h-[52px] flex-wrap items-center justify-between gap-x-6 gap-y-2 py-2.5'>
                 <div className='flex flex-wrap items-center gap-x-5 gap-y-1'>
                     <a href={site.phone.href} className={itemClasses}>

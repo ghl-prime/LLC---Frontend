@@ -47,6 +47,7 @@ import {
 import { cn } from '@/lib/utils';
 
 import { useConfirm } from '../confirm';
+import { ConnectionsTab } from './visibility-connections';
 import { Drawer, Modal } from '../drawer';
 import { CheckField, SelectField, SwitchField, TagsField, TextAreaField, TextField } from '../fields';
 import {
@@ -68,13 +69,14 @@ import {
     formatDate
 } from '../ui';
 
-type Tab = 'overview' | 'questions' | 'runs' | 'providers' | 'manual';
+type Tab = 'overview' | 'questions' | 'runs' | 'providers' | 'connections' | 'manual';
 
 const TABS: { value: Tab; label: string }[] = [
     { value: 'overview', label: 'Overview' },
     { value: 'questions', label: 'Questions' },
     { value: 'runs', label: 'Runs' },
     { value: 'providers', label: 'Providers & schedule' },
+    { value: 'connections', label: 'Connections' },
     { value: 'manual', label: 'Manual entry' }
 ];
 
@@ -114,6 +116,7 @@ export default function VisibilityScreen() {
             {tab === 'questions' ? <QuestionsTab /> : null}
             {tab === 'runs' ? <RunsTab /> : null}
             {tab === 'providers' ? <ProvidersTab /> : null}
+            {tab === 'connections' ? <ConnectionsTab /> : null}
             {tab === 'manual' ? <ManualTab /> : null}
         </div>
     );
@@ -197,7 +200,9 @@ function OverviewTab({ onNavigate }: Readonly<{ onNavigate: (tab: Tab) => void }
                     description='Average position is per provider only (a list rank, organic rank and Search Console position are not comparable).'
                 />
                 {o.byProvider.length === 0 ? (
-                    <p className='px-5 py-6 type-small text-ink-muted'>No results yet. Start a run or add a manual result.</p>
+                    <p className='px-5 py-6 type-small text-ink-muted'>
+                        No results yet. Start a run or add a manual result.
+                    </p>
                 ) : (
                     <div className='overflow-x-auto'>
                         <table className='w-full min-w-[560px] text-sm'>
@@ -322,7 +327,44 @@ function OverviewTab({ onNavigate }: Readonly<{ onNavigate: (tab: Tab) => void }
                             'This app does not record referral visits or AI-crawler requests, so there is no traffic metric.'}
                     </p>
                 </Card>
-            ) : null}
+            ) : (
+                <Card className='p-5'>
+                    <div className='flex flex-wrap items-baseline justify-between gap-2'>
+                        <p className='text-sm font-medium text-ink'>
+                            Website traffic from AI (last {o.trafficMetrics.periodDays ?? 30} days)
+                        </p>
+                        <a href='/dashboard/analytics' className='type-small text-link hover:underline'>
+                            Open analytics
+                        </a>
+                    </div>
+                    <p className='mt-1 type-small text-ink-muted'>{o.trafficMetrics.note}</p>
+                    <div className='mt-3 grid gap-4 sm:grid-cols-2'>
+                        <div>
+                            <p className='font-poppins text-2xl font-semibold text-navy'>
+                                {o.trafficMetrics.aiReferrals?.visits ?? 0}
+                            </p>
+                            <p className='type-small text-ink-muted'>Visits referred by AI assistants</p>
+                            <p className='mt-1 text-xs text-ink-muted'>
+                                {o.trafficMetrics.aiReferrals?.byAssistant
+                                    .map((a) => `${a.name} ${a.visits}`)
+                                    .join(' · ') || 'None yet'}
+                            </p>
+                        </div>
+                        <div>
+                            <p className='font-poppins text-2xl font-semibold text-navy'>
+                                {o.trafficMetrics.aiCrawlers?.hits ?? 0}
+                            </p>
+                            <p className='type-small text-ink-muted'>Requests by AI crawlers</p>
+                            <p className='mt-1 text-xs text-ink-muted'>
+                                {o.trafficMetrics.aiCrawlers?.byBot.map((b) => `${b.bot} ${b.hits}`).join(' · ') ||
+                                    (o.trafficMetrics.aiCrawlers?.ingestConfigured
+                                        ? 'None yet'
+                                        : 'Crawler logging not configured')}
+                            </p>
+                        </div>
+                    </div>
+                </Card>
+            )}
         </div>
     );
 }
@@ -379,7 +421,9 @@ function Matrix({ report }: Readonly<{ report: LatestReport }>) {
 
     if (rows.length === 0) return <p className='px-5 py-6 type-small text-ink-muted'>No questions yet.</p>;
     if (providers.length === 0) {
-        return <p className='px-5 py-6 type-small text-ink-muted'>No results yet. Start a run or add a manual result.</p>;
+        return (
+            <p className='px-5 py-6 type-small text-ink-muted'>No results yet. Start a run or add a manual result.</p>
+        );
     }
     return (
         <div className='overflow-x-auto'>
@@ -412,12 +456,22 @@ function Matrix({ report }: Readonly<{ report: LatestReport }>) {
                                                 className='inline-flex flex-col items-center'
                                                 title={`${formatDate(cell.checkedAt, true)} (${cell.source}), ${cell.citations} citation(s)`}>
                                                 {cell.mentioned ? (
-                                                    <CircleCheck className='size-5 text-success' aria-label='Mentioned' />
+                                                    <CircleCheck
+                                                        className='size-5 text-success'
+                                                        aria-label='Mentioned'
+                                                    />
                                                 ) : (
-                                                    <CircleX className='size-5 text-crimson' aria-label='Not mentioned' />
+                                                    <CircleX
+                                                        className='size-5 text-crimson'
+                                                        aria-label='Not mentioned'
+                                                    />
                                                 )}
                                                 <span className='text-xs text-ink-muted'>
-                                                    {cell.position !== null ? `#${cell.position}` : cell.mentioned ? 'n/a' : ''}
+                                                    {cell.position !== null
+                                                        ? `#${cell.position}`
+                                                        : cell.mentioned
+                                                          ? 'n/a'
+                                                          : ''}
                                                 </span>
                                             </span>
                                         )}
@@ -443,7 +497,13 @@ interface QuestionDraft {
     isActive: boolean;
 }
 
-const blankQuestion = (): QuestionDraft => ({ question: '', keyword: '', topic: 'general', order: '0', isActive: true });
+const blankQuestion = (): QuestionDraft => ({
+    question: '',
+    keyword: '',
+    topic: 'general',
+    order: '0',
+    isActive: true
+});
 
 type QuestionSort = 'order' | 'question' | 'topic' | 'updated';
 
@@ -748,7 +808,12 @@ function HistoryDrawer({ question, onClose }: Readonly<{ question: VisibilityQue
         { limit: 100, provider: provider || undefined }
     );
     return (
-        <Drawer open={question !== null} onClose={onClose} title='Question history' description={question?.question} wide>
+        <Drawer
+            open={question !== null}
+            onClose={onClose}
+            title='Question history'
+            description={question?.question}
+            wide>
             <div className='mb-4'>
                 <FilterSelect
                     label='Provider'
@@ -778,7 +843,9 @@ function HistoryDrawer({ question, onClose }: Readonly<{ question: VisibilityQue
                                 {r.error ? (
                                     <Badge tone='danger'>Error</Badge>
                                 ) : r.mentioned ? (
-                                    <Badge tone='success'>Mentioned{r.position !== null ? ` #${r.position}` : ''}</Badge>
+                                    <Badge tone='success'>
+                                        Mentioned{r.position !== null ? ` #${r.position}` : ''}
+                                    </Badge>
                                 ) : (
                                     <Badge tone='neutral'>Not mentioned</Badge>
                                 )}
@@ -802,7 +869,9 @@ function HistoryDrawer({ question, onClose }: Readonly<{ question: VisibilityQue
                             ) : null}
                             {r.citations.length > 0 ? (
                                 <details className='mt-2 text-xs'>
-                                    <summary className='cursor-pointer text-navy'>{r.citations.length} citation(s)</summary>
+                                    <summary className='cursor-pointer text-navy'>
+                                        {r.citations.length} citation(s)
+                                    </summary>
                                     <ul className='mt-1 space-y-0.5 break-all text-ink-muted'>
                                         {r.citations.map((c) => (
                                             <li key={c}>{c}</li>
@@ -970,7 +1039,9 @@ function RunsTab() {
                         </div>
                     )}
                     {active ? (
-                        <p className='mt-3 text-xs text-ink-muted'>A run is in progress; wait for it to finish first.</p>
+                        <p className='mt-3 text-xs text-ink-muted'>
+                            A run is in progress; wait for it to finish first.
+                        </p>
                     ) : null}
                 </div>
             </Card>
@@ -1013,8 +1084,12 @@ function RunsTab() {
                                         </td>
                                         <td className='px-3 py-2.5'>
                                             {r.completed}/{r.total}
-                                            {r.failed ? <span className='text-crimson'> · {r.failed} failed</span> : null}
-                                            {r.skipped ? <span className='text-ink-muted'> · {r.skipped} skipped</span> : null}
+                                            {r.failed ? (
+                                                <span className='text-crimson'> · {r.failed} failed</span>
+                                            ) : null}
+                                            {r.skipped ? (
+                                                <span className='text-ink-muted'> · {r.skipped} skipped</span>
+                                            ) : null}
                                         </td>
                                         <td className='px-3 py-2.5'>{r.errors.length || '-'}</td>
                                     </tr>
@@ -1084,8 +1159,7 @@ function RunDetail({ run }: Readonly<{ run: VisibilityRun }>) {
             ) : null}
             {run.skippedProviders.length > 0 ? (
                 <p className='text-xs text-ink-muted'>
-                    Skipped:{' '}
-                    {run.skippedProviders.map((s) => `${providerLabel(s.provider)} (${s.reason})`).join(', ')}
+                    Skipped: {run.skippedProviders.map((s) => `${providerLabel(s.provider)} (${s.reason})`).join(', ')}
                 </p>
             ) : null}
             {run.errors.length > 0 ? (
@@ -1096,8 +1170,7 @@ function RunDetail({ run }: Readonly<{ run: VisibilityRun }>) {
                     <ul className='mt-2 space-y-1.5'>
                         {run.errors.map((e, i) => (
                             <li key={`${e.at}-${i}`} className='rounded-lg bg-crimson-soft px-3 py-2 text-xs text-ink'>
-                                <span className='font-medium'>{providerLabel(e.provider)}</span> · {e.code}:{' '}
-                                {e.message}
+                                <span className='font-medium'>{providerLabel(e.provider)}</span> · {e.code}: {e.message}
                                 <span className='ml-1 text-ink-muted'>({formatDate(e.at, true)})</span>
                             </li>
                         ))}
@@ -1117,7 +1190,7 @@ function ProvidersTab() {
             <Card>
                 <CardHeader
                     title='Providers'
-                    description='Keys are read from server environment variables only; values are never shown.'
+                    description='Keys come from the Connections tab or, as a fallback, server environment variables; values are never shown.'
                 />
                 <div className='p-5'>
                     {providers.error ? (
@@ -1129,7 +1202,9 @@ function ProvidersTab() {
                             {providers.data.automatic.map((p) => (
                                 <div key={p.id} className='rounded-xl border border-dash-line p-4'>
                                     <div className='flex flex-wrap items-center gap-2'>
-                                        <span className='text-sm font-medium text-ink'>{p.label ?? providerLabel(p.id)}</span>
+                                        <span className='text-sm font-medium text-ink'>
+                                            {p.label ?? providerLabel(p.id)}
+                                        </span>
                                         <Badge tone={p.configured ? 'success' : 'neutral'}>
                                             {p.configured ? 'Configured' : 'Not configured'}
                                         </Badge>
@@ -1139,7 +1214,9 @@ function ProvidersTab() {
                                         <p className='mt-2 text-xs text-ink-muted'>
                                             Env:{' '}
                                             {p.requiredEnv.map((name) => (
-                                                <code key={name} className='mr-1 rounded bg-surface-soft px-1.5 py-0.5 text-ink'>
+                                                <code
+                                                    key={name}
+                                                    className='mr-1 rounded bg-surface-soft px-1.5 py-0.5 text-ink'>
                                                     {name}
                                                 </code>
                                             ))}
@@ -1205,7 +1282,9 @@ function ScheduleCard() {
             <CardHeader
                 title='Weekly schedule'
                 description={
-                    data?.enabled && data.nextRunAt ? `Next run ${formatDate(data.nextRunAt, true)}` : 'Automatic weekly run'
+                    data?.enabled && data.nextRunAt
+                        ? `Next run ${formatDate(data.nextRunAt, true)}`
+                        : 'Automatic weekly run'
                 }
                 actions={<CalendarClock className='size-5 text-navy' aria-hidden='true' />}
             />

@@ -48,7 +48,7 @@ export default function MedicalFoundationPage() {
             <StudentExperienceSection />
             <ReadyCtaSection />
             <CtaBanner />
-            <PageJsonLd path='/medical-foundation' />
+            <PageJsonLd path='/medical-foundation' breadcrumb={[{ name: 'Medical Foundation Programme', path: '/medical-foundation' }]} />
         </>
     );
 }

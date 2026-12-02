@@ -1,4 +1,5 @@
 import {
+    BarChart3,
     BookOpen,
     FileText,
     FolderOpen,
@@ -45,6 +46,13 @@ export const NAV: NavEntry[] = [
         minRole: 'editor',
         subtitle: 'Manage your content',
         exact: true
+    },
+    {
+        href: '/dashboard/analytics',
+        label: 'Analytics',
+        icon: BarChart3,
+        minRole: 'editor',
+        subtitle: 'Website visitors, sources and AI crawlers'
     },
     {
         href: '/dashboard/courses',

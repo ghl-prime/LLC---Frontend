@@ -40,7 +40,7 @@ export default async function AboutUsPage() {
             <QualityAssuranceSection />
             <FaqSection title={aboutFaq.title} items={aboutFaq.items} />
             <CtaBanner />
-            <PageJsonLd path='/about-us' />
+            <PageJsonLd path='/about-us' breadcrumb={[{ name: 'About Us', path: '/about-us' }]} />
         </>
     );
 }

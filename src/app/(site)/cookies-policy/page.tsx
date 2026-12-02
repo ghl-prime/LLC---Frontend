@@ -23,7 +23,7 @@ export default async function CookiesPolicyPage() {
         <>
             <LegalDocument content={cookiesPolicy} />
             <CtaBanner />
-            <PageJsonLd path='/cookies-policy' />
+            <PageJsonLd path='/cookies-policy' breadcrumb={[{ name: 'Cookies Policy', path: '/cookies-policy' }]} />
         </>
     );
 }

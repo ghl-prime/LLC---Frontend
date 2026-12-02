@@ -4,7 +4,7 @@ import { ContactSection } from '@/components/pages/contact';
 import { CtaBanner, PageHero } from '@/components/shared';
 import { PageJsonLd } from '@/components/shared/json-ld';
 import { contactHero as contactHeroFallback, contactMetadata } from '@/content/contact';
-import { buildMetadata, getPageSection } from '@/lib/api';
+import { buildMetadata, contactJsonLd, getPageSection } from '@/lib/api';
 
 export function generateMetadata(): Promise<Metadata> {
     return buildMetadata('/contact', {
@@ -28,7 +28,11 @@ export default async function ContactPage() {
             />
             <ContactSection />
             <CtaBanner />
-            <PageJsonLd path='/contact' />
+            <PageJsonLd
+                path='/contact'
+                fallback={contactJsonLd()}
+                breadcrumb={[{ name: 'Contact', path: '/contact' }]}
+            />
         </>
     );
 }

@@ -64,7 +64,7 @@ function buildSchema(copy: ApplicationFormCopy) {
         qualification: oneOf(copy.qualification.options),
         intake: oneOf(copy.intake.options),
         postcode: z.string().trim().min(1, messages.required).max(20),
-        website: z.string().optional(),
+        hpTrap: z.string().optional(),
         consent: z.boolean().refine((value) => value, messages.consent)
     });
 }
@@ -127,7 +127,7 @@ export function ApplicationForm({ copy, meta }: { copy: ApplicationFormCopy; met
             qualification: '',
             intake: '',
             postcode: '',
-            website: '',
+            hpTrap: '',
             consent: false
         }
     });
@@ -137,7 +137,7 @@ export function ApplicationForm({ copy, meta }: { copy: ApplicationFormCopy; met
         const mobile = `+${values.mobile.replace(/[^0-9]/g, '')}`;
         const result = await submitGenericForm({
             ...meta,
-            website: values.website,
+            website: values.hpTrap,
             fields: [
                 { key: 'fullName', label: copy.fullName.label, value: values.fullName },
                 { key: 'mobile', label: copy.mobile.label, value: mobile },
@@ -187,8 +187,8 @@ export function ApplicationForm({ copy, meta }: { copy: ApplicationFormCopy; met
             className='relative flex flex-col gap-5 rounded-sm border border-line bg-surface p-6 shadow-float sm:p-10'>
             {/* Honeypot: hidden from people, filled by bots. */}
             <div className='absolute -left-[9999px] h-px w-px overflow-hidden' aria-hidden='true'>
-                <label htmlFor='ify-website'>Website</label>
-                <input id='ify-website' type='text' tabIndex={-1} autoComplete='off' {...register('website')} />
+                <label htmlFor='ify-hp-trap'>Leave this field empty</label>
+                <input id='ify-hp-trap' type='text' tabIndex={-1} autoComplete='off' {...register('hpTrap')} />
             </div>
             <Field id='ify-fullName' label={copy.fullName.label} error={errors.fullName?.message}>
                 <input

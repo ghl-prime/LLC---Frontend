@@ -28,12 +28,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const url = (path: string) => new URL(path, site.url).toString();
 
     if (entries) {
-        return entries.map((entry) => ({
-            url: url(entry.path),
-            lastModified: entry.lastModified,
-            changeFrequency: entry.changeFrequency,
-            priority: entry.priority
-        }));
+        // `/courses/category/*` SEO rows have no page on this site (filters live in `/courses?category=`).
+        return entries
+            .filter((entry) => !entry.path.startsWith('/courses/category/'))
+            .map((entry) => ({
+                url: url(entry.path),
+                lastModified: entry.lastModified,
+                changeFrequency: entry.changeFrequency,
+                priority: entry.priority
+            }));
     }
 
     const lastModified = new Date();
