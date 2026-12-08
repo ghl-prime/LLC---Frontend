@@ -67,9 +67,9 @@
     --shadow-header: 0 0 24px 0 rgb(0 0 0 / 0.11);
     --shadow-bubble: 0 0 10px 0 rgb(0 0 0 / 0.22);
 
-    /* Containers — 1200px boxed width with 20px gutters = 1160px of content (as on the live site) */
-    --container-wide: 1200px;
-    --container-site: 1200px;
+    /* Containers — 1300px boxed width with 20px gutters = 1260px of content */
+    --container-wide: 1300px;
+    --container-site: 1300px;
     --container-narrow: 960px;
     --container-faq: 920px;
     --container-banner: 1000px;
@@ -82,6 +82,8 @@
     --animate-accordion-up: accordion-up 200ms var(--ease-card);
     --animate-marquee-left: marquee-left var(--marquee-duration, 60s) linear infinite;
     --animate-marquee-right: marquee-right var(--marquee-duration, 60s) linear infinite;
+    --animate-float-soft: float-soft 6s ease-in-out infinite;
+    --animate-hero-zoom: hero-zoom 14s cubic-bezier(0.2, 0, 0, 1) forwards;
 
     @keyframes accordion-down {
         from {
@@ -105,6 +107,23 @@
         }
         to {
             transform: translateX(-50%);
+        }
+    }
+    @keyframes float-soft {
+        0%,
+        100% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(-6px);
+        }
+    }
+    @keyframes hero-zoom {
+        from {
+            transform: scale(1.08);
+        }
+        to {
+            transform: scale(1);
         }
     }
     @keyframes marquee-right {
@@ -516,5 +535,93 @@
     .blog-prose hr {
         border: 0;
         border-top: 1px solid var(--color-line);
+    }
+}
+
+/*
+ * Premium primary button: a fill wipes in from the left on hover (navy by default; set --btn-fill to change it),
+ * a light sheen sweeps across once, the button lifts 2px and its icon tilts. Pressing scales it down slightly.
+ * The coral background stays put, so pair it with bg-coral and no hover:bg-* class.
+ */
+@utility btn-premium {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    box-shadow: 0 8px 20px -10px rgb(255 101 117 / 0.8);
+    transition:
+        translate 300ms ease-out,
+        scale 200ms ease-out,
+        box-shadow 300ms ease-out,
+        color 300ms ease-out;
+
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: var(--btn-fill, var(--color-navy));
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    &::after {
+        content: '';
+        position: absolute;
+        inset-block: 0;
+        left: -50%;
+        width: 33%;
+        transform: skewX(-12deg);
+        background: linear-gradient(to right, transparent, rgb(255 255 255 / 0.35), transparent);
+        pointer-events: none;
+    }
+
+    & svg:not(.animate-spin) {
+        transition: transform 300ms ease-out;
+    }
+
+    &:hover:not(:disabled) {
+        translate: 0 -2px;
+        box-shadow: 0 12px 26px -12px rgb(32 50 106 / 0.7);
+    }
+
+    &:hover:not(:disabled)::before {
+        transform: scaleX(1);
+    }
+
+    &:hover:not(:disabled)::after {
+        left: 130%;
+        transition: left 700ms ease-out;
+    }
+
+    &:hover:not(:disabled) svg:not(.animate-spin) {
+        transform: scale(1.1) rotate(-6deg);
+    }
+
+    &:active:not(:disabled) {
+        translate: 0 0;
+        scale: 0.97;
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--color-navy);
+        outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+
+        &::before,
+        & svg:not(.animate-spin) {
+            transition: none;
+        }
+
+        &::after {
+            display: none;
+        }
+
+        &:hover:not(:disabled) {
+            translate: none;
+        }
     }
 }

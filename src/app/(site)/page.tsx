@@ -3,7 +3,6 @@ import type { Metadata } from 'next';
 import {
     AboutSection,
     HeroSection,
-    IntroBanner,
     KeyServicesSection,
     LifeAtLlcSection,
     StatsBanner,
@@ -30,7 +29,6 @@ export default function HomePage() {
     return (
         <>
             <HeroSection />
-            <IntroBanner />
             <AboutSection />
             <StatsBanner />
             <StudyFlexiblySection />

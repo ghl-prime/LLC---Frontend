@@ -2,43 +2,77 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-import { Volume2, VolumeX } from 'lucide-react';
+import * as DialogPrimitive from '@radix-ui/react-dialog';
+import { Maximize2, Volume2, VolumeX, X } from 'lucide-react';
 
 interface HeroVideoProps {
     src: string;
     poster: string;
-    unmuteLabel: string;
 }
 
 /**
- * Full-width autoplaying intro video, as on the live site: starts muted with a centred "Tap to Unmute" card and a
- * round sound toggle at the bottom centre. Paused for visitors who prefer reduced motion.
+ * Muted, looping hero video that always plays (it restarts itself if the browser pauses it), with a small sound
+ * toggle and an expand button that opens the video full screen in a popup with controls.
  */
-export function HeroVideo({ src, poster, unmuteLabel }: HeroVideoProps) {
+export function HeroVideo({ src, poster }: HeroVideoProps) {
     const videoRef = useRef<HTMLVideoElement>(null);
+    const popupRef = useRef<HTMLVideoElement>(null);
     const [muted, setMuted] = useState(true);
-    const [prompted, setPrompted] = useState(true);
+    const [open, setOpen] = useState(false);
 
     useEffect(() => {
         const video = videoRef.current;
         if (!video) return;
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            video.pause();
-            return;
-        }
-        video.play().catch(() => {
-            /* Autoplay can be blocked (e.g. data-saver); the poster stays visible. */
-        });
+        const play = () => {
+            video.play().catch(() => {
+                /* Autoplay can be blocked (e.g. data-saver); the poster stays visible until the next attempt. */
+            });
+        };
+        const resume = () => {
+            if (document.visibilityState === 'visible' && video.paused) play();
+        };
+        play();
+        // Keep it playing: restart whenever the browser pauses it (tab switch, power saving, stalled stream).
+        video.addEventListener('pause', resume);
+        video.addEventListener('canplay', resume);
+        document.addEventListener('visibilitychange', resume);
+        return () => {
+            video.removeEventListener('pause', resume);
+            video.removeEventListener('canplay', resume);
+            document.removeEventListener('visibilitychange', resume);
+        };
     }, []);
 
-    const setSound = (nextMuted: boolean) => {
+    const toggleSound = () => {
         const video = videoRef.current;
         if (!video) return;
-        video.muted = nextMuted;
-        setMuted(nextMuted);
-        setPrompted(false);
-        if (!nextMuted) video.play().catch(() => undefined);
+        video.muted = !muted;
+        setMuted(!muted);
+        if (muted) video.play().catch(() => undefined);
     };
+
+    const openPopup = () => {
+        // Silence the hero video so only the popup plays sound.
+        const video = videoRef.current;
+        if (video) video.muted = true;
+        setMuted(true);
+        setOpen(true);
+    };
+
+    // Start the popup where the hero video is, with sound.
+    const startPopup = () => {
+        const popup = popupRef.current;
+        if (!popup) return;
+        popup.currentTime = videoRef.current?.currentTime ?? 0;
+        popup.muted = false;
+        popup.play().catch(() => {
+            popup.muted = true;
+            popup.play().catch(() => undefined);
+        });
+    };
+
+    const iconButton =
+        'flex size-10 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur-sm transition-colors duration-150 hover:bg-black/60';
 
     return (
         <>
@@ -50,30 +84,53 @@ export function HeroVideo({ src, poster, unmuteLabel }: HeroVideoProps) {
                 muted
                 loop
                 playsInline
-                preload='metadata'
-                aria-label='London Language Club introduction video'
+                autoPlay
+                preload='auto'
+                aria-hidden='true'
             />
-            {prompted ? (
+            <div className='absolute top-5 right-5 z-20 flex gap-2 lg:top-8 lg:right-8'>
+                <button type='button' onClick={openPopup} aria-label='Watch video full screen' className={iconButton}>
+                    <Maximize2 className='size-[18px]' aria-hidden='true' />
+                </button>
                 <button
                     type='button'
-                    onClick={() => setSound(false)}
-                    className='absolute top-1/2 left-1/2 z-10 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-4 rounded-2xl border-2 border-white/30 bg-black/70 px-[35px] py-[25px] text-white transition-colors duration-150 hover:bg-black/80'>
-                    <Volume2 className='size-6' aria-hidden='true' />
-                    <span className='font-heading text-lg font-bold'>{unmuteLabel}</span>
+                    onClick={toggleSound}
+                    aria-label={muted ? 'Turn video sound on' : 'Turn video sound off'}
+                    aria-pressed={!muted}
+                    className={iconButton}>
+                    {muted ? (
+                        <VolumeX className='size-[18px]' aria-hidden='true' />
+                    ) : (
+                        <Volume2 className='size-[18px]' aria-hidden='true' />
+                    )}
                 </button>
-            ) : null}
-            <button
-                type='button'
-                onClick={() => setSound(!muted)}
-                aria-label={muted ? 'Turn video sound on' : 'Turn video sound off'}
-                aria-pressed={!muted}
-                className='absolute bottom-5 left-1/2 z-10 flex size-[60px] -translate-x-1/2 items-center justify-center rounded-full bg-black/70 text-white shadow-card transition-colors duration-150 hover:bg-black/85'>
-                {muted ? (
-                    <VolumeX className='size-6' aria-hidden='true' />
-                ) : (
-                    <Volume2 className='size-6' aria-hidden='true' />
-                )}
-            </button>
+            </div>
+
+            <DialogPrimitive.Root open={open} onOpenChange={setOpen}>
+                <DialogPrimitive.Portal>
+                    <DialogPrimitive.Overlay className='fixed inset-0 z-50 bg-black data-[state=open]:animate-in data-[state=open]:fade-in-0' />
+                    <DialogPrimitive.Content
+                        aria-describedby={undefined}
+                        className='fixed inset-0 z-50 flex items-center justify-center outline-none data-[state=open]:animate-in data-[state=open]:zoom-in-95 data-[state=open]:fade-in-0'>
+                        <DialogPrimitive.Title className='sr-only'>London Language Club video</DialogPrimitive.Title>
+                        <video
+                            ref={popupRef}
+                            className='size-full object-contain'
+                            src={src}
+                            poster={poster}
+                            controls
+                            playsInline
+                            loop
+                            onLoadedMetadata={startPopup}
+                        />
+                        <DialogPrimitive.Close
+                            aria-label='Close video'
+                            className='absolute top-4 right-4 flex size-11 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-sm transition-colors duration-150 hover:bg-coral focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none sm:top-6 sm:right-6'>
+                            <X className='size-5' aria-hidden='true' />
+                        </DialogPrimitive.Close>
+                    </DialogPrimitive.Content>
+                </DialogPrimitive.Portal>
+            </DialogPrimitive.Root>
         </>
     );
 }

@@ -1,43 +1,43 @@
-import Link from 'next/link';
-
 import { Mail, Phone } from 'lucide-react';
 
 import { ChromeContainer } from '@/components/layout/chrome-container';
-import { SOCIAL_LABELS, SocialIcon, TOP_BAR_SOCIALS, WhatsAppSquareIcon } from '@/components/layout/social-icon';
-import { getNavigation, getSiteConfig } from '@/lib/api';
+import { BrandGlyph, SOCIAL_LABELS, SocialIcon, TOP_BAR_SOCIALS } from '@/components/layout/social-icon';
+import { getSiteConfig } from '@/lib/api';
 
 const itemClasses =
-    'type-label inline-flex items-center gap-2.5 text-white transition-opacity duration-150 hover:opacity-80';
-const divider = <span className='hidden h-[19px] w-px bg-white sm:block' aria-hidden='true' />;
+    'group type-label inline-flex items-center gap-2 text-white/90 transition-colors duration-150 hover:text-white';
+const badgeClasses = 'flex items-center justify-center transition-colors duration-150 group-hover:text-coral';
+const divider = <span className='hidden h-4 w-px bg-white/25 sm:block' aria-hidden='true' />;
 
-/** Navy utility bar (52px): call · WhatsApp · email on the left, appointment pill + socials on the right. */
+/** Navy utility bar (52px): call · WhatsApp · email on the left, socials on the right. */
 export async function TopBar() {
-    const [site, { topBarCta }] = await Promise.all([getSiteConfig(), getNavigation()]);
+    const site = await getSiteConfig();
     return (
         <div className='hidden bg-navy text-white md:block'>
             <ChromeContainer className='flex min-h-[52px] flex-wrap items-center justify-between gap-x-6 gap-y-2 py-2.5'>
                 <div className='flex flex-wrap items-center gap-x-5 gap-y-1'>
                     <a href={site.phone.href} className={itemClasses}>
-                        <Phone className='size-3.5 fill-current stroke-0' aria-hidden='true' />
+                        <span className={badgeClasses}>
+                            <Phone className='size-3.5' strokeWidth={2.2} aria-hidden='true' />
+                        </span>
                         <span className='tabular-nums'>{site.phone.display}</span>
                     </a>
                     {divider}
                     <a href={site.whatsapp.href} target='_blank' rel='noopener noreferrer' className={itemClasses}>
-                        <WhatsAppSquareIcon className='size-3.5' />
+                        <span className={badgeClasses}>
+                            <BrandGlyph glyph='whatsapp' className='size-3.5' />
+                        </span>
                         <span className='tabular-nums'>{site.whatsapp.display}</span>
                     </a>
                     {divider}
                     <a href={`mailto:${site.email}`} className={itemClasses}>
-                        <Mail className='size-3.5 fill-current stroke-navy' aria-hidden='true' />
+                        <span className={badgeClasses}>
+                            <Mail className='size-3.5' strokeWidth={2.2} aria-hidden='true' />
+                        </span>
                         <span>{site.email}</span>
                     </a>
                 </div>
-                <div className='flex items-center gap-7'>
-                    <Link
-                        href={topBarCta.href}
-                        className='inline-flex h-[30px] items-center rounded-full bg-coral px-3 type-pill text-white transition-colors duration-150 hover:bg-white hover:text-navy'>
-                        {topBarCta.label}
-                    </Link>
+                <div className='flex items-center'>
                     <ul className='flex items-center gap-[21px]'>
                         {TOP_BAR_SOCIALS.map((platform) => (
                             <li key={platform}>

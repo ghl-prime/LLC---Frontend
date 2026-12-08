@@ -19,6 +19,23 @@ export const homeHero = {
     unmuteLabel: 'Tap to Unmute'
 } as const;
 
+/** Text and highlight tiles over the hero video (CMS key `homeHeroContent`). */
+export const homeHeroContent = {
+    title: 'Find Your Perfect UK University Course',
+    lead: 'Free, personalised guidance to help you choose the right course, apply with confidence and succeed at top UK universities. From course selection and document checks to interview coaching and enrolment day, our multilingual advisers support you at every step.',
+    primaryCta: { label: 'Book an Appointment', href: '/contact' } satisfies LinkAction,
+    secondaryCta: { label: 'Explore Courses', href: '/courses' } satisfies LinkAction,
+    /** Tiles along the bottom of the hero; `tone` picks the icon/value colour, `icon` the glyph. */
+    highlights: [
+        { value: '4.9', label: 'Google Rating', icon: 'star', tone: 'amber' },
+        { value: '1,000+', label: 'Students Enrolled', icon: 'graduation', tone: 'blue' },
+        { value: '50+', label: 'UK Universities', icon: 'university', tone: 'crimson' },
+        { value: '15+', label: 'Languages Supported', icon: 'languages', tone: 'navy' },
+        { value: 'Free', label: 'Expert Guidance', icon: 'support', tone: 'orange' },
+        { value: 'London', label: 'Since 2017', icon: 'location', tone: 'teal' }
+    ]
+} as const;
+
 export const homeIntroHeadline = 'London Language Club: Find Your Perfect UK University Course - Free Expert Guidance';
 
 export const homeAbout = {
@@ -137,6 +154,25 @@ export const keyServices = {
     ] satisfies IconCard[]
 } as const;
 
+/** Longer card copy and the header CTA for Key Services (a new key, so the CMS `keyServices` block stays valid). */
+export const keyServicesDetails = {
+    cta: { label: 'Contact us', href: '/contact' },
+    descriptions: {
+        'Finding the Right University':
+            'We match you with universities that fit your career goals and budget, so you can compare your options with confidence before you apply.',
+        'Course Selection':
+            'Explore programmes tailored to your future. We help you understand what each course involves so you choose the one that suits you.',
+        'Document Preparation':
+            'Hassle-free documentation and compliance checking. We review your paperwork so your application is complete when you submit it.',
+        'Interview Preparation':
+            'Build confidence with mock interviews and coaching, so you know what to expect and can present yourself clearly on the day.',
+        'Preparation Classes':
+            'Get ready for academic and language requirements with classes that help you reach the standard your chosen course expects.',
+        'One-to-One Counselling':
+            'Personalised support for your journey, with an advisor who talks through your plans and guides you at every step.'
+    } as Record<string, string>
+};
+
 /** Two auto-scrolling course rows, in the same order as the live site. */
 export const subjectAreas = {
     eyebrow: 'Subject Areas',
@@ -245,7 +281,7 @@ export const testimonials = {
         avatar: { src: '/images/home/reviews/llc-profile.webp', alt: 'London Language Club - LLC on Google' },
         writeReview: 'Write a review'
     },
-    readMore: 'Read more',
+    readMore: 'Read the full review on Google',
     /** Google reviews as shown by the live site's review widget. */
     reviews: [
         {
