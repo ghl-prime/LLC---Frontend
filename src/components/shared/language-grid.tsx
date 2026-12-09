@@ -1,9 +1,16 @@
 import Image from 'next/image';
 
+import { Languages } from 'lucide-react';
+
 import { Container } from '@/components/layout/container';
 import { Reveal, stagger } from '@/components/motion';
-import { Heading } from '@/components/shared/typography';
-import { languages as languagesFallback, languagesTitle as languagesTitleFallback } from '@/content/languages';
+import { LanguageMarquee } from '@/components/shared/language-marquee';
+import { Eyebrow, Heading, Text } from '@/components/shared/typography';
+import {
+    languages as languagesFallback,
+    languagesIntro as languagesIntroFallback,
+    languagesTitle as languagesTitleFallback
+} from '@/content/languages';
 import { getPageSection } from '@/lib/api';
 import type { Language } from '@/types';
 
@@ -45,19 +52,36 @@ export async function LanguagePillsGrid({ items }: { items?: ReadonlyArray<Langu
     );
 }
 
-/** "We Speak Your Language" band (Home + Services) — #F1F1F1 background, Poppins 36 heading. */
+/** "We Speak Your Language" band (Home + Services): centred header over two full-bleed greeting marquees. */
 export async function LanguagesSection() {
-    const languagesTitle = await getPageSection('shared', 'languagesTitle', languagesTitleFallback);
+    const [title, intro, languages] = await Promise.all([
+        getPageSection('shared', 'languagesTitle', languagesTitleFallback),
+        getPageSection('shared', 'languagesIntro', languagesIntroFallback),
+        getPageSection('shared', 'languages', languagesFallback)
+    ]);
     return (
-        <section className='bg-surface-alt py-16 lg:py-20'>
-            <Container>
-                <Reveal className='mb-10 lg:mb-12'>
-                    <Heading variant='h2-alt' tone='ink' className='text-center'>
-                        {languagesTitle}
+        <section className='overflow-hidden bg-surface py-16 lg:py-24'>
+            <Container className='flex flex-col items-center text-center'>
+                <Reveal>
+                    <Eyebrow className='inline-flex w-fit items-center gap-2 rounded-[5px] bg-coral-soft px-3 py-1.5'>
+                        <Languages className='size-4' aria-hidden='true' />
+                        {intro.eyebrow}
+                    </Eyebrow>
+                </Reveal>
+                <Reveal delay={stagger(1)}>
+                    <Heading variant='h2' tone='ink' className='mt-4'>
+                        {title}
                     </Heading>
                 </Reveal>
-                <LanguagePillsGrid />
+                <Reveal delay={stagger(2)}>
+                    <Text variant='lead' className='mx-auto mt-3 max-w-[560px]'>
+                        {intro.text}
+                    </Text>
+                </Reveal>
             </Container>
+            <div className='mt-10 lg:mt-14'>
+                <LanguageMarquee languages={languages} />
+            </div>
         </section>
     );
 }

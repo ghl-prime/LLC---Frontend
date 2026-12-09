@@ -279,6 +279,49 @@ export const popularCourses = {
     count: 8
 };
 
+/** Latest articles: newest blog posts (four cards plus a list of four). */
+export const latestArticles = {
+    eyebrow: 'From our blog',
+    title: 'Latest Articles & Student Guides',
+    intro: 'Admissions advice, UK visa updates and study tips from our advisers.',
+    cta: { label: 'View all articles', href: '/blog' },
+    secondaryCta: { label: 'Ask an adviser', href: '/contact' },
+    readLabel: 'Read article',
+    count: 8
+};
+
+/** Comparison: applying alone vs with LLC (claims limited to the services listed above). */
+export const comparison = {
+    eyebrow: 'Why it matters',
+    title: 'Applying Alone vs Applying With LLC',
+    intro: 'The same university application, with and without an adviser beside you.',
+    alone: {
+        title: 'Applying on your own',
+        points: [
+            'Sifting through hundreds of courses by yourself',
+            'Paying for advice or going without it',
+            'Guessing which documents each university needs',
+            'Walking into interviews unprepared',
+            'Help only available in English',
+            'Unsure which universities really fit you'
+        ]
+    },
+    llc: {
+        title: 'With London Language Club',
+        points: [
+            'One-to-one counselling with tailored course suggestions',
+            'Free, personalised guidance from start to finish',
+            'Document preparation and checks before you apply',
+            'Interview preparation with our advisers',
+            'Multilingual advisers who speak your language',
+            'Help finding the right UK university for your goals'
+        ]
+    },
+    cta: { label: 'Book a free consultation', href: '/contact' },
+    secondaryCta: { label: 'See our services', href: '/services' },
+    image: { src: '/images/home/advisors.webp', alt: '' }
+};
+
 export const videoShorts = {
     title: 'Find Out More About Us',
     description: 'Explore helpful insights, experiences, and opportunities shared by our community.',

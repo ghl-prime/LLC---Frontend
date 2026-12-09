@@ -2,8 +2,10 @@ import type { Metadata } from 'next';
 
 import {
     AboutSection,
+    ComparisonSection,
     CourseCategoriesSection,
     HeroSection,
+    LatestArticlesSection,
     KeyServicesSection,
     LifeAtLlcSection,
     PopularCoursesSection,
@@ -39,10 +41,12 @@ export default function HomePage() {
             <KeyServicesSection />
             <SubjectAreasSection />
             <LanguagesSection />
+            <ComparisonSection />
             <WhyChooseBanner />
             <VideoShortsSection />
             <LifeAtLlcSection />
             <TestimonialsSection />
+            <LatestArticlesSection />
             <CtaBanner containerSize='wide' />
             <PageJsonLd path='/' fallback={organizationJsonLd()} />
         </>

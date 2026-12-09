@@ -1,5 +1,7 @@
 export { AboutSection } from './about-section';
 export { CourseCategoriesSection } from './course-categories-section';
+export { ComparisonSection } from './comparison-section';
+export { LatestArticlesSection } from './latest-articles-section';
 export { PopularCoursesSection } from './popular-courses-section';
 export { HeroSection } from './hero-section';
 export { IntroBanner } from './intro-banner';

@@ -3,6 +3,12 @@ import type { Language } from '@/types';
 /** "We Speak Your Language" pills (Home + Services) — names, greetings and flags as on the live site. */
 export const languagesTitle = 'We Speak Your Language';
 
+/** Header copy for the greeting marquee. */
+export const languagesIntro = {
+    eyebrow: 'Multilingual advisers',
+    text: 'Talk through courses, applications and visas with an adviser who speaks your language. Hover a greeting to see which one.'
+};
+
 const flag = (slug: string) => `/images/flags/${slug}.svg`;
 
 export const languages: ReadonlyArray<Language> = [

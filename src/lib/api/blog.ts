@@ -86,6 +86,15 @@ export async function getBlogPage(page: number): Promise<BlogPage | undefined> {
     return { posts: blogPosts, pagination: blogPagination };
 }
 
+/** The newest `limit` posts in one request (home page). Falls back to the static cards. */
+export async function getLatestPosts(limit: number): Promise<ReadonlyArray<BlogCardData>> {
+    const result = await apiGet('/blog', z.array(blogCardSchema), {
+        tags: [TAGS.blog],
+        query: { page: 1, limit }
+    });
+    return result.ok ? result.data.map(toCard) : blogPosts.slice(0, limit);
+}
+
 /** Pagination links with ellipses for the current page (`1 … 4 5 6 … 11`). */
 export function buildPagination(page: number, totalPages: number): ReadonlyArray<BlogPageLink> {
     if (totalPages <= 1) return [];
