@@ -1,4 +1,6 @@
 export { AboutSection } from './about-section';
+export { CourseCategoriesSection } from './course-categories-section';
+export { PopularCoursesSection } from './popular-courses-section';
 export { HeroSection } from './hero-section';
 export { IntroBanner } from './intro-banner';
 export { KeyServicesSection } from './key-services-section';

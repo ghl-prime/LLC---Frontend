@@ -214,6 +214,71 @@ export const whyChooseBanner = {
     image: sharedImages.graduate
 } as const;
 
+/** The four support stages named in the Why Choose paragraph, shown as a journey (new key; CMS block untouched). */
+export const whyChooseSteps = {
+    image: {
+        src: '/images/home/why-choose.webp',
+        alt: 'Graduate holding a mortarboard up outside a university building'
+    } satisfies ImageAsset,
+    steps: ['Choose the right course', 'Prepare your application', 'Verify your documents', 'Get ready for interviews']
+};
+
+/**
+ * Why Choose journey planner. Careers are mapped per course category (only categories with live courses are offered).
+ * PLACEHOLDER step times per study level: review before launch.
+ */
+export const whyChooseJourney = {
+    degreeLabel: 'I want to study',
+    careerLabel: 'I want to become',
+    stepDetails: [
+        'We match courses to your goals, grades and budget.',
+        'We prepare and submit your application with you.',
+        'We check every document so nothing holds you back.',
+        'Mock interviews and coaching so you feel ready.'
+    ],
+    stepTimes: {
+        default: ['1 week', '2 to 3 weeks', '1 to 2 weeks', '1 week'],
+        Postgraduate: ['1 to 2 weeks', '3 to 4 weeks', '2 weeks', '1 to 2 weeks'],
+        Undergraduate: ['1 week', '2 to 3 weeks', '1 to 2 weeks', '1 week'],
+        'FdA/FdSc': ['1 week', '2 weeks', '1 week', '1 week'],
+        'HNC/HND': ['1 week', '2 weeks', '1 week', '1 week']
+    } as Record<string, ReadonlyArray<string>>,
+    careers: {
+        'Business & Management': 'Business Manager',
+        'Computing & Technology': 'Software Engineer',
+        'Health & Social Care': 'Healthcare Manager',
+        'Hospitality & Tourism': 'Hotel & Events Manager',
+        'Fashion & Creative Arts': 'Graphic Designer',
+        Psychology: 'Psychologist',
+        'Music and Performing Arts': 'Performing Artist',
+        Law: 'Lawyer',
+        'Construction & Built Environment': 'Construction Manager',
+        'Foundation & Pathways': 'University Graduate'
+    } as Record<string, string>,
+    successTitle: 'Destination reached',
+    destinationCta: { label: 'View this course', fallbackHref: '/courses' }
+};
+
+/** Home course-category grid under the hero. `{total}` and `{subjects}` are filled from live course data. */
+export const courseCategories = {
+    eyebrow: 'Course categories',
+    title: 'Explore Courses by Subject',
+    intro: 'Browse {total} UK university courses across {subjects} subjects and find the one that fits your goals.',
+    allLabel: 'All courses',
+    allHref: '/courses',
+    max: 7
+};
+
+/** Popular courses rail: featured courses first, topped up with other courses that have a photo. */
+export const popularCourses = {
+    eyebrow: 'Popular courses',
+    title: 'Popular UK University Courses',
+    intro: 'The courses our students ask about most, from foundation degrees to undergraduate study.',
+    cardCta: 'View course',
+    cta: { label: 'Explore all courses', href: '/courses' },
+    count: 8
+};
+
 export const videoShorts = {
     title: 'Find Out More About Us',
     description: 'Explore helpful insights, experiences, and opportunities shared by our community.',

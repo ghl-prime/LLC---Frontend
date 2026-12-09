@@ -1,15 +1,21 @@
+import Link from 'next/link';
+
+import { UserPlus } from 'lucide-react';
+
 import { Container } from '@/components/layout/container';
 import { Reveal, stagger } from '@/components/motion';
+import { Button } from '@/components/ui/button';
 import { lifeAtLlc as lifeAtLlcFallback } from '@/content/home';
-import { getLifeAtLlcPhotos, getPageSection } from '@/lib/api';
+import { getLifeAtLlcPhotos, getNavigation, getPageSection } from '@/lib/api';
 
 import { LifeGallery } from './life-gallery';
 
 export async function LifeAtLlcSection() {
     const copyFallback = { title: lifeAtLlcFallback.title, description: lifeAtLlcFallback.description };
-    const [lifeAtLlc, photos] = await Promise.all([
+    const [lifeAtLlc, photos, { headerCta }] = await Promise.all([
         getPageSection('home', 'lifeAtLlc', copyFallback),
-        getLifeAtLlcPhotos()
+        getLifeAtLlcPhotos(),
+        getNavigation()
     ]);
     return (
         <section className='bg-surface-alt py-16 lg:py-24'>
@@ -21,9 +27,17 @@ export async function LifeAtLlcSection() {
                         </h2>
                         <p className='mt-2 text-base text-ink-muted lg:text-lg'>{lifeAtLlc.description}</p>
                     </div>
-                    <p className='shrink-0 text-sm text-ink-muted'>
-                        {photos.length} photos from our students and campus visits
-                    </p>
+                    <div className='flex shrink-0 flex-col gap-3 sm:items-end'>
+                        <Button asChild size='cta'>
+                            <Link href={headerCta.href}>
+                                <UserPlus className='size-4' aria-hidden='true' />
+                                {headerCta.label}
+                            </Link>
+                        </Button>
+                        <p className='text-sm text-ink-muted'>
+                            {photos.length} photos from our students and campus visits
+                        </p>
+                    </div>
                 </Reveal>
                 <Reveal delay={stagger(1)} className='mt-10'>
                     <LifeGallery photos={photos} />

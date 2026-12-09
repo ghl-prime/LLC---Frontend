@@ -2,9 +2,11 @@ import type { Metadata } from 'next';
 
 import {
     AboutSection,
+    CourseCategoriesSection,
     HeroSection,
     KeyServicesSection,
     LifeAtLlcSection,
+    PopularCoursesSection,
     StatsBanner,
     StudyFlexiblySection,
     SubjectAreasSection,
@@ -29,6 +31,8 @@ export default function HomePage() {
     return (
         <>
             <HeroSection />
+            <CourseCategoriesSection />
+            <PopularCoursesSection />
             <AboutSection />
             <StatsBanner />
             <StudyFlexiblySection />

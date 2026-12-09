@@ -82,6 +82,8 @@
     --animate-accordion-up: accordion-up 200ms var(--ease-card);
     --animate-marquee-left: marquee-left var(--marquee-duration, 60s) linear infinite;
     --animate-marquee-right: marquee-right var(--marquee-duration, 60s) linear infinite;
+    --animate-stride: stride 0.32s ease-in-out infinite;
+    --animate-stride-reverse: stride 0.32s ease-in-out -0.16s infinite;
     --animate-float-soft: float-soft 6s ease-in-out infinite;
     --animate-hero-zoom: hero-zoom 14s cubic-bezier(0.2, 0, 0, 1) forwards;
 
@@ -623,5 +625,15 @@
         &:hover:not(:disabled) {
             translate: none;
         }
+    }
+}
+
+@keyframes stride {
+    0%,
+    100% {
+        transform: rotate(16deg);
+    }
+    50% {
+        transform: rotate(-16deg);
     }
 }
