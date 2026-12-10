@@ -1,5 +1,5 @@
 import { sharedImages } from '@/content/shared';
-import type { IconCard, ImageAsset, LinkAction, Review, Stat, VideoShort } from '@/types';
+import type { Faq, IconCard, ImageAsset, LinkAction, Review, Stat, VideoShort } from '@/types';
 
 /**
  * Home page copy. Text comes from the design export ("content is valid"); section structure, extra design text
@@ -16,7 +16,26 @@ export const homeMetadata = {
 export const homeHero = {
     videoSrc: '/videos/hero.mp4',
     poster: sharedImages.studentsCorridor,
+    /** Full-width photo behind the hero, under a navy tint. */
+    backdrop: { src: '/images/courses/hero-campus.webp', alt: '' } satisfies ImageAsset,
     unmuteLabel: 'Tap to Unmute'
+} as const;
+
+/** Text and highlight tiles over the hero video (CMS key `homeHeroContent`). */
+export const homeHeroContent = {
+    title: 'Find Your Perfect UK University Course',
+    lead: 'Free, personalised guidance to help you choose the right course, apply with confidence and succeed at top UK universities. From course selection and document checks to interview coaching and enrolment day, our multilingual advisers support you at every step.',
+    primaryCta: { label: 'Book an Appointment', href: '/contact' } satisfies LinkAction,
+    secondaryCta: { label: 'Explore Courses', href: '/courses' } satisfies LinkAction,
+    /** Tiles along the bottom of the hero; `tone` picks the icon/value colour, `icon` the glyph (`google` = Google G logo). */
+    highlights: [
+        { value: '4.9', label: 'Google Rating', icon: 'google', tone: 'navy' },
+        { value: '1,000+', label: 'Students Enrolled', icon: 'graduation', tone: 'blue' },
+        { value: '50+', label: 'UK Universities', icon: 'university', tone: 'crimson' },
+        { value: '15+', label: 'Languages Supported', icon: 'languages', tone: 'navy' },
+        { value: 'Free', label: 'Expert Guidance', icon: 'support', tone: 'orange' },
+        { value: 'London', label: 'Since 2017', icon: 'location', tone: 'teal' }
+    ]
 } as const;
 
 export const homeIntroHeadline = 'London Language Club: Find Your Perfect UK University Course - Free Expert Guidance';
@@ -64,7 +83,10 @@ export const homeAbout = {
             description: 'Years of experience with international admissions.'
         }
     ] satisfies IconCard[],
-    cta: { label: 'More About Us', href: '/about-us' } satisfies LinkAction
+    cta: { label: 'More About Us', href: '/about-us' } satisfies LinkAction,
+    secondaryCta: { label: 'Book a Free Consultation', href: '/contact' } satisfies LinkAction,
+    /** Badge pinned to the team photo. */
+    badge: { title: 'Established in 2017', subtitle: 'UK university admissions' }
 } as const;
 
 export const homeStats: ReadonlyArray<Stat> = [
@@ -75,6 +97,13 @@ export const homeStats: ReadonlyArray<Stat> = [
 ];
 
 export const homeStatsBackdrop = sharedImages.studentsCorridor;
+
+export const homeStatsIntro = {
+    eyebrow: 'LLC in Numbers',
+    title: 'Results Our Students Can Count On',
+    text: 'Since 2017 we have guided students from every corner of the world into UK universities, in their own language and at no cost to them.',
+    cta: { label: 'Book a Free Consultation', href: '/contact' }
+};
 
 export const studyFlexibly = {
     eyebrow: 'Start Your Journey',
@@ -137,6 +166,25 @@ export const keyServices = {
     ] satisfies IconCard[]
 } as const;
 
+/** Longer card copy and the header CTA for Key Services (a new key, so the CMS `keyServices` block stays valid). */
+export const keyServicesDetails = {
+    cta: { label: 'Contact us', href: '/contact' },
+    descriptions: {
+        'Finding the Right University':
+            'We match you with universities that fit your career goals and budget, so you can compare your options with confidence before you apply.',
+        'Course Selection':
+            'Explore programmes tailored to your future. We help you understand what each course involves so you choose the one that suits you.',
+        'Document Preparation':
+            'Hassle-free documentation and compliance checking. We review your paperwork so your application is complete when you submit it.',
+        'Interview Preparation':
+            'Build confidence with mock interviews and coaching, so you know what to expect and can present yourself clearly on the day.',
+        'Preparation Classes':
+            'Get ready for academic and language requirements with classes that help you reach the standard your chosen course expects.',
+        'One-to-One Counselling':
+            'Personalised support for your journey, with an advisor who talks through your plans and guides you at every step.'
+    } as Record<string, string>
+};
+
 /** Two auto-scrolling course rows, in the same order as the live site. */
 export const subjectAreas = {
     eyebrow: 'Subject Areas',
@@ -178,6 +226,129 @@ export const whyChooseBanner = {
     image: sharedImages.graduate
 } as const;
 
+/** The four support stages named in the Why Choose paragraph, shown as a journey (new key; CMS block untouched). */
+export const whyChooseSteps = {
+    image: {
+        src: '/images/home/why-choose.webp',
+        alt: 'Graduate holding a mortarboard up outside a university building'
+    } satisfies ImageAsset,
+    steps: ['Choose the right course', 'Prepare your application', 'Verify your documents', 'Get ready for interviews']
+};
+
+/**
+ * Why Choose journey planner. Careers are mapped per course category (only categories with live courses are offered).
+ * PLACEHOLDER step times per study level: review before launch.
+ */
+export const whyChooseJourney = {
+    degreeLabel: 'I want to study',
+    careerLabel: 'I want to become',
+    stepDetails: [
+        'We match courses to your goals, grades and budget.',
+        'We prepare and submit your application with you.',
+        'We check every document so nothing holds you back.',
+        'Mock interviews and coaching so you feel ready.'
+    ],
+    stepTimes: {
+        default: ['1 week', '2 to 3 weeks', '1 to 2 weeks', '1 week'],
+        Postgraduate: ['1 to 2 weeks', '3 to 4 weeks', '2 weeks', '1 to 2 weeks'],
+        Undergraduate: ['1 week', '2 to 3 weeks', '1 to 2 weeks', '1 week'],
+        'FdA/FdSc': ['1 week', '2 weeks', '1 week', '1 week'],
+        'HNC/HND': ['1 week', '2 weeks', '1 week', '1 week']
+    } as Record<string, ReadonlyArray<string>>,
+    careers: {
+        'Business & Management': 'Business Manager',
+        'Computing & Technology': 'Software Engineer',
+        'Health & Social Care': 'Healthcare Manager',
+        'Hospitality & Tourism': 'Hotel & Events Manager',
+        'Fashion & Creative Arts': 'Graphic Designer',
+        Psychology: 'Psychologist',
+        'Music and Performing Arts': 'Performing Artist',
+        Law: 'Lawyer',
+        'Construction & Built Environment': 'Construction Manager',
+        'Foundation & Pathways': 'University Graduate'
+    } as Record<string, string>,
+    eyebrow: 'Your Journey With LLC',
+    /** Three checklist points per support step (same order as `whyChooseSteps.steps`). */
+    stepItems: [
+        ['One-to-one consultation', 'Course shortlist', 'Budget and location fit'],
+        ['Personal statement review', 'Application forms', 'Deadline tracking'],
+        ['Transcripts', 'References', 'Compliance check'],
+        ['Mock interviews', 'Feedback', 'Coaching']
+    ],
+    /** Final "goal" station. `{level}` and `{career}` are filled from the two selects. */
+    goal: {
+        titlePrefix: 'Your goal: ',
+        text: 'Begin your {level} studies in the UK on the path to becoming a {career}.',
+        time: 'Your goal',
+        items: ['Offer accepted', 'Career path planned', 'Ongoing support']
+    },
+    consultCta: { label: 'Book a Free Consultation', href: '/contact' } satisfies LinkAction,
+    destinationCta: { label: 'View this course', fallbackHref: '/courses' }
+};
+
+/** Home course-category grid under the hero. `{total}` and `{subjects}` are filled from live course data. */
+export const courseCategories = {
+    eyebrow: 'Course categories',
+    title: 'Explore Courses by Subject',
+    intro: 'Browse {total} UK university courses across {subjects} subjects and find the one that fits your goals.',
+    allLabel: 'All courses',
+    allHref: '/courses',
+    max: 7
+};
+
+/** Popular courses rail: featured courses first, topped up with other courses that have a photo. */
+export const popularCourses = {
+    eyebrow: 'Popular courses',
+    title: 'Popular UK University Courses',
+    intro: 'The courses our students ask about most, from foundation degrees to undergraduate study.',
+    cardCta: 'View course',
+    cta: { label: 'Explore all courses', href: '/courses' },
+    count: 8
+};
+
+/** Latest articles: newest blog posts (four cards plus a list of four). */
+export const latestArticles = {
+    eyebrow: 'From our blog',
+    title: 'Latest Articles & Student Guides',
+    intro: 'Admissions advice, UK visa updates and study tips from our advisers.',
+    cta: { label: 'View all articles', href: '/blog' },
+    secondaryCta: { label: 'Ask an adviser', href: '/contact' },
+    readLabel: 'Read article',
+    count: 8
+};
+
+/** Comparison: applying alone vs with LLC (claims limited to the services listed above). */
+export const comparison = {
+    eyebrow: 'Why it matters',
+    title: 'Applying Alone vs Applying With LLC',
+    intro: 'The same university application, with and without an adviser beside you.',
+    alone: {
+        title: 'Applying on your own',
+        points: [
+            'Sifting through hundreds of courses by yourself',
+            'Paying for advice or going without it',
+            'Guessing which documents each university needs',
+            'Walking into interviews unprepared',
+            'Help only available in English',
+            'Unsure which universities really fit you'
+        ]
+    },
+    llc: {
+        title: 'With London Language Club',
+        points: [
+            'One-to-one counselling with tailored course suggestions',
+            'Free, personalised guidance from start to finish',
+            'Document preparation and checks before you apply',
+            'Interview preparation with our advisers',
+            'Multilingual advisers who speak your language',
+            'Help finding the right UK university for your goals'
+        ]
+    },
+    cta: { label: 'Book a free consultation', href: '/contact' },
+    secondaryCta: { label: 'See our services', href: '/services' },
+    image: { src: '/images/home/advisors.webp', alt: '' }
+};
+
 export const videoShorts = {
     title: 'Find Out More About Us',
     description: 'Explore helpful insights, experiences, and opportunities shared by our community.',
@@ -209,6 +380,33 @@ export const videoShorts = {
     ] satisfies VideoShort[],
     cta: { label: 'See More Videos' }
 } as const;
+
+const short = (youtubeId: string, caption: string): VideoShort & { youtubeId: string } => ({
+    title: caption,
+    caption,
+    youtubeId,
+    poster: { src: `/images/home/shorts/${youtubeId}.webp`, alt: `London Language Club YouTube short: ${caption}` }
+});
+
+/** More Shorts from the LLC channel, added after the CMS album on the home reel wall. */
+export const moreVideoShorts = [
+    short('1LO9F4uBKRM', 'Four reasons students choose LLC'),
+    short('85fgoCP32fA', 'Working full-time? You can still study'),
+    short('H-6na2P_V64', 'Unsure where to begin with applications?'),
+    short('X6gpfDNigcE', 'Not sure which course is right for you?'),
+    short('AMJcteGnQLw', 'Think a degree is out of reach?'),
+    short('vVuXvccpSug', 'No perfect qualifications needed'),
+    short('OnrGihjhCkk', 'Grow your career without stepping away'),
+    short('1p0w0pEzVSY', 'Where do you want to be in four years?')
+];
+
+/** Reel wall copy (new key so the CMS `videoShorts` section keeps its shape). */
+export const videoShortsWall = {
+    eyebrow: 'LLC on YouTube',
+    channelCta: { label: 'Visit our YouTube channel' },
+    shortsCta: { label: 'Watch all Shorts' },
+    note: 'Student stories, application tips and study options across the UK, in under a minute each.'
+};
 
 const lifeAlts = [
     'LLC student at the University of Sunderland in London',
@@ -245,7 +443,7 @@ export const testimonials = {
         avatar: { src: '/images/home/reviews/llc-profile.webp', alt: 'London Language Club - LLC on Google' },
         writeReview: 'Write a review'
     },
-    readMore: 'Read more',
+    readMore: 'Read the full review on Google',
     /** Google reviews as shown by the live site's review widget. */
     reviews: [
         {
@@ -310,3 +508,120 @@ export const testimonials = {
         }
     ] satisfies Review[]
 } as const;
+
+/**
+ * Student Journey: the scroll-drawn route from first enquiry to the first day on campus.
+ * `visual` picks the animated illustration for each stop; `image` is used by the `photo` visual.
+ */
+export type StudentJourneyVisual = 'form' | 'photo' | 'match' | 'checklist' | 'offer' | 'destination';
+
+export const studentJourney = {
+    eyebrow: 'Your Student Journey',
+    title: 'From One Message To Your First Day On Campus',
+    description:
+        'Every LLC student follows the same route, and you never walk it alone. Scroll to see what happens after you get in touch.',
+    stops: [
+        {
+            word: 'Hello',
+            title: 'Send us a message',
+            body: 'Fill in the enquiry form, call us or message us on WhatsApp. An advisor replies within one working day.',
+            time: 'Day 1',
+            visual: 'form',
+            image: null
+        },
+        {
+            word: 'Talk',
+            title: 'Free one-to-one consultation',
+            body: 'We talk through your goals, grades, budget and English level, in person, by phone or on video, in your language.',
+            time: 'Week 1',
+            visual: 'photo',
+            image: { src: '/images/home/advisors.webp', alt: 'LLC advisors meeting a student' }
+        },
+        {
+            word: 'Match',
+            title: 'Find the right course',
+            body: 'We shortlist UK universities and courses that fit you, and explain entry requirements and student finance.',
+            time: 'Week 1 to 2',
+            visual: 'match',
+            image: null
+        },
+        {
+            word: 'Apply',
+            title: 'Apply together',
+            body: 'We help with your personal statement, check every document and submit your application with you.',
+            time: 'Week 2 to 4',
+            visual: 'checklist',
+            image: null
+        },
+        {
+            word: 'Offer',
+            title: 'Receive your offer',
+            body: 'The university reviews your application. We coach you for interviews and tests until the offer arrives.',
+            time: 'Week 4 to 8',
+            visual: 'offer',
+            image: null
+        },
+        {
+            word: 'Ready',
+            title: 'Prepare and enrol',
+            body: 'Student finance, accommodation and enrolment, sorted step by step so nothing is missed before you start.',
+            time: 'Before term',
+            visual: 'photo',
+            image: { src: '/images/shared/students-corridor.webp', alt: 'Students walking along a university corridor' }
+        },
+        {
+            word: 'Campus',
+            title: 'Start at university',
+            body: 'Your first day as a UK university student. We stay in touch through your studies, and after.',
+            time: 'Day one',
+            visual: 'destination',
+            image: { src: '/images/shared/uk-campus.webp', alt: 'A UK university campus' }
+        }
+    ] as Array<{
+        word: string;
+        title: string;
+        body: string;
+        time: string;
+        visual: StudentJourneyVisual;
+        image: ImageAsset | null;
+    }>,
+    form: { name: 'Amara Okafor', course: 'BSc Business Management', button: 'Send enquiry', sent: 'Enquiry sent' },
+    matches: ['Business', 'Health & Social Care', 'Computing', 'Psychology', 'Law'],
+    checklist: ['Course chosen', 'Personal statement', 'Documents checked', 'Application submitted'],
+    offer: { university: 'University offer', status: 'Offer received', line: 'We are pleased to offer you a place on' },
+    cta: { label: 'Start Your Journey', href: '/contact' },
+    secondaryCta: { label: 'Book An Appointment', href: '/contact' }
+};
+
+/** Home FAQ (CMS key `homeFaq`). Answers only state what the site already says elsewhere. */
+export const homeFaq = {
+    eyebrow: 'FAQs',
+    title: 'Questions Students Ask Us',
+    description: 'Quick answers about our free guidance, the courses we cover and how to get started.',
+    items: [
+        {
+            question: 'Is London Language Club’s guidance really free?',
+            answer: 'Yes. Your consultation, course matching and application support are all free for students.'
+        },
+        {
+            question: 'Who can apply through LLC?',
+            answer: 'We support UK learners and international students from across Europe, Asia, Africa and the Middle East who want to study at a UK university or college.'
+        },
+        {
+            question: 'What can I study?',
+            answer: 'Undergraduate and postgraduate degrees, foundation degrees, HNC/HND and degree apprenticeships across subjects such as Business, Law, Health & Social Care, Computing, Hospitality and Psychology. Browse every course on our Courses page.'
+        },
+        {
+            question: 'Can I get advice in my own language?',
+            answer: 'Yes. Our multilingual advisers support students in more than 15 languages, so you can talk through courses, applications and visas in the language you are most comfortable with.'
+        },
+        {
+            question: 'Do you help with documents and interviews?',
+            answer: 'Yes. We help you prepare and check your documents before you apply, support your personal statement and run interview preparation so you know what to expect.'
+        },
+        {
+            question: 'How do I get started?',
+            answer: 'Fill in the enquiry form, call us or message us on WhatsApp to book a free one-to-one consultation, at our London office, by phone or on video.'
+        }
+    ] satisfies Faq[]
+};

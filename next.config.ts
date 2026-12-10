@@ -57,6 +57,11 @@ const nextConfig: NextConfig = {
         // The local API (localhost) is a private address; allow optimising its images in development only.
         dangerouslyAllowLocalIP: process.env.NODE_ENV !== 'production'
     },
+    async headers() {
+        // Pre-launch: tell crawlers not to index or follow anything (see src/lib/indexing.ts).
+        if (process.env.NEXT_PUBLIC_SITE_INDEXABLE === 'true') return [];
+        return [{ source: '/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] }];
+    },
     async redirects() {
         return [
             ...legacyHtmlRedirects.map((redirect) => ({ ...redirect, permanent: true })),

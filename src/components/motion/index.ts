@@ -24,3 +24,7 @@ export {
 } from './entrance';
 /** Ease-out cubic rAF tween shared by the counters. */
 export { easeOutCubic, tween } from './tween';
+/** Lenis smooth scrolling on GSAP's ticker — mount once in the site chrome. */
+export { SmoothScroll } from './smooth-scroll';
+/** Site-wide GSAP scroll reveals (titles, text, buttons, cards, images) + magnetic buttons — mount once. */
+export { ScrollAnimations } from './scroll-animations';

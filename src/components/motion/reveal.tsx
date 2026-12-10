@@ -72,6 +72,8 @@ export function Reveal({
                 ref.current = node;
             }}
             id={id}
+            // Marks self-animating content so the site-wide ScrollAnimations layer leaves it alone.
+            data-reveal=''
             className={className}
             initial={{ opacity: 0 }}
             animate={reduceMotion ? { opacity: 1 } : inView ? target : { opacity: 0 }}

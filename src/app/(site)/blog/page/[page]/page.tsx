@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
 import { LatestInsightsSection } from '@/components/pages/blog';
-import { CtaBanner, PageHero } from '@/components/shared';
-import { blogHero as blogHeroFallback } from '@/content/blog';
-import { blogPagePath, buildMetadata, getBlogPage, getPageSection } from '@/lib/api';
+import { CtaBanner } from '@/components/shared';
+import { blogPagePath, buildMetadata, getBlogPage } from '@/lib/api';
+import { NO_INDEX_ROBOTS, SITE_INDEXABLE } from '@/lib/indexing';
 
 interface BlogListingPageProps {
     params: Promise<{ page: string }>;
@@ -24,7 +24,7 @@ export function generateStaticParams(): Array<{ page: string }> {
 
 export async function generateMetadata({ params }: BlogListingPageProps): Promise<Metadata> {
     const page = parsePage((await params).page);
-    if (!page) return { robots: { index: false } };
+    if (!page) return { robots: SITE_INDEXABLE ? { index: false } : NO_INDEX_ROBOTS };
     const path = blogPagePath(page);
     const base = await buildMetadata('/blog', { title: 'Blog', alternates: { canonical: '/blog' } });
     // Same title/description as the blog home, but each page is canonical to itself.
@@ -38,16 +38,12 @@ export async function generateMetadata({ params }: BlogListingPageProps): Promis
 export default async function BlogListingPage({ params }: BlogListingPageProps) {
     const page = parsePage((await params).page);
     if (!page) notFound();
-    const [blogHero, blogPage] = await Promise.all([
-        getPageSection('blog', 'blogHero', blogHeroFallback),
-        getBlogPage(page)
-    ]);
+    const blogPage = await getBlogPage(page);
     if (!blogPage) notFound();
 
     return (
         <>
-            <PageHero title={blogHero.title} image={blogHero.image} animateTitle />
-            <LatestInsightsSection blogPage={blogPage} />
+            <LatestInsightsSection blogPage={blogPage} page={page} />
             <CtaBanner />
         </>
     );

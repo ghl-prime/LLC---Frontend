@@ -1,17 +1,18 @@
 import type { Metadata } from 'next';
 
 import {
-    CareerOpportunitySection,
-    GeographicCoverageSection,
-    MissionVisionSection,
-    OverviewSection,
-    QualityAssuranceSection,
-    StudentPortfolioSection,
-    UniqueApproachSection
+    AboutApproachSection,
+    AboutCommitmentsSection,
+    AboutGallerySection,
+    AboutIntakesSection,
+    AboutIntroSection,
+    AboutNetworkSection,
+    AboutVisitSection,
+    WhoWeAreSection
 } from '@/components/pages/about-us';
-import { CtaBanner, FaqSection, PageHero } from '@/components/shared';
+import { CtaBanner, FaqSection } from '@/components/shared';
 import { PageJsonLd } from '@/components/shared/json-ld';
-import { aboutFaq as aboutFaqFallback, aboutHero as aboutHeroFallback, aboutMetadata } from '@/content/about-us';
+import { aboutFaq as aboutFaqFallback, aboutMetadata } from '@/content/about-us';
 import { buildMetadata, getPageSection } from '@/lib/api';
 
 export function generateMetadata(): Promise<Metadata> {
@@ -24,20 +25,17 @@ export function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function AboutUsPage() {
-    const [aboutHero, aboutFaq] = await Promise.all([
-        getPageSection('about-us', 'aboutHero', aboutHeroFallback),
-        getPageSection('about-us', 'aboutFaq', aboutFaqFallback)
-    ]);
+    const aboutFaq = await getPageSection('about-us', 'aboutFaq', aboutFaqFallback);
     return (
         <>
-            <PageHero title={aboutHero.title} image={aboutHero.image} animateTitle position='top' />
-            <OverviewSection />
-            <MissionVisionSection />
-            <StudentPortfolioSection />
-            <GeographicCoverageSection />
-            <CareerOpportunitySection />
-            <UniqueApproachSection />
-            <QualityAssuranceSection />
+            <AboutIntroSection />
+            <WhoWeAreSection />
+            <AboutGallerySection />
+            <AboutNetworkSection />
+            <AboutApproachSection />
+            <AboutCommitmentsSection />
+            <AboutIntakesSection />
+            <AboutVisitSection />
             <FaqSection title={aboutFaq.title} items={aboutFaq.items} />
             <CtaBanner />
             <PageJsonLd path='/about-us' breadcrumb={[{ name: 'About Us', path: '/about-us' }]} />

@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 
-import { JoinTeamSection, RecruitingTicker } from '@/components/pages/career';
-import { CtaBanner, PageHero } from '@/components/shared';
+import { CareerContact, CareerHero, CareerProfiles, CareerSteps } from '@/components/pages/career';
+import { CtaBanner } from '@/components/shared';
 import { PageJsonLd } from '@/components/shared/json-ld';
-import { careerHero as careerHeroFallback, careerMetadata } from '@/content/career';
-import { buildMetadata, getPageSection } from '@/lib/api';
+import { careerMetadata } from '@/content/career';
+import { buildMetadata } from '@/lib/api';
 
 export function generateMetadata(): Promise<Metadata> {
     return buildMetadata('/career', {
@@ -15,14 +15,13 @@ export function generateMetadata(): Promise<Metadata> {
     });
 }
 
-export default async function CareerPage() {
-    const careerHero = await getPageSection('career', 'careerHero', careerHeroFallback);
+export default function CareerPage() {
     return (
         <>
-            {/* Live title runs on one line at 1440 (1021px box); PageHero caps titles at 1000px. */}
-            <PageHero title={careerHero.title} image={careerHero.image} animateTitle className='lg:[&_h1]:max-w-none' />
-            <RecruitingTicker />
-            <JoinTeamSection />
+            <CareerHero />
+            <CareerProfiles />
+            <CareerSteps />
+            <CareerContact />
             <CtaBanner />
             <PageJsonLd path='/career' breadcrumb={[{ name: 'Career', path: '/career' }]} />
         </>

@@ -1,29 +1,104 @@
 import Link from 'next/link';
 
+import { UserPlus } from 'lucide-react';
+
 import { BrandLogo } from '@/components/layout/brand-logo';
 import { ChromeContainer } from '@/components/layout/chrome-container';
+import { CoursesMenu, type MenuSubject } from '@/components/layout/courses-menu';
+import { HeaderShell } from '@/components/layout/header-shell';
 import { MobileNav } from '@/components/layout/mobile-nav';
 import { NavLink } from '@/components/layout/nav-link';
-import { getNavigation, getSiteConfig } from '@/lib/api';
+import { getCourseCards, getNavigation, getSiteConfig } from '@/lib/api';
+import { coursePath } from '@/lib/courses';
+import type { Course } from '@/types';
 
 const navItemClasses = 'type-nav whitespace-nowrap transition-colors duration-150';
 
-/** White sticky header (92px) with soft shadow — logo, Poppins 16/600 menu, rounded "Join With Us" CTA. */
+const MENU_PER_LEVEL = 6;
+
+/** `1 year (Full-time) or 2 years (Part-time)` → `1 year`. */
+const shortDuration = (duration?: string) => (duration ?? '').split(/\s*\(|\s+or\s+|\s*\//i)[0].trim();
+
+/** Groups courses by subject (largest first) with level counts and a few courses per level for the mega menu. */
+function menuSubjects(courses: ReadonlyArray<Course>): MenuSubject[] {
+    const bySubject = new Map<string, Course[]>();
+    for (const course of courses) {
+        if (!course.category) continue;
+        bySubject.set(course.category, [...(bySubject.get(course.category) ?? []), course]);
+    }
+    return [...bySubject.entries()]
+        .toSorted((a, b) => b[1].length - a[1].length)
+        .map(([name, list]) => {
+            const levelCounts = new Map<string, number>();
+            for (const course of list) {
+                const level = course.level ?? 'Other';
+                levelCounts.set(level, (levelCounts.get(level) ?? 0) + 1);
+            }
+            const levels = [...levelCounts.entries()]
+                .toSorted((a, b) => b[1] - a[1])
+                .map(([level, count]) => ({ name: level, count }));
+            // Interleave levels so "All" shows a mix, keeping at most MENU_PER_LEVEL per level.
+            const perLevel = levels.map((level) =>
+                list.filter((course) => (course.level ?? 'Other') === level.name).slice(0, MENU_PER_LEVEL)
+            );
+            const picked: Course[] = [];
+            for (let i = 0; i < MENU_PER_LEVEL; i++) for (const group of perLevel) if (group[i]) picked.push(group[i]);
+            return {
+                name,
+                count: list.length,
+                href: `/courses?${new URLSearchParams({ category: name })}#directory`,
+                levels,
+                courses: picked.map((course) => ({
+                    title: course.directoryTitle ?? course.title,
+                    href: coursePath(course),
+                    level: course.level ?? 'Other',
+                    duration: shortDuration(course.duration)
+                }))
+            };
+        });
+}
+
+const ADVISER = {
+    title: 'Not sure which course?',
+    text: 'Tell us your goals and grades. An adviser will shortlist courses that fit, for free.',
+    cta: { label: 'Talk to an adviser', href: '/contact' },
+    image: { src: '/images/home/life-4.jpg', alt: 'LLC students together outside a partner university' }
+};
+
+/** White sticky header (92px, 68px once scrolled) with soft shadow — logo, Poppins 16/600 menu, rounded "Join With Us" CTA. */
 export async function Header() {
-    const [site, { mainNav, mobileExtraNav, headerCta, topBarCta }] = await Promise.all([
+    const [site, { mainNav, mobileExtraNav, headerCta, topBarCta }, courses] = await Promise.all([
         getSiteConfig(),
-        getNavigation()
+        getNavigation(),
+        getCourseCards()
     ]);
+    const subjects = menuSubjects(courses);
     return (
-        <header className='sticky top-0 z-40 bg-surface shadow-header'>
-            <ChromeContainer className='flex h-[72px] items-center justify-between gap-6 lg:h-[92px]'>
+        <HeaderShell>
+            <ChromeContainer className='flex h-[72px] items-center justify-between gap-6 transition-[height] duration-200 group-data-[scrolled=true]:h-[60px] lg:h-[92px] lg:group-data-[scrolled=true]:h-[68px]'>
                 <Link href='/' className='flex shrink-0 items-center' aria-label='London Language Club — Home'>
-                    <BrandLogo className='h-[52px] lg:h-[62px]' priority sizes='110px' />
+                    <BrandLogo
+                        className={
+                            'h-[52px] transition-[height] duration-200 group-data-[scrolled=true]:h-[42px] lg:h-[62px] lg:group-data-[scrolled=true]:h-[48px]'
+                        }
+                        priority
+                        sizes='110px'
+                    />
                 </Link>
 
-                <nav aria-label='Main' className='hidden items-center gap-7 xl:flex'>
+                <nav aria-label='Main' className='hidden items-center gap-7 self-stretch xl:flex'>
                     {mainNav.map((item) =>
-                        item.external ? (
+                        item.href === '/courses' && subjects.length > 0 ? (
+                            <CoursesMenu
+                                key={item.href}
+                                label={item.label}
+                                href={item.href}
+                                subjects={subjects}
+                                total={courses.length}
+                                adviser={ADVISER}
+                                className={navItemClasses}
+                            />
+                        ) : item.external ? (
                             <a
                                 key={item.href}
                                 href={item.href}
@@ -46,7 +121,8 @@ export async function Header() {
                 <div className='flex items-center gap-2'>
                     <Link
                         href={headerCta.href}
-                        className='inline-flex h-[42px] items-center rounded-xl bg-coral px-4 type-pill text-white transition-colors duration-150 hover:bg-navy'>
+                        className='btn-premium inline-flex h-[42px] items-center gap-2 rounded-[5px] bg-coral px-4 type-pill text-white'>
+                        <UserPlus className='size-4' aria-hidden='true' />
                         {headerCta.label}
                     </Link>
                     <MobileNav
@@ -57,6 +133,6 @@ export async function Header() {
                     />
                 </div>
             </ChromeContainer>
-        </header>
+        </HeaderShell>
     );
 }

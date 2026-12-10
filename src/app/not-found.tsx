@@ -8,10 +8,11 @@ import { SiteChrome } from '@/components/layout/site-chrome';
 import { CtaBanner } from '@/components/shared';
 import { Eyebrow, Heading, Text } from '@/components/shared/typography';
 import { Button } from '@/components/ui/button';
+import { NO_INDEX_ROBOTS, SITE_INDEXABLE } from '@/lib/indexing';
 
 export const metadata: Metadata = {
     title: 'Page Not Found',
-    robots: { index: false }
+    robots: SITE_INDEXABLE ? { index: false } : NO_INDEX_ROBOTS
 };
 
 export default function NotFound() {

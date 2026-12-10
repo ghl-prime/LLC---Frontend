@@ -7,8 +7,8 @@ import { cn } from '@/lib/utils';
 
 /**
  * Brand button. Variants map 1:1 to the button treatments found in the export:
- * - `primary`        coral → navy on hover (light backgrounds)
- * - `primaryOnDark`  coral → white on hover (navy backgrounds; the export's coral→coral hover was invisible)
+ * - `primary`        coral, navy wipes in on hover (light backgrounds); see `btn-premium` in globals.css
+ * - `primaryOnDark`  coral, white wipes in on hover (navy backgrounds)
  * - `outline`        white with hairline border (secondary actions, e.g. "Call …")
  * - `soft`           soft-surface chip button ("Write a review")
  * - `navy`           navy → navy-dark (search submit)
@@ -18,8 +18,8 @@ const buttonVariants = cva(
     {
         variants: {
             variant: {
-                primary: 'bg-coral text-white hover:bg-navy',
-                primaryOnDark: 'bg-coral text-white hover:bg-surface hover:text-navy',
+                primary: 'btn-premium bg-coral text-white',
+                primaryOnDark: 'btn-premium bg-coral text-white [--btn-fill:var(--color-surface)] hover:text-navy',
                 outline: 'border border-line bg-surface text-navy hover:bg-surface-strong',
                 soft: 'border border-line bg-surface-soft text-ink hover:bg-surface-strong',
                 navy: 'bg-navy text-white hover:bg-navy-dark',
@@ -38,7 +38,7 @@ const buttonVariants = cva(
                 /** Dashboard controls: 36px tall, compact text. */
                 dash: 'h-9 gap-1.5 px-3.5 font-body text-sm font-medium',
                 dashIcon: 'size-9 rounded-control',
-                cta: 'h-11 gap-1.5 rounded-lg px-6 type-button'
+                cta: 'h-11 gap-1.5 rounded-[5px] px-6 type-button'
             }
         },
         defaultVariants: {

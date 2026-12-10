@@ -1,10 +1,14 @@
 import type { Metadata } from 'next';
 
-import { ContactSection } from '@/components/pages/contact';
-import { CtaBanner, PageHero } from '@/components/shared';
+import { ContactHero, ContactSection } from '@/components/pages/contact';
+import { CtaBanner } from '@/components/shared';
 import { PageJsonLd } from '@/components/shared/json-ld';
-import { contactHero as contactHeroFallback, contactMetadata } from '@/content/contact';
-import { buildMetadata, contactJsonLd, getPageSection } from '@/lib/api';
+import {
+    contactHero as contactHeroFallback,
+    contactIntro as contactIntroFallback,
+    contactMetadata
+} from '@/content/contact';
+import { buildMetadata, contactJsonLd, getPageSection, getSiteConfig } from '@/lib/api';
 
 export function generateMetadata(): Promise<Metadata> {
     return buildMetadata('/contact', {
@@ -16,17 +20,22 @@ export function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ContactPage() {
-    const contactHero = await getPageSection('contact', 'contactHero', contactHeroFallback);
+    const [site, contactHero, contactIntro] = await Promise.all([
+        getSiteConfig(),
+        getPageSection('contact', 'contactHero', contactHeroFallback),
+        getPageSection('contact', 'contactIntro', contactIntroFallback)
+    ]);
     return (
         <>
-            {/* Live Contact banner is taller (500px) and sets its title in Poppins. */}
-            <PageHero
+            <ContactHero
                 title={contactHero.title}
                 image={contactHero.image}
-                animateTitle
-                className='lg:h-[500px] [&_h1]:font-poppins'
+                lead={contactIntro.lead}
+                phone={site.phone}
+                whatsappHref={site.whatsapp.href}
+                whatsappLabel={contactIntro.whatsappLabel}
             />
-            <ContactSection />
+            <ContactSection intro={contactIntro} />
             <CtaBanner />
             <PageJsonLd
                 path='/contact'

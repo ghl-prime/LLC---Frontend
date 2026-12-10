@@ -4,6 +4,7 @@ import type { Metadata, Viewport } from 'next';
 
 import { assetUrl, getSiteConfig } from '@/lib/api';
 import { fontVariables } from '@/lib/fonts';
+import { NO_INDEX_ROBOTS, SITE_INDEXABLE } from '@/lib/indexing';
 
 import './globals.css';
 
@@ -11,6 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
     const site = await getSiteConfig();
     return {
         metadataBase: new URL(site.url),
+        ...(SITE_INDEXABLE ? {} : { robots: NO_INDEX_ROBOTS }),
         title: {
             default: site.title,
             template: `%s | ${site.name}`

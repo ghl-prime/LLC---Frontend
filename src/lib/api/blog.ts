@@ -9,7 +9,7 @@ import { blogCardSchema, blogPostSchema } from './schemas';
 import type { ApiBlogCard, ApiBlogPost } from './types';
 
 /** Cards per blog page (the design shows a 3 × 2 grid). */
-export const BLOG_PAGE_SIZE = 6;
+export const BLOG_PAGE_SIZE = 9;
 
 /** What a blog card needs. `href` is an internal route for API posts and the live article for the static fallback. */
 export interface BlogCardData {
@@ -18,6 +18,10 @@ export interface BlogCardData {
     author: string;
     date: string;
     href: string;
+    /** Listing extras (API posts only; the static fallback leaves them out). */
+    excerpt?: string;
+    category?: string;
+    readingMinutes?: number;
 }
 
 export interface BlogPostData extends BlogCardData {
@@ -51,7 +55,10 @@ const toCard = (post: ApiBlogCard): BlogCardData => ({
     image: toImage(post.coverImage, post.title),
     author: post.author,
     date: formatDate(post.publishedAt),
-    href: blogPath(post.slug)
+    href: blogPath(post.slug),
+    excerpt: post.excerpt,
+    category: post.tags[0] ?? post.category,
+    readingMinutes: post.readingMinutes
 });
 
 const toPost = (post: ApiBlogPost): BlogPostData => ({
@@ -84,6 +91,15 @@ export async function getBlogPage(page: number): Promise<BlogPage | undefined> {
     }
     if (page > 1) return undefined;
     return { posts: blogPosts, pagination: blogPagination };
+}
+
+/** The newest `limit` posts in one request (home page). Falls back to the static cards. */
+export async function getLatestPosts(limit: number): Promise<ReadonlyArray<BlogCardData>> {
+    const result = await apiGet('/blog', z.array(blogCardSchema), {
+        tags: [TAGS.blog],
+        query: { page: 1, limit }
+    });
+    return result.ok ? result.data.map(toCard) : blogPosts.slice(0, limit);
 }
 
 /** Pagination links with ellipses for the current page (`1 … 4 5 6 … 11`). */

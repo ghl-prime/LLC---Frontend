@@ -4922,3 +4922,96 @@ export const courseDetailPage = {
     applyCta: { label: 'Apply Now', href: '/contact' },
     contactCta: { label: 'Contact us', href: '/contact' }
 } as const;
+
+/** Course finder copy (new key so the CMS `coursesPage` section keeps its shape). */
+export const coursesExplorer = {
+    eyebrow: 'Course finder',
+    title: 'Find the UK University Course That Fits Your Goals',
+    description:
+        'Browse undergraduate degrees, foundation years and HNDs at UK universities, then talk it through with an adviser for free.',
+    quickLinksLabel: 'Popular subjects',
+    facts: {
+        courses: 'courses to compare',
+        subjects: 'subject areas',
+        advice: 'Free one-to-one advice'
+    },
+    adviserCta: { label: 'Talk to an adviser', href: '/contact' },
+    browseCta: { label: 'Browse subject areas', href: '#directory' },
+    showcase: {
+        since: 'Established in 2017',
+        sinceText: 'London advisers guiding students into UK universities.'
+    },
+    trust: ['Free university guidance', 'One-to-one counselling', 'Multilingual advisers'],
+    directoryEyebrow: 'Course directory',
+    directoryTitle: 'All Subject Areas',
+    directoryIntro: 'Filter by subject, study level or keyword to find the right course for your goals.',
+    featuredLabel: 'Featured',
+    promo: {
+        eyebrow: 'Most popular subject',
+        cta: 'Explore {subject}',
+        text: '{count} courses at UK universities, from foundation and HND level to full degrees.'
+    },
+    pathway: {
+        eyebrow: 'Study pathway',
+        title: 'Your Route From Foundation to Degree and Beyond',
+        intro: 'Wherever you start, there is a next step. Our advisers help you plan the whole route.',
+        steps: [
+            {
+                stage: 'Starting point',
+                title: 'Foundation & Pathway Courses',
+                text: 'Build the academic skills and entry requirements you need before a full degree.'
+            },
+            {
+                stage: 'Core study',
+                title: 'Undergraduate Degrees & HNDs',
+                text: 'Study a BA, BSc, FdA or HND in your chosen subject at a UK university.'
+            },
+            {
+                stage: 'Next level',
+                title: 'Top-Up & Postgraduate Study',
+                text: 'Top up to a full honours degree or move on to postgraduate study.'
+            }
+        ]
+    },
+    helpSection: {
+        eyebrow: 'Free admissions guidance',
+        title: 'Need Help Choosing the Right Course?',
+        text: 'Talk to our London advisers about entry requirements, start dates and which course fits your goals.',
+        primary: { label: 'Book a free consultation', href: '/contact' },
+        secondary: { label: 'About LLC', href: '/about-us' },
+        deskLabel: 'Admissions team',
+        checklist: ['One-to-one course matching', 'Entry requirement checks', 'Application and document support']
+    },
+    filters: {
+        subjects: 'Subject',
+        levels: 'Study level',
+        sort: 'Sort by',
+        allSubjects: 'All subjects',
+        allLevels: 'All levels',
+        featured: 'Recommended',
+        az: 'A to Z',
+        clear: 'Clear all'
+    },
+    help: {
+        title: 'Not sure which course to pick?',
+        text: 'Our advisers compare options with you, one to one and free of charge.',
+        cta: { label: 'Book a free consultation', href: '/contact' }
+    },
+    cardCta: 'View course',
+    emptyTitle: 'No courses match those filters',
+    emptyText: 'Try a broader search, or clear the filters to see every course.'
+};
+
+/** Redesigned course page copy (new key so the CMS `courseDetailPage` section keeps its shape). */
+export const courseDetailLayout = {
+    exploreLabel: 'Explore the course',
+    navNote: 'Free one-to-one guidance on every application',
+    factsTitle: 'Key course facts',
+    advice: { label: 'Book 1-to-1 advice', href: '/contact' },
+    helpTitle: 'Questions about this course?',
+    helpText: 'Ask our London admissions team about entry requirements, start dates and how to apply.',
+    otherTitle: 'Explore other subjects',
+    currentLabel: 'Current',
+    allCourses: 'View all courses',
+    relatedTitle: 'You may also like'
+};

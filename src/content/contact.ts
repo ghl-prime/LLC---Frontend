@@ -52,7 +52,7 @@ export const contactForm = {
         note: { label: 'Add a note', placeholder: 'Add a note....', required: false }
     },
     terms: 'Agree to terms and conditions',
-    submit: 'Submit',
+    submit: 'Send message',
     messages: {
         required: 'This field is required.',
         email: 'Please enter a valid email address.',
@@ -62,3 +62,14 @@ export const contactForm = {
             'Thank you — your email app has opened with your message ready to send to info@londonlanguageclub.co.uk.'
     }
 } as const;
+
+/** Copy around the hero and the form panel (new CMS key `contactIntro`, so older `contactHero` data keeps working). */
+export const contactIntro = {
+    whatsappLabel: 'Chat on WhatsApp',
+    lead: 'Questions about courses, applications or funding? Talk to a multilingual adviser — we usually reply within one working day.',
+    channelsTitle: 'Reach us directly',
+    formTitle: 'Send us a message',
+    formLead: 'Tell us a little about what you need and an adviser will get back to you.',
+    visitTitle: 'Visit our office',
+    directionsLabel: 'Get directions'
+};

@@ -1,9 +1,14 @@
 export { AboutSection } from './about-section';
+export { CourseCategoriesSection } from './course-categories-section';
+export { ComparisonSection } from './comparison-section';
+export { LatestArticlesSection } from './latest-articles-section';
+export { PopularCoursesSection } from './popular-courses-section';
 export { HeroSection } from './hero-section';
 export { IntroBanner } from './intro-banner';
 export { KeyServicesSection } from './key-services-section';
 export { LifeAtLlcSection } from './life-at-llc-section';
 export { StatsBanner } from './stats-banner';
+export { StudentJourneySection } from './student-journey-section';
 export { StudyFlexiblySection } from './study-flexibly-section';
 export { SubjectAreasSection } from './subject-areas-section';
 export { TestimonialsSection } from './testimonials-section';
