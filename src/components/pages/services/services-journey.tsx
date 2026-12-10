@@ -37,7 +37,7 @@ export async function ServicesHero() {
                     fill
                     priority
                     sizes='100vw'
-                    className='animate-hero-settle object-cover object-[70%_25%]'
+                    className='animate-hero-settle object-cover object-[70%_10%]'
                 />
                 <div className='absolute inset-0 bg-[linear-gradient(100deg,var(--color-navy)_10%,color-mix(in_oklab,var(--color-navy)_85%,transparent)_50%,color-mix(in_oklab,var(--color-navy)_45%,transparent)_100%)]' />
             </div>

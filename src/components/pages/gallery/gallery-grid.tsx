@@ -34,6 +34,18 @@ export function GalleryGrid({ photos, filters }: GalleryGridProps) {
         [shown.length]
     );
 
+    // Hero tiles link to `#photos-<set>`: pick that filter and scroll to the grid.
+    useEffect(() => {
+        const onHash = () => {
+            const value = window.location.hash.replace('#photos-', '');
+            if (!window.location.hash.startsWith('#photos-') || !filters.some((item) => item.value === value)) return;
+            setFilter(value);
+            document.getElementById('photos')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
+        window.addEventListener('hashchange', onHash);
+        return () => window.removeEventListener('hashchange', onHash);
+    }, [filters]);
+
     useEffect(() => {
         if (index === null) return;
         const onKey = (event: KeyboardEvent) => {

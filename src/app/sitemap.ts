@@ -15,6 +15,7 @@ const STATIC_ROUTES: ReadonlyArray<{ path: string; priority: number }> = [
     { path: '/career', priority: 0.5 },
     { path: '/contact', priority: 0.7 },
     { path: '/gallery', priority: 0.5 },
+    { path: '/reviews', priority: 0.5 },
     { path: '/privacy-policy', priority: 0.3 },
     { path: '/cookies-policy', priority: 0.3 },
     { path: '/legal-disclaimer', priority: 0.3 }

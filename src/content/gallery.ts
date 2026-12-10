@@ -23,7 +23,7 @@ const photo = (n: number, category: GalleryCategory, caption: string, alt: strin
 /** Gallery page copy and photos (CMS key `galleryPage`). */
 export const galleryPage = {
     eyebrow: 'Gallery',
-    title: 'Life at LLC in pictures',
+    title: 'Explore Best Moments',
     description:
         'Enrolment days, campus visits and workshops. These are our students and advisers at the colleges and universities they chose with us.',
     filters: [

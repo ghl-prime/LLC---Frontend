@@ -14,6 +14,7 @@ export type PageSlug =
     | 'services'
     | 'blog'
     | 'career'
+    | 'reviews'
     | 'privacy-policy'
     | 'cookies-policy'
     | 'legal-disclaimer'

@@ -5,7 +5,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
-import { ChevronDown, Images, MessageCircle } from 'lucide-react';
+import { ChevronDown, Images, MessageCircle, Star } from 'lucide-react';
 
 import { isActivePath } from '@/components/layout/nav-link';
 import { cn } from '@/lib/utils';
@@ -17,7 +17,7 @@ interface NavDropdownProps {
     className: string;
 }
 
-const ICONS: Record<string, typeof Images> = { '/gallery': Images, '/contact': MessageCircle };
+const ICONS: Record<string, typeof Images> = { '/reviews': Star, '/gallery': Images, '/contact': MessageCircle };
 const CLOSE_DELAY = 140;
 
 /**
