@@ -204,7 +204,7 @@ export function CoursesMenu({ label, href, subjects, total, adviser, className }
                                                 <div
                                                     role='group'
                                                     aria-label='Filter by study level'
-                                                    className='mt-3 -mb-3 flex gap-x-5 overflow-x-auto pr-8 [mask-image:linear-gradient(to_right,black_calc(100%-3rem),transparent)] [scrollbar-width:none]'>
+                                                    className='mt-3 -mb-3 flex [scrollbar-width:none] gap-x-5 overflow-x-auto [mask-image:linear-gradient(to_right,black_calc(100%-3rem),transparent)] pr-8'>
                                                     {[
                                                         { name: null, label: 'All levels', count: subject.count },
                                                         ...subject.levels.map((item) => ({

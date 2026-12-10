@@ -9,7 +9,10 @@ export const careerMetadata = {
 
 export const careerHero = {
     title: 'Careers at London Language Club',
-    image: { src: '/images/career/hero.webp', alt: 'Careers at London Language Club' } satisfies ImageAsset
+    image: {
+        src: '/images/courses/course-hero.webp',
+        alt: 'LLC advisers in a team meeting at the London office'
+    } satisfies ImageAsset
 } as const;
 
 /** The live carousel of outlined "We Are recruiting!!!" cards (rendered static, edges faded). */
@@ -58,8 +61,8 @@ export const careerPage = {
     hero: {
         eyebrow: 'Careers at LLC',
         image: {
-            src: '/images/home/advisors.webp',
-            alt: 'LLC advisers at work in the London office'
+            src: '/images/courses/course-hero.webp',
+            alt: 'LLC advisers in a team meeting at the London office'
         } satisfies ImageAsset,
         badge: 'Now hiring in London',
         perksTitle: 'What we offer'

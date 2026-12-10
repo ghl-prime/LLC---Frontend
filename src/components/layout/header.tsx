@@ -7,7 +7,9 @@ import { ChromeContainer } from '@/components/layout/chrome-container';
 import { CoursesMenu, type MenuSubject } from '@/components/layout/courses-menu';
 import { HeaderShell } from '@/components/layout/header-shell';
 import { MobileNav } from '@/components/layout/mobile-nav';
+import { NavDropdown } from '@/components/layout/nav-dropdown';
 import { NavLink } from '@/components/layout/nav-link';
+import { navDropdowns } from '@/content/navigation';
 import { getCourseCards, getNavigation, getSiteConfig } from '@/lib/api';
 import { coursePath } from '@/lib/courses';
 import type { Course } from '@/types';
@@ -98,6 +100,14 @@ export async function Header() {
                                 adviser={ADVISER}
                                 className={navItemClasses}
                             />
+                        ) : navDropdowns[item.href] ? (
+                            <NavDropdown
+                                key={item.href}
+                                label={item.label}
+                                href={item.href}
+                                items={navDropdowns[item.href] ?? []}
+                                className={navItemClasses}
+                            />
                         ) : item.external ? (
                             <a
                                 key={item.href}
@@ -126,7 +136,11 @@ export async function Header() {
                         {headerCta.label}
                     </Link>
                     <MobileNav
-                        items={[...mainNav, ...mobileExtraNav]}
+                        items={[...mainNav, ...mobileExtraNav].concat(
+                            mobileExtraNav.some((i) => i.href === '/gallery')
+                                ? []
+                                : [{ label: 'Gallery', href: '/gallery' }]
+                        )}
                         cta={topBarCta}
                         phones={site.phones}
                         email={site.email}

@@ -225,23 +225,25 @@ export async function IfySubjectRoutes() {
                     <p className={lead}>{routes.description}</p>
                 </Reveal>
                 <div className='mt-12 grid gap-6 lg:grid-cols-12'>
-                    <div className='grid content-start gap-4 lg:col-span-5'>
+                    <div className='flex flex-col lg:col-span-5'>
                         <p className='text-sm font-semibold text-navy'>Every student takes</p>
-                        {routes.coreModules.map((module, index) => (
-                            <Reveal
-                                key={module.title}
-                                delay={stagger(index)}
-                                className='rounded-[5px] bg-navy p-7 text-white'>
-                                <h3 className='font-poppins text-xl font-semibold'>{module.title}</h3>
-                                <p className='mt-2 leading-relaxed text-white/75'>{module.description}</p>
-                            </Reveal>
-                        ))}
+                        <div className='mt-4 grid flex-1 auto-rows-fr gap-4'>
+                            {routes.coreModules.map((module, index) => (
+                                <Reveal
+                                    key={module.title}
+                                    delay={stagger(index)}
+                                    className='flex flex-col justify-center rounded-[5px] bg-navy p-6 text-white'>
+                                    <h3 className='font-poppins text-xl font-semibold'>{module.title}</h3>
+                                    <p className='mt-2 leading-relaxed text-white/75'>{module.description}</p>
+                                </Reveal>
+                            ))}
+                        </div>
                     </div>
-                    <div className='lg:col-span-7'>
+                    <div className='flex flex-col lg:col-span-7'>
                         <p className='text-sm font-semibold text-navy'>
                             Plus three of these {routes.subjectModules.length}
                         </p>
-                        <ul className='mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3'>
+                        <ul className='mt-4 grid flex-1 auto-rows-fr grid-cols-2 gap-4 sm:grid-cols-3'>
                             {routes.subjectModules.map((module, index) => (
                                 <Reveal
                                     as='li'
@@ -282,7 +284,7 @@ export async function IfyProgression() {
                 <Reveal className='mt-12'>
                     <UniversityFinder universities={progression.universities} />
                 </Reveal>
-                <p className='mt-10 rounded-[5px] border-l-2 border-coral bg-surface-soft px-5 py-4 text-sm leading-relaxed text-ink-muted'>
+                <p className='mt-10 rounded-[5px] bg-surface-soft px-5 py-4 text-sm leading-relaxed text-ink-muted'>
                     <strong className='font-semibold text-navy'>{progression.disclaimer.label}</strong>{' '}
                     {progression.disclaimer.text}
                 </p>

@@ -29,7 +29,7 @@ export async function CareerHero() {
                     fill
                     priority
                     sizes='100vw'
-                    className='animate-hero-settle object-cover object-[center_30%]'
+                    className='animate-hero-settle object-cover object-center'
                 />
                 <div className='absolute inset-0 bg-[linear-gradient(100deg,var(--color-navy)_10%,color-mix(in_oklab,var(--color-navy)_85%,transparent)_48%,color-mix(in_oklab,var(--color-navy)_40%,transparent)_100%)]' />
             </div>
@@ -90,14 +90,7 @@ export async function CareerHero() {
                     <Reveal
                         delay={stagger(2)}
                         className='mx-auto w-full max-w-[400px] rounded-[5px] border border-white/20 bg-white/10 p-6 shadow-2xl shadow-navy-dark/40 backdrop-blur-md lg:col-span-5 lg:mr-0'>
-                        <p className='inline-flex items-center gap-2.5 text-sm font-semibold'>
-                            <span className='relative flex size-2.5' aria-hidden='true'>
-                                <span className='absolute inset-0 animate-ping rounded-full bg-emerald-400/70 motion-reduce:animate-none' />
-                                <span className='relative size-2.5 rounded-full bg-emerald-400' />
-                            </span>
-                            {page.hero.badge}
-                        </p>
-                        <p className='mt-6 border-t border-white/15 pt-5 font-poppins text-lg font-semibold'>
+                        <p className='font-poppins text-lg font-semibold'>
                             {page.hero.perksTitle}
                         </p>
                         <ul className='mt-4 grid gap-3.5'>

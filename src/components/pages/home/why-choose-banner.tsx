@@ -61,76 +61,78 @@ export async function WhyChooseBanner() {
     }));
 
     return (
-        <section id='why-choose' className='bg-[#F6F7FB] py-16 lg:py-24'>
-            <Container
-                size='wide'
-                className='grid gap-10 lg:grid-cols-[minmax(0,1fr)_340px] xl:grid-cols-[minmax(0,1fr)_360px]'>
-                <div className='flex min-w-0 flex-col gap-10'>
-                    <div className='flex flex-col gap-4'>
-                        <Eyebrow className='inline-flex w-fit items-center gap-2 rounded-[5px] bg-coral-soft px-3 py-1.5'>
-                            <Route className='size-4' aria-hidden='true' />
-                            {journey.eyebrow ?? fallbackJourney.eyebrow}
-                        </Eyebrow>
-                        <Heading as='h2' variant='h2' balance className='lg:text-[40px] lg:leading-[1.2]'>
-                            {banner.title}
-                        </Heading>
-                        <p className='max-w-[680px] text-[17px] leading-[1.7] text-pretty text-ink-muted'>
-                            {banner.textBefore}
-                            <Link
-                                href={banner.link.href}
-                                className='font-semibold text-navy underline underline-offset-4 transition-colors duration-150 hover:text-coral'>
-                                {banner.link.label}
-                            </Link>
-                            {banner.textAfter}
-                        </p>
-                    </div>
+        <div data-pin-track=''>
+            <section id='why-choose' className='bg-[#F6F7FB] py-16 lg:py-24'>
+                <Container
+                    size='wide'
+                    className='grid gap-10 lg:grid-cols-[minmax(0,1fr)_340px] xl:grid-cols-[minmax(0,1fr)_360px]'>
+                    <div className='flex min-w-0 flex-col gap-10'>
+                        <div className='flex flex-col gap-4'>
+                            <Eyebrow className='inline-flex w-fit items-center gap-2 rounded-[5px] bg-coral-soft px-3 py-1.5'>
+                                <Route className='size-4' aria-hidden='true' />
+                                {journey.eyebrow ?? fallbackJourney.eyebrow}
+                            </Eyebrow>
+                            <Heading as='h2' variant='h2' balance className='lg:text-[40px] lg:leading-[1.2]'>
+                                {banner.title}
+                            </Heading>
+                            <p className='max-w-[680px] text-[17px] leading-[1.7] text-pretty text-ink-muted'>
+                                {banner.textBefore}
+                                <Link
+                                    href={banner.link.href}
+                                    className='font-semibold text-navy underline underline-offset-4 transition-colors duration-150 hover:text-coral'>
+                                    {banner.link.label}
+                                </Link>
+                                {banner.textAfter}
+                            </p>
+                        </div>
 
-                    <WhyChoosePlanner
-                        steps={plannerSteps}
-                        stepTimes={journey.stepTimes}
-                        degrees={degrees}
-                        careers={careers}
-                        courses={courses}
-                        goal={goal}
-                        labels={{
-                            degree: journey.degreeLabel,
-                            career: journey.careerLabel,
-                            courseCta: journey.destinationCta.label,
-                            fallbackHref: journey.destinationCta.fallbackHref
-                        }}
-                    />
-                </div>
-
-                <aside className='flex min-w-0 flex-col gap-4'>
-                    <div className='flex min-h-[200px] flex-1 items-center justify-center rounded-[16px] border border-line bg-white p-8'>
-                        <BrandLogo className='h-auto max-h-full w-auto max-w-[260px]' sizes='260px' />
-                    </div>
-                    <dl className='grid grid-cols-2 gap-4'>
-                        {stats.map((stat) => (
-                            <div
-                                key={stat.label}
-                                className='flex flex-col gap-1.5 rounded-[16px] border border-line bg-white px-5 py-6'>
-                                <dd className='order-1 font-poppins text-[32px] leading-[1.1] font-semibold text-coral tabular-nums'>
-                                    <CountUp value={stat.value} />
-                                </dd>
-                                <dt className='order-2 mt-1 text-[15px] leading-snug font-semibold text-navy'>
-                                    {stat.label}
-                                </dt>
-                                <dd className='order-3 text-[13px] leading-snug text-ink-muted'>{stat.caption}</dd>
-                            </div>
-                        ))}
-                    </dl>
-                    <Link
-                        href={consultCta.href}
-                        className='group flex min-h-14 items-center justify-between gap-3 rounded-[12px] bg-navy px-5 text-[15px] font-semibold text-white transition-colors duration-200 hover:bg-navy-dark focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2 focus-visible:outline-none'>
-                        {consultCta.label}
-                        <ArrowRight
-                            className='size-[18px] transition-transform duration-200 group-hover:translate-x-1'
-                            aria-hidden='true'
+                        <WhyChoosePlanner
+                            steps={plannerSteps}
+                            stepTimes={journey.stepTimes}
+                            degrees={degrees}
+                            careers={careers}
+                            courses={courses}
+                            goal={goal}
+                            labels={{
+                                degree: journey.degreeLabel,
+                                career: journey.careerLabel,
+                                courseCta: journey.destinationCta.label,
+                                fallbackHref: journey.destinationCta.fallbackHref
+                            }}
                         />
-                    </Link>
-                </aside>
-            </Container>
-        </section>
+                    </div>
+
+                    <aside className='flex min-w-0 flex-col gap-4'>
+                        <div className='flex min-h-[200px] flex-1 items-center justify-center rounded-[16px] border border-line bg-white p-8'>
+                            <BrandLogo className='h-auto max-h-full w-auto max-w-[260px]' sizes='260px' />
+                        </div>
+                        <dl className='grid grid-cols-2 gap-4'>
+                            {stats.map((stat) => (
+                                <div
+                                    key={stat.label}
+                                    className='flex flex-col gap-1.5 rounded-[16px] border border-line bg-white px-5 py-6'>
+                                    <dd className='order-1 font-poppins text-[32px] leading-[1.1] font-semibold text-coral tabular-nums'>
+                                        <CountUp value={stat.value} />
+                                    </dd>
+                                    <dt className='order-2 mt-1 text-[15px] leading-snug font-semibold text-navy'>
+                                        {stat.label}
+                                    </dt>
+                                    <dd className='order-3 text-[13px] leading-snug text-ink-muted'>{stat.caption}</dd>
+                                </div>
+                            ))}
+                        </dl>
+                        <Link
+                            href={consultCta.href}
+                            className='group flex min-h-14 items-center justify-between gap-3 rounded-[12px] bg-navy px-5 text-[15px] font-semibold text-white transition-colors duration-200 hover:bg-navy-dark focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2 focus-visible:outline-none'>
+                            {consultCta.label}
+                            <ArrowRight
+                                className='size-[18px] transition-transform duration-200 group-hover:translate-x-1'
+                                aria-hidden='true'
+                            />
+                        </Link>
+                    </aside>
+                </Container>
+            </section>
+        </div>
     );
 }
