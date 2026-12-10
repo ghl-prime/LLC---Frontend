@@ -110,22 +110,39 @@ export function WhyChoosePlanner({ steps, stepTimes, degrees, careers, courses, 
     const playing = autoplay && !pinned && inView && !reduce && !atGoal;
 
     // Desktop with room for the card: pin the section and let scrolling walk the journey station by station.
+    // Desktop with room for the card: hold the section in place with CSS sticky and let scrolling walk the journey.
+    // Sticky + a taller React-owned wrapper (no GSAP `pin`, which reparents the section into a pin-spacer and breaks
+    // React's unmount with "removeChild ... not a child of this node").
     useEffect(() => {
         const section = rootRef.current?.closest('section');
-        if (!section || reduce) return;
+        const track = section?.parentElement;
+        if (!section || !track?.hasAttribute('data-pin-track') || reduce) return;
         const media = gsap.matchMedia();
         media.add('(min-width: 1024px) and (min-height: 700px)', () => {
             setPinned(true);
+            const distance = PIN_STEP_PX * last;
+            // Taller than the viewport: stick once the section's bottom reaches the viewport bottom.
+            const stickyTop = () => Math.min(0, window.innerHeight - section.offsetHeight);
+            const layout = () => {
+                track.style.height = `${section.offsetHeight + distance}px`;
+                section.style.position = 'sticky';
+                section.style.top = `${stickyTop()}px`;
+            };
+            layout();
+            const startAt = () => track.getBoundingClientRect().top + window.scrollY - stickyTop();
             const trigger = ScrollTrigger.create({
-                trigger: section,
-                pin: true,
-                start: () => (section.offsetHeight > window.innerHeight ? 'bottom bottom' : 'top top'),
-                end: () => `+=${PIN_STEP_PX * last}`,
+                trigger: track,
+                start: startAt,
+                end: () => startAt() + distance,
                 invalidateOnRefresh: true,
+                onRefreshInit: layout,
                 onUpdate: (self) => setStep(Math.round(self.progress * last))
             });
             return () => {
                 trigger.kill();
+                track.style.height = '';
+                section.style.position = '';
+                section.style.top = '';
                 setPinned(false);
             };
         });

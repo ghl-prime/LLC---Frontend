@@ -5,9 +5,8 @@ import { usePathname } from 'next/navigation';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { SplitText } from 'gsap/SplitText';
 
-gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 /** Elements that animate themselves (Reveal, the Student Journey route) or must stay put. */
 const SKIP = "[data-reveal], [data-motion='off'], [data-slot='accordion'], [role='dialog'], nav";
@@ -16,7 +15,7 @@ const START = 'top 88%';
 
 /**
  * Site-wide scroll motion, applied automatically to every page (re-run on navigation):
- * - section titles (h1/h2) rise line by line out of a mask (SplitText),
+ * - section titles (h1/h2) rise out of a clip mask (styles only, no DOM rewrites),
  * - paragraphs and eyebrows fade up, buttons fade up from a slight scale,
  * - list cards and articles stagger in, large images settle from a 1.12 zoom.
  * Only content below the fold at load is animated, so nothing visible flickers during hydration.
@@ -54,22 +53,22 @@ function setup() {
         const cards = pick('section ul > li, section article');
         const inCard = (el: Element) => cards.some((card) => card !== el && card.contains(el));
 
-        // Titles: line-by-line mask reveal.
+        // Titles: rise out of a clip mask. Animates styles only - never rewrites the heading's DOM, which React owns
+        // (splitting text nodes made React's later updates fail with "removeChild ... not a child of this node").
         const titles = pick('h1, h2').filter((el) => !inCard(el));
         for (const title of titles) {
-            SplitText.create(title, {
-                type: 'lines',
-                mask: 'lines',
-                autoSplit: true,
-                onSplit: (self) =>
-                    gsap.from(self.lines, {
-                        yPercent: 110,
-                        duration: 1.1,
-                        ease: EASE,
-                        stagger: 0.09,
-                        scrollTrigger: { trigger: title, start: START, once: true }
-                    })
-            });
+            gsap.fromTo(
+                title,
+                { clipPath: 'inset(0 0 100% 0)', yPercent: 30 },
+                {
+                    clipPath: 'inset(0 0 -10% 0)',
+                    yPercent: 0,
+                    duration: 1.1,
+                    ease: EASE,
+                    clearProps: 'clipPath,transform',
+                    scrollTrigger: { trigger: title, start: START, once: true }
+                }
+            );
         }
 
         // Text and buttons: batched fade-up so neighbours enter together with a short stagger.
