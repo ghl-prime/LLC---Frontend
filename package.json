@@ -2,7 +2,7 @@
   "name": "london-language-club",
   "version": "1.0.0",
   "private": true,
-  "description": "London Language Club (LLC) marketing website — Next.js App Router rebuild of the exported static design.",
+  "description": "London Language Club (LLC) marketing website - Next.js App Router rebuild of the exported static design.",
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build --turbopack",
