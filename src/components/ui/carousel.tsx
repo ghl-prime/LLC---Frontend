@@ -222,7 +222,7 @@ function CarouselNext({ className, label = 'Next slide', ...props }: ComponentPr
     );
 }
 
-/** Pagination dots (not part of stock shadcn) — one per scroll snap, hidden when nothing can scroll. */
+/** Pagination dots (not part of stock shadcn) - one per scroll snap, hidden when nothing can scroll. */
 function CarouselDots({ className, ...props }: ComponentProps<'div'>) {
     const { snapCount, selectedIndex, scrollTo } = useCarousel();
     if (snapCount <= 1) return null;

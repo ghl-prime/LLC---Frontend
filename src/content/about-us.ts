@@ -66,7 +66,7 @@ export const aboutOverview = {
 } as const;
 
 /**
- * Live counters animate from 0 to these values (`data-to-value` 1000 / 15 / 50 / 8) — the same final figures as
+ * Live counters animate from 0 to these values (`data-to-value` 1000 / 15 / 50 / 8) - the same final figures as
  * the Home stats band, so both About rows reuse them.
  */
 export const aboutStats: ReadonlyArray<Stat> = homeStats;

@@ -26,7 +26,7 @@ export function ShortCard({ youtubeId, title, caption, poster }: ShortCardProps)
                 <iframe
                     className='size-full'
                     src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0&playsinline=1&modestbranding=1`}
-                    title={`${title} — ${caption}`}
+                    title={`${title} - ${caption}`}
                     allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture'
                     allowFullScreen
                 />

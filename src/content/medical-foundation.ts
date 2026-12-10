@@ -86,7 +86,7 @@ export const whyChooseMedical = {
             iconSrc: `${ICONS}/why-research.svg`,
             title: 'Hands-On, Research-Driven Learning',
             description:
-                'Design and complete your own biomedicine projects — experience that mirrors university-level research expectations and strengthens your application.'
+                'Design and complete your own biomedicine projects - experience that mirrors university-level research expectations and strengthens your application.'
         },
         {
             iconSrc: `${ICONS}/why-language.svg`,
@@ -99,7 +99,7 @@ export const whyChooseMedical = {
         iconSrc: `${ICONS}/why-guidance.svg`,
         title: 'Free End-To-End Admissions Guidance',
         description:
-            'From choosing your programme and preparing documents to securing your visa and confirming accommodation — LLC guides you at every step, completely free of charge.'
+            'From choosing your programme and preparing documents to securing your visa and confirming accommodation - LLC guides you at every step, completely free of charge.'
     } satisfies IconCard
 } as const;
 
@@ -193,7 +193,7 @@ export const partnerSchools = {
     eyebrow: 'Progression Universities',
     title: 'Partner Medical Schools & Universities',
     description:
-        'Your foundation qualification is recognised by a growing network of prestigious institutions. Not all programmes are available at all schools — contact us for details.',
+        'Your foundation qualification is recognised by a growing network of prestigious institutions. Not all programmes are available at all schools - contact us for details.',
     /** Partner logos from the live page, in live order (intrinsic sizes for next/image). */
     logos: [
         { src: `${PARTNERS}/uclan.jpg`, alt: 'University of Central Lancashire (UCLan)', width: 256, height: 100 },
@@ -318,7 +318,7 @@ export const studentExperience = {
     eyebrow: 'Student Experience',
     title: "You're Supported Every Step Of The Way",
     description:
-        'From academic mentoring to London orientation tours — we make your transition to UK university life as smooth as possible.',
+        'From academic mentoring to London orientation tours - we make your transition to UK university life as smooth as possible.',
     checkIcon: `${ICONS}/check.svg`,
     columns: [
         {

@@ -2,7 +2,7 @@ import { Poppins } from 'next/font/google';
 import localFont from 'next/font/local';
 
 /**
- * SF Pro Display — the live site's heading/body face, self-hosted from the same files the live site serves
+ * SF Pro Display - the live site's heading/body face, self-hosted from the same files the live site serves
  * (see MIGRATION_NOTES.md → "Fonts" for the licensing note).
  */
 export const sfPro = localFont({
@@ -17,7 +17,7 @@ export const sfPro = localFont({
     fallback: ['-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif']
 });
 
-/** Poppins — navigation, pill buttons, stat figures and some section headings on the live site. */
+/** Poppins - navigation, pill buttons, stat figures and some section headings on the live site. */
 export const poppins = Poppins({
     subsets: ['latin'],
     weight: ['400', '500', '600'],

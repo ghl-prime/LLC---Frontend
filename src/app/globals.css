@@ -2,7 +2,7 @@
 @import 'tw-animate-css';
 
 /* -------------------------------------------------------------------------- */
-/*  Design tokens — measured from the live site (londonlanguageclub.co.uk)     */
+/*  Design tokens - measured from the live site (londonlanguageclub.co.uk)     */
 /* -------------------------------------------------------------------------- */
 
 @theme inline {
@@ -36,7 +36,7 @@
     --color-line: #e5e5e5;
     --color-track: #e8e8e8;
 
-    /* Dashboard (admin) — built on the brand colours above */
+    /* Dashboard (admin) - built on the brand colours above */
     --color-dash-bg: #f6f7fa;
     --color-dash-line: #e4e7ee;
     --color-navy-soft: #e8ecf6;
@@ -67,7 +67,7 @@
     --shadow-header: 0 0 24px 0 rgb(0 0 0 / 0.11);
     --shadow-bubble: 0 0 10px 0 rgb(0 0 0 / 0.22);
 
-    /* Containers — 1300px boxed width with 20px gutters = 1260px of content */
+    /* Containers - 1300px boxed width with 20px gutters = 1260px of content */
     --container-wide: 1300px;
     --container-site: 1300px;
     --container-narrow: 960px;
@@ -145,11 +145,11 @@
 }
 
 /* -------------------------------------------------------------------------- */
-/*  Typography System — every text style resolves to one of these roles        */
+/*  Typography System - every text style resolves to one of these roles        */
 /*  (sizes/weights/line-heights measured from the live site's computed styles) */
 /* -------------------------------------------------------------------------- */
 
-/* Page title / hero intro — SF Pro 36/50.4 600 */
+/* Page title / hero intro - SF Pro 36/50.4 600 */
 @utility type-display {
     font-family: var(--font-heading);
     font-weight: 600;
@@ -161,7 +161,7 @@
     }
 }
 
-/* Sub-page hero title — SF Pro 68/95.2 600 */
+/* Sub-page hero title - SF Pro 68/95.2 600 */
 @utility type-hero {
     font-family: var(--font-heading);
     font-weight: 600;
@@ -173,7 +173,7 @@
     }
 }
 
-/* Programme-page hero title — SF Pro 54/67.5 600 (Medical Foundation, NCUK, application pages) */
+/* Programme-page hero title - SF Pro 54/67.5 600 (Medical Foundation, NCUK, application pages) */
 @utility type-hero-sm {
     font-family: var(--font-heading);
     font-weight: 600;
@@ -189,7 +189,7 @@
     }
 }
 
-/* Hero subtitle — SF Pro 26/44.2 600 */
+/* Hero subtitle - SF Pro 26/44.2 600 */
 @utility type-subtitle {
     font-family: var(--font-heading);
     font-weight: 600;
@@ -201,7 +201,7 @@
     }
 }
 
-/* Big stat figure — Poppins 68/68 600 */
+/* Big stat figure - Poppins 68/68 600 */
 @utility type-h1 {
     font-family: var(--font-poppins);
     font-weight: 600;
@@ -213,7 +213,7 @@
     }
 }
 
-/* Section heading — SF Pro 34/44.2 600 */
+/* Section heading - SF Pro 34/44.2 600 */
 @utility type-h2 {
     font-family: var(--font-heading);
     font-weight: 600;
@@ -225,7 +225,7 @@
     }
 }
 
-/* Compact section heading — SF Pro 30/39 600 */
+/* Compact section heading - SF Pro 30/39 600 */
 @utility type-h2-sm {
     font-family: var(--font-heading);
     font-weight: 600;
@@ -237,7 +237,7 @@
     }
 }
 
-/* Centred band heading — Poppins 36/46.8 600 */
+/* Centred band heading - Poppins 36/46.8 600 */
 @utility type-h2-alt {
     font-family: var(--font-poppins);
     font-weight: 600;
@@ -256,7 +256,7 @@
     line-height: 32px;
 }
 
-/* Card title — SF Pro 20/24 600 */
+/* Card title - SF Pro 20/24 600 */
 @utility type-h4 {
     font-family: var(--font-heading);
     font-weight: 600;
@@ -264,7 +264,7 @@
     line-height: 26px;
 }
 
-/* Service card title — Poppins 20/26 600 */
+/* Service card title - Poppins 20/26 600 */
 @utility type-h4-alt {
     font-family: var(--font-poppins);
     font-weight: 600;
@@ -279,7 +279,7 @@
     line-height: 20px;
 }
 
-/* Eyebrow — SF Pro 20/33 500 */
+/* Eyebrow - SF Pro 20/33 500 */
 @utility type-eyebrow {
     font-family: var(--font-heading);
     font-weight: 500;
@@ -291,7 +291,7 @@
     }
 }
 
-/* Large lead — SF Pro 24/39.6 400 */
+/* Large lead - SF Pro 24/39.6 400 */
 @utility type-lead-lg {
     font-family: var(--font-body);
     font-weight: 400;
@@ -303,7 +303,7 @@
     }
 }
 
-/* Lead — SF Pro 20/33 400 */
+/* Lead - SF Pro 20/33 400 */
 @utility type-lead {
     font-family: var(--font-body);
     font-weight: 400;
@@ -315,7 +315,7 @@
     }
 }
 
-/* Body — SF Pro 16/26.4 400 */
+/* Body - SF Pro 16/26.4 400 */
 @utility type-body {
     font-family: var(--font-body);
     font-weight: 400;
@@ -323,7 +323,7 @@
     line-height: 26.4px;
 }
 
-/* Body (Poppins) — section intros under centred headings, 16/26.4 400 */
+/* Body (Poppins) - section intros under centred headings, 16/26.4 400 */
 @utility type-body-alt {
     font-family: var(--font-poppins);
     font-weight: 400;
@@ -331,7 +331,7 @@
     line-height: 26.4px;
 }
 
-/* Lead (fixed) — SF Pro 18/29.7 400 (copy on photo bands) */
+/* Lead (fixed) - SF Pro 18/29.7 400 (copy on photo bands) */
 @utility type-lead-md {
     font-family: var(--font-body);
     font-weight: 400;
@@ -339,7 +339,7 @@
     line-height: 29.7px;
 }
 
-/* Review widget text — Poppins 15/22 400 */
+/* Review widget text - Poppins 15/22 400 */
 @utility type-review {
     font-family: var(--font-poppins);
     font-weight: 400;
@@ -347,7 +347,7 @@
     line-height: 22px;
 }
 
-/* Small — SF Pro 14/23.1 400 */
+/* Small - SF Pro 14/23.1 400 */
 @utility type-small {
     font-family: var(--font-body);
     font-weight: 400;
@@ -355,7 +355,7 @@
     line-height: 23.1px;
 }
 
-/* Button — SF Pro 16 500 */
+/* Button - SF Pro 16 500 */
 @utility type-button {
     font-family: var(--font-heading);
     font-weight: 500;
@@ -363,7 +363,7 @@
     line-height: 16px;
 }
 
-/* Main navigation — Poppins 16/20 600 */
+/* Main navigation - Poppins 16/20 600 */
 @utility type-nav {
     font-family: var(--font-poppins);
     font-weight: 600;
@@ -371,7 +371,7 @@
     line-height: 20px;
 }
 
-/* Pill buttons in the chrome — Poppins 14 500 */
+/* Pill buttons in the chrome - Poppins 14 500 */
 @utility type-pill {
     font-family: var(--font-poppins);
     font-weight: 500;
@@ -379,7 +379,7 @@
     line-height: 14px;
 }
 
-/* Top bar labels — Poppins 12/19.8 400 */
+/* Top bar labels - Poppins 12/19.8 400 */
 @utility type-label {
     font-family: var(--font-poppins);
     font-weight: 400;
@@ -387,7 +387,7 @@
     line-height: 19.8px;
 }
 
-/* Footer column heading — Poppins 24/31.2 500 */
+/* Footer column heading - Poppins 24/31.2 500 */
 @utility type-footer-heading {
     font-family: var(--font-poppins);
     font-weight: 500;

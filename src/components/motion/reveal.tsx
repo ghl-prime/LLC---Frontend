@@ -33,13 +33,13 @@ export interface RevealProps {
     children?: ReactNode;
     /** Entrance preset (default `fadeInUp`). */
     animation?: EntranceAnimation;
-    /** Seconds before the animation starts once in view — use `stagger(index)` for groups. */
+    /** Seconds before the animation starts once in view - use `stagger(index)` for groups. */
     delay?: number;
     /** Speed preset, or an explicit duration in seconds. */
     duration?: EntranceSpeed | number;
     /** Travel in px for the directional presets (default 32). */
     distance?: number;
-    /** Element rendered (default `div`) — lets the wrapper *be* the existing element instead of adding DOM. */
+    /** Element rendered (default `div`) - lets the wrapper *be* the existing element instead of adding DOM. */
     as?: RevealTag;
     className?: string;
     id?: string;

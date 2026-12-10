@@ -7,7 +7,7 @@ import type { Faq, IconCard, ImageAsset, LinkAction, Review, Stat, VideoShort } 
  */
 
 export const homeMetadata = {
-    title: 'London Language Club — Free Expert UK University Guidance',
+    title: 'London Language Club - Free Expert UK University Guidance',
     description:
         'London Language Club: Find Your Perfect UK University Course - Free Expert Guidance. Free, personalised support to choose the right course, apply with confidence, and succeed at top UK universities.'
 } as const;
@@ -456,7 +456,7 @@ export const testimonials = {
             name: 'Cîrciumaru Andreea',
             avatar: '/images/home/reviews/circiumaru-andreea.webp',
             date: '2026-10-03',
-            text: "I had an excellent experience with these wonderful people. Petruța is a truly special person; whenever I had questions, she was quick to respond and helped me with everything I needed ♥️. And I mustn't forget Sakina —I couldn't have done it without her help and patience . Thank you, and I highly recommend you!"
+            text: "I had an excellent experience with these wonderful people. Petruța is a truly special person; whenever I had questions, she was quick to respond and helped me with everything I needed ♥️. And I mustn't forget Sakina -I couldn't have done it without her help and patience . Thank you, and I highly recommend you!"
         },
         {
             name: 'Luis De Sousa',
@@ -474,7 +474,7 @@ export const testimonials = {
             name: 'Lela Ionela',
             avatar: '/images/home/reviews/lela-ionela.webp',
             date: '2026-09-25',
-            text: "A dream come true, thanks entirely to Petruta’s guidance—characterized by professionalism, trust, support, and flawless communication. I wouldn't miss the chance to give an outstanding recommendation. I highly recommend her services; it was a true pleasure to rely on her guidance for university enrollment! Thank you for all your support, Petruta!"
+            text: "A dream come true, thanks entirely to Petruta’s guidance-characterized by professionalism, trust, support, and flawless communication. I wouldn't miss the chance to give an outstanding recommendation. I highly recommend her services; it was a true pleasure to rely on her guidance for university enrollment! Thank you for all your support, Petruta!"
         },
         {
             name: 'Gheorghe Vilagi',

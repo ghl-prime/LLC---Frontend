@@ -1,6 +1,6 @@
 import type { Language } from '@/types';
 
-/** "We Speak Your Language" pills (Home + Services) — names, greetings and flags as on the live site. */
+/** "We Speak Your Language" pills (Home + Services) - names, greetings and flags as on the live site. */
 export const languagesTitle = 'We Speak Your Language';
 
 /** Header copy for the greeting marquee. */

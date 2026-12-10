@@ -50,7 +50,7 @@ export function SocialIcon({ platform, className }: { platform: SocialPlatform; 
     return <BrandGlyph glyph={platform} className={className} />;
 }
 
-/** WhatsApp glyph inside a rounded square — the live site's second phone icon. */
+/** WhatsApp glyph inside a rounded square - the live site's second phone icon. */
 export function WhatsAppSquareIcon({ className }: { className?: string }) {
     return (
         <svg className={cn('fill-current', className)} viewBox='0 0 24 24' aria-hidden='true' focusable='false'>

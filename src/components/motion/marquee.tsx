@@ -16,7 +16,7 @@ interface MarqueeProps {
     className?: string;
     /** Hide the whole ticker from assistive tech (purely decorative rows). */
     decorative?: boolean;
-    /** Classes for each copy of the list — give it the item gap *and* a trailing gap so both copies match. */
+    /** Classes for each copy of the list - give it the item gap *and* a trailing gap so both copies match. */
     listClassName?: string;
 }
 

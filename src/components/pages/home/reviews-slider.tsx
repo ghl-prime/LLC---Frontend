@@ -51,7 +51,7 @@ function formatTimeAgo(isoDate: string): string {
 
 const subscribeNever = () => () => undefined;
 
-/** "2 months ago" — empty on the server, computed in the browser (like the live widget) so it never goes stale. */
+/** "2 months ago" - empty on the server, computed in the browser (like the live widget) so it never goes stale. */
 function useTimeAgo(isoDate: string): string {
     return useSyncExternalStore(
         subscribeNever,

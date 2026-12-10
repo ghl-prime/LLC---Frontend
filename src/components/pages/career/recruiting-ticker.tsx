@@ -2,7 +2,7 @@ import { Marquee, Reveal } from '@/components/motion';
 import { recruitingTicker as recruitingTickerFallback } from '@/content/career';
 import { getPageSection } from '@/lib/api';
 
-/** Live nested carousel `speed: 5000` with `autoplay_speed: 0` — one 238px card step every 5s, linear. */
+/** Live nested carousel `speed: 5000` with `autoplay_speed: 0` - one 238px card step every 5s, linear. */
 const SECONDS_PER_CARD = 5;
 
 /**

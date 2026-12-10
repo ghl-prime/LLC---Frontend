@@ -83,7 +83,7 @@ const courseList: ReadonlyArray<Course> = [
             alt: 'Foundation Degree Hospitality and Event Management'
         },
         description:
-            'This two-year foundation degree integrates creative thinking with practical business skills, tailored for the global hospitality and events sector. You’ll begin with a supportive two-week “My Toolkit for Success” programme that builds your academic confidence and professional development. The curriculum emphasises project-based learning, industry engagement, and critical reflection—enabling you to apply theory to real-world contexts while honing your employability skills.',
+            'This two-year foundation degree integrates creative thinking with practical business skills, tailored for the global hospitality and events sector. You’ll begin with a supportive two-week “My Toolkit for Success” programme that builds your academic confidence and professional development. The curriculum emphasises project-based learning, industry engagement, and critical reflection-enabling you to apply theory to real-world contexts while honing your employability skills.',
         duration: '2 years (Full-time)',
         highlights: [],
         curriculum: [],
@@ -146,7 +146,7 @@ const courseList: ReadonlyArray<Course> = [
             alt: 'BSc Hons Digital Marketing and Management'
         },
         description:
-            'This programme is made for students who want to build a solid foundation in digital marketing before progressing to honours level. It begins with a foundation year covering business fundamentals and academic skills, then moves into core digital marketing topics. You’ll learn the tools and techniques that businesses need today—social media strategy, SEO, brand and content development, UX/CX design, analytics and campaign planning.',
+            'This programme is made for students who want to build a solid foundation in digital marketing before progressing to honours level. It begins with a foundation year covering business fundamentals and academic skills, then moves into core digital marketing topics. You’ll learn the tools and techniques that businesses need today-social media strategy, SEO, brand and content development, UX/CX design, analytics and campaign planning.',
         duration: '4 years (including foundation year)',
         highlights: [],
         curriculum: [],
@@ -345,7 +345,7 @@ const courseList: ReadonlyArray<Course> = [
             alt: 'Foundation Degree Computing and Digital Futures'
         },
         description:
-            'This two-year Foundation Science degree equips you with the skills needed to thrive in today’s digital-driven world. Built around the concept of business transformation through technology, the curriculum covers areas such as artificial intelligence, digital strategy, programming, web and database development, and user-centred design. Emphasis is placed on critical thinking, academic confidence, and real-world applications—there are no traditional exams; instead, you’ll complete practical assessments using industry-standard tools. A major highlight is the Workplace Impact Project, which lets you apply your learning directly in a professional setting.',
+            'This two-year Foundation Science degree equips you with the skills needed to thrive in today’s digital-driven world. Built around the concept of business transformation through technology, the curriculum covers areas such as artificial intelligence, digital strategy, programming, web and database development, and user-centred design. Emphasis is placed on critical thinking, academic confidence, and real-world applications-there are no traditional exams; instead, you’ll complete practical assessments using industry-standard tools. A major highlight is the Workplace Impact Project, which lets you apply your learning directly in a professional setting.',
         duration: '2 years (Full-time)',
         highlights: [],
         curriculum: []
@@ -373,7 +373,7 @@ const courseList: ReadonlyArray<Course> = [
             alt: 'BSc Hons Supply Chain Management'
         },
         description:
-            'You’ll get practical, up-to-date skills and knowledge needed for a career in supply chain and logistics. The course is built in collaboration with employers to reflect real workplace challenges—so what you learn has direct relevance. You’ll build knowledge progressively: starting from core supply chain, procurement, contract management and project management, then moving into advanced topics such as sustainable and circular supply chain models, operations risk, and digital supply chain technologies (Supply Chain 4.0).',
+            'You’ll get practical, up-to-date skills and knowledge needed for a career in supply chain and logistics. The course is built in collaboration with employers to reflect real workplace challenges-so what you learn has direct relevance. You’ll build knowledge progressively: starting from core supply chain, procurement, contract management and project management, then moving into advanced topics such as sustainable and circular supply chain models, operations risk, and digital supply chain technologies (Supply Chain 4.0).',
         duration: '3 year',
         highlights: [],
         curriculum: []
@@ -542,7 +542,7 @@ const liveCourseTabs: Readonly<Record<string, ReadonlyArray<CourseTab>>> = {
                     {
                         type: 'text',
                         content:
-                            '### Q1. How long is the BA (Hons) Business Management and Entrepreneurship course?\n\nThe course runs for 3 years full-time, or 4 years if you include the foundation year. The foundation route is ideal if you need to build your academic skills or don’t yet meet direct entry requirements.\n\n### Q2. What will I study on the BA Business Management and Entrepreneurship degree?\n\nYou’ll cover management and organisational behaviour, business finance, marketing, digital business, operations, business ethics and sustainability, leadership strategy, and a final applied research project. The programme blends theory with real-world projects and industry engagement.\n\n### Q3. What are the entry requirements for this course?\n\nYou’ll typically need UK Level-3 qualifications meeting UCAS points, plus passes in English and Maths. International students can apply with recognised GCE equivalents, and English language proficiency is required where applicable. London Language Club helps you check eligibility for free.\n\n### Q4. What career can I pursue after graduating?\n\nGraduates move into roles such as entrepreneur or startup founder, business development manager, marketing manager, brand manager, business analyst, creative business consultant, and operations coordinator. Many also progress to postgraduate study.\n\n### Q5. Does London Language Club charge for helping me apply?\n\nNo. London Language Club provides free, personalised admissions guidance — including course matching, document preparation, and interview coaching — to help international students apply to UK universities with confidence.'
+                            '### Q1. How long is the BA (Hons) Business Management and Entrepreneurship course?\n\nThe course runs for 3 years full-time, or 4 years if you include the foundation year. The foundation route is ideal if you need to build your academic skills or don’t yet meet direct entry requirements.\n\n### Q2. What will I study on the BA Business Management and Entrepreneurship degree?\n\nYou’ll cover management and organisational behaviour, business finance, marketing, digital business, operations, business ethics and sustainability, leadership strategy, and a final applied research project. The programme blends theory with real-world projects and industry engagement.\n\n### Q3. What are the entry requirements for this course?\n\nYou’ll typically need UK Level-3 qualifications meeting UCAS points, plus passes in English and Maths. International students can apply with recognised GCE equivalents, and English language proficiency is required where applicable. London Language Club helps you check eligibility for free.\n\n### Q4. What career can I pursue after graduating?\n\nGraduates move into roles such as entrepreneur or startup founder, business development manager, marketing manager, brand manager, business analyst, creative business consultant, and operations coordinator. Many also progress to postgraduate study.\n\n### Q5. Does London Language Club charge for helping me apply?\n\nNo. London Language Club provides free, personalised admissions guidance - including course matching, document preparation, and interview coaching - to help international students apply to UK universities with confidence.'
                     }
                 ]
             ]
@@ -1169,7 +1169,7 @@ const liveCourseTabs: Readonly<Record<string, ReadonlyArray<CourseTab>>> = {
                     {
                         type: 'text',
                         content:
-                            '### Q1. What is a BA (Hons) Fashion Management & Marketing degree?\n\nIt’s an undergraduate honours degree that combines fashion industry knowledge with business, marketing, and brand management. You’ll learn how fashion brands grow, how consumers behave, and how retailers, buyers, and marketers work together in the [global fashion market](https://www.statista.com/outlook/emo/fashion/worldwide?srsltid=AfmBOorA4wNL15pD4lBYikVkczRtE4mf3IpjhUbKAPlU0yxaDSywq-Je).\n\n### Q2. How long does the BA (Hons) Fashion Management & Marketing course take?\n\nThe course is 3 years full-time, or 4 years with a foundation year. An optional placement year is also available, so the full journey can take up to 5 years if you choose both the foundation and a placement.\n\n### Q3. What subjects will I study on this course?\n\nModules include principles of marketing, consumer behaviour, fashion brand management, retail and merchandising, marketing communications, sustainable fashion business, digital marketing, global fashion supply chain, fashion entrepreneurship, and a final major project.\n\n### Q4. What careers can I pursue after graduation?\n\nGraduates move into roles such as fashion marketing manager, brand manager, retail buyer, merchandiser, fashion PR executive, and digital marketing specialist. You can also continue to postgraduate study in marketing, fashion management, or related business fields.\n\n### Q5. Can I take a placement year during this course?\n\nYes, an optional placement year is available. It gives you the chance to work with fashion retailers, agencies, or brands, build industry contacts, and apply what you’ve learned — making you far more employable when you graduate.'
+                            '### Q1. What is a BA (Hons) Fashion Management & Marketing degree?\n\nIt’s an undergraduate honours degree that combines fashion industry knowledge with business, marketing, and brand management. You’ll learn how fashion brands grow, how consumers behave, and how retailers, buyers, and marketers work together in the [global fashion market](https://www.statista.com/outlook/emo/fashion/worldwide?srsltid=AfmBOorA4wNL15pD4lBYikVkczRtE4mf3IpjhUbKAPlU0yxaDSywq-Je).\n\n### Q2. How long does the BA (Hons) Fashion Management & Marketing course take?\n\nThe course is 3 years full-time, or 4 years with a foundation year. An optional placement year is also available, so the full journey can take up to 5 years if you choose both the foundation and a placement.\n\n### Q3. What subjects will I study on this course?\n\nModules include principles of marketing, consumer behaviour, fashion brand management, retail and merchandising, marketing communications, sustainable fashion business, digital marketing, global fashion supply chain, fashion entrepreneurship, and a final major project.\n\n### Q4. What careers can I pursue after graduation?\n\nGraduates move into roles such as fashion marketing manager, brand manager, retail buyer, merchandiser, fashion PR executive, and digital marketing specialist. You can also continue to postgraduate study in marketing, fashion management, or related business fields.\n\n### Q5. Can I take a placement year during this course?\n\nYes, an optional placement year is available. It gives you the chance to work with fashion retailers, agencies, or brands, build industry contacts, and apply what you’ve learned - making you far more employable when you graduate.'
                     }
                 ]
             ]
@@ -1470,7 +1470,7 @@ const liveCourseTabs: Readonly<Record<string, ReadonlyArray<CourseTab>>> = {
                     {
                         type: 'text',
                         content:
-                            'Study Mode: Full-time, Flexible Learning—on campus and online, with classes on weekdays, evenings, and weekends'
+                            'Study Mode: Full-time, Flexible Learning-on campus and online, with classes on weekdays, evenings, and weekends'
                     },
                     {
                         type: 'text',
@@ -1580,7 +1580,7 @@ const liveCourseTabs: Readonly<Record<string, ReadonlyArray<CourseTab>>> = {
                     {
                         type: 'text',
                         content:
-                            'This course is tailored for individuals passionate about the technical and creative aspects of music creation. It equips you with the skills to record, produce, mix, and master music for a variety of genres and platforms. You will learn to operate industry-standard recording equipment, software, and digital audio workstations, while developing an understanding of acoustics, signal processing, and sound design. The programme also covers the business side of music, including rights management, contracts, and promotion, ensuring you are prepared for a career in a fast-paced industry. Practical experience is at the heart of the course — you will work in professional studio environments, collaborate with musicians and producers, and develop a portfolio that showcases your abilities. Industry projects, guest lectures, and networking opportunities help you build valuable connections and real-world insight.'
+                            'This course is tailored for individuals passionate about the technical and creative aspects of music creation. It equips you with the skills to record, produce, mix, and master music for a variety of genres and platforms. You will learn to operate industry-standard recording equipment, software, and digital audio workstations, while developing an understanding of acoustics, signal processing, and sound design. The programme also covers the business side of music, including rights management, contracts, and promotion, ensuring you are prepared for a career in a fast-paced industry. Practical experience is at the heart of the course - you will work in professional studio environments, collaborate with musicians and producers, and develop a portfolio that showcases your abilities. Industry projects, guest lectures, and networking opportunities help you build valuable connections and real-world insight.'
                     }
                 ]
             ]
@@ -1842,7 +1842,7 @@ const liveCourseTabs: Readonly<Record<string, ReadonlyArray<CourseTab>>> = {
                     {
                         type: 'text',
                         content:
-                            'You’ll build skills through case studies, projects, and real-world assessments—such as reports, presentations, and financial analysis. You’ll also work on a major undergraduate project where academic and practical parts combine. The course aims to produce graduates who are ready to make decisions in business settings where financial insight is key, and who understand both functional business processes and advanced financial tools.'
+                            'You’ll build skills through case studies, projects, and real-world assessments-such as reports, presentations, and financial analysis. You’ll also work on a major undergraduate project where academic and practical parts combine. The course aims to produce graduates who are ready to make decisions in business settings where financial insight is key, and who understand both functional business processes and advanced financial tools.'
                     }
                 ]
             ]
@@ -2338,7 +2338,7 @@ const liveCourseTabs: Readonly<Record<string, ReadonlyArray<CourseTab>>> = {
                     {
                         type: 'text',
                         content:
-                            'This programme is made for students who want to build a solid foundation in digital marketing before progressing to honours level. It begins with a foundation year covering business fundamentals and academic skills, then moves into core digital marketing topics. You’ll learn the tools and techniques that businesses need today—social media strategy, SEO, brand and content development, UX/CX design, analytics and campaign planning.'
+                            'This programme is made for students who want to build a solid foundation in digital marketing before progressing to honours level. It begins with a foundation year covering business fundamentals and academic skills, then moves into core digital marketing topics. You’ll learn the tools and techniques that businesses need today-social media strategy, SEO, brand and content development, UX/CX design, analytics and campaign planning.'
                     },
                     {
                         type: 'text',
@@ -3109,12 +3109,12 @@ const liveCourseTabs: Readonly<Record<string, ReadonlyArray<CourseTab>>> = {
                     {
                         type: 'text',
                         content:
-                            'You’ll get practical, up-to-date skills and knowledge needed for a career in supply chain and logistics. The course is built in collaboration with employers to reflect real workplace challenges—so what you learn has direct relevance. You’ll build knowledge progressively: starting from core supply chain, procurement, contract management and project management, then moving into advanced topics such as sustainable and circular supply chain models, operations risk, and digital supply chain technologies (Supply Chain 4.0).'
+                            'You’ll get practical, up-to-date skills and knowledge needed for a career in supply chain and logistics. The course is built in collaboration with employers to reflect real workplace challenges-so what you learn has direct relevance. You’ll build knowledge progressively: starting from core supply chain, procurement, contract management and project management, then moving into advanced topics such as sustainable and circular supply chain models, operations risk, and digital supply chain technologies (Supply Chain 4.0).'
                     },
                     {
                         type: 'text',
                         content:
-                            'You study through real-world style assessments—not exams—involving case studies, consulting tasks, logistics modelling, stakeholder engagement, and a final project working with industry partners. It supports flexibility: you can study fully online through Arden’s digital campus “ilearn” if you prefer, and still get the same content and tutor support as on-campus options.'
+                            'You study through real-world style assessments-not exams-involving case studies, consulting tasks, logistics modelling, stakeholder engagement, and a final project working with industry partners. It supports flexibility: you can study fully online through Arden’s digital campus “ilearn” if you prefer, and still get the same content and tutor support as on-campus options.'
                     }
                 ]
             ]
@@ -3430,7 +3430,7 @@ const liveCourseTabs: Readonly<Record<string, ReadonlyArray<CourseTab>>> = {
                     {
                         type: 'text',
                         content:
-                            'The programme equips you with both strategic and practical skills essential for modern business roles—it’s ideal for creative thinkers and strategic problem-solvers. Potential career pathways include Business Analyst, Marketing Assistant, Project Coordinator, Operations Support, and Entrepreneur. Completion also opens the door to a BA (Hons) top-up degree to further boost your professional trajectory.'
+                            'The programme equips you with both strategic and practical skills essential for modern business roles-it’s ideal for creative thinkers and strategic problem-solvers. Potential career pathways include Business Analyst, Marketing Assistant, Project Coordinator, Operations Support, and Entrepreneur. Completion also opens the door to a BA (Hons) top-up degree to further boost your professional trajectory.'
                     },
                     {
                         type: 'text',
@@ -3508,7 +3508,7 @@ const liveCourseTabs: Readonly<Record<string, ReadonlyArray<CourseTab>>> = {
                         type: 'accordion',
                         title: 'Foundation Year',
                         content:
-                            'Digital Marketing, Innovation, Finance, People Management, Academic Skills, and a Work-Based Project — designed to apply learning in a real organisational context'
+                            'Digital Marketing, Innovation, Finance, People Management, Academic Skills, and a Work-Based Project - designed to apply learning in a real organisational context'
                     },
                     {
                         type: 'accordion',
@@ -3530,7 +3530,7 @@ const liveCourseTabs: Readonly<Record<string, ReadonlyArray<CourseTab>>> = {
                     {
                         type: 'text',
                         content:
-                            'Graduates will emerge with a blend of innovative, strategic, and transferable skills—highly sought after across industries. This degree prepares you for entrepreneurial ventures, early management roles, and lays the groundwork for progressing to higher academic qualifications such as a BA (Hons) in a related field. Arden’s strong focus on employability ensures enhanced career readiness.'
+                            'Graduates will emerge with a blend of innovative, strategic, and transferable skills-highly sought after across industries. This degree prepares you for entrepreneurial ventures, early management roles, and lays the groundwork for progressing to higher academic qualifications such as a BA (Hons) in a related field. Arden’s strong focus on employability ensures enhanced career readiness.'
                     },
                     {
                         type: 'text',
@@ -3574,7 +3574,7 @@ const liveCourseTabs: Readonly<Record<string, ReadonlyArray<CourseTab>>> = {
                     {
                         type: 'text',
                         content:
-                            'This two-year Foundation Science degree equips you with the skills needed to thrive in today’s digital-driven world. Built around the concept of business transformation through technology, the curriculum covers areas such as artificial intelligence, digital strategy, programming, web and database development, and user-centred design. Emphasis is placed on critical thinking, academic confidence, and real-world applications—there are no traditional exams; instead, you’ll complete practical assessments using industry-standard tools. A major highlight is the Workplace Impact Project, which lets you apply your learning directly in a professional setting.'
+                            'This two-year Foundation Science degree equips you with the skills needed to thrive in today’s digital-driven world. Built around the concept of business transformation through technology, the curriculum covers areas such as artificial intelligence, digital strategy, programming, web and database development, and user-centred design. Emphasis is placed on critical thinking, academic confidence, and real-world applications-there are no traditional exams; instead, you’ll complete practical assessments using industry-standard tools. A major highlight is the Workplace Impact Project, which lets you apply your learning directly in a professional setting.'
                     }
                 ]
             ]
@@ -3604,15 +3604,15 @@ const liveCourseTabs: Readonly<Record<string, ReadonlyArray<CourseTab>>> = {
                     },
                     {
                         type: 'accordion',
-                        title: 'Level 4 (Year 1) — 30 credits each:',
+                        title: 'Level 4 (Year 1) - 30 credits each:',
                         content:
                             '- Digital Skills for the Modern Workplace\n- Learning for Life: Skills for Study and Work (Computing)\n- Principles of Problem Solving and Programming\n- Web and Database Technologies'
                     },
                     {
                         type: 'accordion',
-                        title: 'Level 5 (Year 2) — 30 credits each:',
+                        title: 'Level 5 (Year 2) - 30 credits each:',
                         content:
-                            '- Business Intelligence\n- Digital Business Transformation\n- User-Centred Design\n- Workplace Impact Project — Applied Work-Based Learning for Computing and Design'
+                            '- Business Intelligence\n- Digital Business Transformation\n- User-Centred Design\n- Workplace Impact Project - Applied Work-Based Learning for Computing and Design'
                     }
                 ]
             ]
@@ -3640,7 +3640,7 @@ const liveCourseTabs: Readonly<Record<string, ReadonlyArray<CourseTab>>> = {
                     {
                         type: 'text',
                         content:
-                            'This practical and accessible programme prepares you for a range of roles across the digital and tech industries, from programming and system design to digital transformation and strategy. You graduate with both domain-specific technical skills and transferable capabilities—poised for both immediate employment and progression to a full honours-level degree.'
+                            'This practical and accessible programme prepares you for a range of roles across the digital and tech industries, from programming and system design to digital transformation and strategy. You graduate with both domain-specific technical skills and transferable capabilities-poised for both immediate employment and progression to a full honours-level degree.'
                     },
                     {
                         type: 'text',
@@ -3811,7 +3811,7 @@ const liveCourseTabs: Readonly<Record<string, ReadonlyArray<CourseTab>>> = {
                     {
                         type: 'text',
                         content:
-                            'This two-year foundation degree integrates creative thinking with practical business skills, tailored for the global hospitality and events sector. You’ll begin with a supportive two-week “My Toolkit for Success” programme that builds your academic confidence and professional development. The curriculum emphasises project-based learning, industry engagement, and critical reflection—enabling you to apply theory to real-world contexts while honing your employability skills.\n\nIn Year 1, you explore the foundations of the hospitality and events industry, digital innovation, marketing in the digital age, and academic research skills. Year 2 advances into leadership, immersive event design, strategic decision-making, and culminates in a Creative Events Project—a live brief requiring sustainable, real-world solutions.'
+                            'This two-year foundation degree integrates creative thinking with practical business skills, tailored for the global hospitality and events sector. You’ll begin with a supportive two-week “My Toolkit for Success” programme that builds your academic confidence and professional development. The curriculum emphasises project-based learning, industry engagement, and critical reflection-enabling you to apply theory to real-world contexts while honing your employability skills.\n\nIn Year 1, you explore the foundations of the hospitality and events industry, digital innovation, marketing in the digital age, and academic research skills. Year 2 advances into leadership, immersive event design, strategic decision-making, and culminates in a Creative Events Project-a live brief requiring sustainable, real-world solutions.'
                     }
                 ]
             ]
@@ -3877,7 +3877,7 @@ const liveCourseTabs: Readonly<Record<string, ReadonlyArray<CourseTab>>> = {
                     {
                         type: 'text',
                         content:
-                            'You’ll be prepared for a range of roles in hospitality and events, including event coordination, venue management, hospitality operations, and marketing roles in the visitor economy sector. The degree provides both practical skills and creative competence, offering a route to further study or immediate entry into the workforce. gn to digital transformation and strategy. You graduate with both domain-specific technical skills and transferable capabilities—poised for both immediate employment and progression to a full honours-level degree.'
+                            'You’ll be prepared for a range of roles in hospitality and events, including event coordination, venue management, hospitality operations, and marketing roles in the visitor economy sector. The degree provides both practical skills and creative competence, offering a route to further study or immediate entry into the workforce. gn to digital transformation and strategy. You graduate with both domain-specific technical skills and transferable capabilities-poised for both immediate employment and progression to a full honours-level degree.'
                     },
                     {
                         type: 'text',
@@ -3926,7 +3926,7 @@ const liveCourseTabs: Readonly<Record<string, ReadonlyArray<CourseTab>>> = {
                     {
                         type: 'text',
                         content:
-                            'This two-year Higher National Diploma is tailored for those entering or advancing within the global construction sector. It blends hands-on learning—such as site inspections, live projects, and expert guest lectures—with theoretical foundations in construction practices, management, sustainability, and digital technology. Developed to equip students with both practical skills and an understanding of contemporary industry trends, the course positions graduates to meet employer expectations across a range of construction roles.'
+                            'This two-year Higher National Diploma is tailored for those entering or advancing within the global construction sector. It blends hands-on learning-such as site inspections, live projects, and expert guest lectures-with theoretical foundations in construction practices, management, sustainability, and digital technology. Developed to equip students with both practical skills and an understanding of contemporary industry trends, the course positions graduates to meet employer expectations across a range of construction roles.'
                     }
                 ]
             ]
@@ -3992,7 +3992,7 @@ const liveCourseTabs: Readonly<Record<string, ReadonlyArray<CourseTab>>> = {
                     {
                         type: 'text',
                         content:
-                            'Upon completion, graduates develop skills highly valued across the construction industry—like construction design, site management, health & safety, and project coordination. The curriculum’s real-world approach ensures readiness for roles that demand both technical competence and strategic understanding.'
+                            'Upon completion, graduates develop skills highly valued across the construction industry-like construction design, site management, health & safety, and project coordination. The curriculum’s real-world approach ensures readiness for roles that demand both technical competence and strategic understanding.'
                     },
                     {
                         type: 'text',
@@ -4058,7 +4058,7 @@ const liveCourseTabs: Readonly<Record<string, ReadonlyArray<CourseTab>>> = {
                     {
                         type: 'text',
                         content:
-                            'Throughout, the programme emphasizes hands-on learning, with assessments based on projects, portfolios, presentations, tests, and real-life case analysis—eliminating formal exams. It also cultivates transferable skills like teamwork, analysis, and independent study.'
+                            'Throughout, the programme emphasizes hands-on learning, with assessments based on projects, portfolios, presentations, tests, and real-life case analysis-eliminating formal exams. It also cultivates transferable skills like teamwork, analysis, and independent study.'
                     },
                     {
                         type: 'heading',
@@ -4185,7 +4185,7 @@ const liveCourseTabs: Readonly<Record<string, ReadonlyArray<CourseTab>>> = {
                     {
                         type: 'text',
                         content:
-                            'This qualification opens immediate employment pathways and provides a bridge to further study—such as a degree-level (BA/BSc) top-up in Cyber Security, Digital Technologies, or Computing—enhancing both academic and career advancement prospects.'
+                            'This qualification opens immediate employment pathways and provides a bridge to further study-such as a degree-level (BA/BSc) top-up in Cyber Security, Digital Technologies, or Computing-enhancing both academic and career advancement prospects.'
                     }
                 ]
             ]
@@ -4626,7 +4626,7 @@ const liveCourseTabs: Readonly<Record<string, ReadonlyArray<CourseTab>>> = {
                     {
                         type: 'text',
                         content:
-                            'This programme is designed to equip professionals with advanced project leadership capabilities, preparing them to lead successfully in dynamic global environments. Through a curriculum that emphasizes practical application, you’ll gain expertise in strategic planning, innovative delivery methods, stakeholder coordination, and navigating cultural complexities across varied project contexts—from infrastructure and public sector initiatives to private sector and not-for-profit ventures.\n\nThe course is crafted by a team of multidisciplinary academics to reflect real-world demands, with a clear emphasis on agility, measurable outcomes, and transformational leadership. With APM accreditation, this degree ensures alignment with industry standards and provides a competitive advantage in global career markets.'
+                            'This programme is designed to equip professionals with advanced project leadership capabilities, preparing them to lead successfully in dynamic global environments. Through a curriculum that emphasizes practical application, you’ll gain expertise in strategic planning, innovative delivery methods, stakeholder coordination, and navigating cultural complexities across varied project contexts-from infrastructure and public sector initiatives to private sector and not-for-profit ventures.\n\nThe course is crafted by a team of multidisciplinary academics to reflect real-world demands, with a clear emphasis on agility, measurable outcomes, and transformational leadership. With APM accreditation, this degree ensures alignment with industry standards and provides a competitive advantage in global career markets.'
                     }
                 ]
             ]
@@ -4685,7 +4685,7 @@ const liveCourseTabs: Readonly<Record<string, ReadonlyArray<CourseTab>>> = {
                     {
                         type: 'text',
                         content:
-                            'This master’s programme provides the practical leadership and strategic management skills essential for navigating complex, cross-functional projects. ARU London’s strong industry links and employability support—including guest speakers, enterprise-focused sessions, and alumni networking—enhance your readiness to take on high-impact roles in diverse sectors.'
+                            'This master’s programme provides the practical leadership and strategic management skills essential for navigating complex, cross-functional projects. ARU London’s strong industry links and employability support-including guest speakers, enterprise-focused sessions, and alumni networking-enhance your readiness to take on high-impact roles in diverse sectors.'
                     },
                     {
                         type: 'text',
@@ -4743,7 +4743,7 @@ const liveCourseTabs: Readonly<Record<string, ReadonlyArray<CourseTab>>> = {
                     {
                         type: 'text',
                         content:
-                            '- You will attend guest lectures from industry professionals, gaining firsthand insights and valuable networking opportunities.\n- The programme emphasizes the development of critical thinking, independent learning, and transferable skills—such as research, communication, and analysis—that are highly valued in the workplace.\n- You will engage in work-based learning, applying theory to practice in real settings, and benefit from flexible assessment options aligned with your preferred learning style.'
+                            '- You will attend guest lectures from industry professionals, gaining firsthand insights and valuable networking opportunities.\n- The programme emphasizes the development of critical thinking, independent learning, and transferable skills-such as research, communication, and analysis-that are highly valued in the workplace.\n- You will engage in work-based learning, applying theory to practice in real settings, and benefit from flexible assessment options aligned with your preferred learning style.'
                     }
                 ]
             ]

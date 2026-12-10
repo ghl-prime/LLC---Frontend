@@ -2,7 +2,7 @@ import type { SVGProps } from 'react';
 
 type GlyphProps = SVGProps<SVGSVGElement>;
 
-/** Font Awesome `caret-up` / `caret-down` — live accordion toggles. */
+/** Font Awesome `caret-up` / `caret-down` - live accordion toggles. */
 export function CaretUpIcon(props: GlyphProps) {
     return (
         <svg viewBox='0 0 320 512' fill='currentColor' aria-hidden='true' {...props}>

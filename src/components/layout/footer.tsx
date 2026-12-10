@@ -113,7 +113,7 @@ export async function Footer() {
                 {/* Brand + contact */}
                 <div className='grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-16'>
                     <div className='flex flex-col'>
-                        <Link href='/' className='w-fit' aria-label='London Language Club — Home'>
+                        <Link href='/' className='w-fit' aria-label='London Language Club - Home'>
                             <BrandLogo className='h-24' sizes='192px' />
                         </Link>
                         <p className='mt-6 max-w-[440px] text-[15px] leading-7 text-ink-muted'>
