@@ -10,3 +10,14 @@ export { RequirementsSection } from './requirements-section';
 export { StatsStrip } from './stats-strip';
 export { StudentExperienceSection } from './student-experience-section';
 export { WhyChooseSection } from './why-choose-section';
+export {
+    MedicalAudience,
+    MedicalExperience,
+    MedicalHero,
+    MedicalJourney,
+    MedicalModules,
+    MedicalProgression,
+    MedicalReady,
+    MedicalRequirements,
+    MedicalWhy
+} from './medical-page';

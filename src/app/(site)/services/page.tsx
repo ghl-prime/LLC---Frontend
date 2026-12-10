@@ -1,16 +1,10 @@
 import type { Metadata } from 'next';
 
-import {
-    ApplicationSection,
-    ContactStrip,
-    DocumentVerificationSection,
-    IntroSection,
-    MockInterviewsSection
-} from '@/components/pages/services';
-import { CtaBanner, LanguagesSection, PageHero } from '@/components/shared';
+import { ServicesContact, ServicesHero, ServicesJourney } from '@/components/pages/services';
+import { CtaBanner, LanguagesSection } from '@/components/shared';
 import { PageJsonLd } from '@/components/shared/json-ld';
-import { servicesHero as servicesHeroFallback, servicesMetadata } from '@/content/services';
-import { buildMetadata, getPageSection } from '@/lib/api';
+import { servicesMetadata } from '@/content/services';
+import { buildMetadata } from '@/lib/api';
 
 export function generateMetadata(): Promise<Metadata> {
     return buildMetadata('/services', {
@@ -21,17 +15,13 @@ export function generateMetadata(): Promise<Metadata> {
     });
 }
 
-export default async function ServicesPage() {
-    const servicesHero = await getPageSection('services', 'servicesHero', servicesHeroFallback);
+export default function ServicesPage() {
     return (
         <>
-            <PageHero title={servicesHero.title} image={servicesHero.image} animateTitle />
-            <IntroSection />
-            <ContactStrip />
+            <ServicesHero />
+            <ServicesJourney />
+            <ServicesContact />
             <LanguagesSection />
-            <DocumentVerificationSection />
-            <ApplicationSection />
-            <MockInterviewsSection />
             <CtaBanner />
             <PageJsonLd path='/services' breadcrumb={[{ name: 'Services', path: '/services' }]} />
         </>

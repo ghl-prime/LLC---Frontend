@@ -1,77 +1,92 @@
-import { Clapperboard } from 'lucide-react';
+import { Clapperboard, PlaySquare } from 'lucide-react';
 
 import { Container } from '@/components/layout/container';
 import { BrandGlyph } from '@/components/layout/social-icon';
 import { Reveal, stagger } from '@/components/motion';
 import { Eyebrow, Heading, Text } from '@/components/shared/typography';
 import { Button } from '@/components/ui/button';
-import { videoShorts as videoShortsFallback } from '@/content/home';
+import {
+    moreVideoShorts,
+    videoShorts as videoShortsFallback,
+    videoShortsWall as videoShortsWallFallback
+} from '@/content/home';
 import { getPageSection, getSiteConfig, getVideoShorts } from '@/lib/api';
-import { cn } from '@/lib/utils';
 
-import { ShortCard } from './short-card';
+import { ShortsWall } from './shorts-wall';
 
-/** Alternate Shorts drop by 48px, like a strip of phones (sm and up). */
-const OFFSETS = ['', 'sm:mt-12', '', 'sm:mt-12'];
-
-/** Copy and channel link on the left, four phone-shaped Shorts on a staggered row on the right. */
+/** Navy band: copy and channel buttons on the left, a drifting wall of Shorts on the right. */
 export async function VideoShortsSection() {
     const copyFallback = {
         title: videoShortsFallback.title,
         description: videoShortsFallback.description,
         cta: videoShortsFallback.cta
     };
-    const [videoShorts, items, site] = await Promise.all([
+    const [videoShorts, wall, items, site] = await Promise.all([
         getPageSection('home', 'videoShorts', copyFallback),
+        getPageSection('home', 'videoShortsWall', videoShortsWallFallback),
         getVideoShorts(),
         getSiteConfig()
     ]);
+    const seen = new Set(items.map((item) => item.youtubeId));
+    const shorts = [...items, ...moreVideoShorts.filter((item) => !seen.has(item.youtubeId))];
+
     return (
-        <section className='overflow-hidden bg-surface py-16 lg:py-24'>
-            <Container className='grid grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.6fr)] lg:gap-14'>
+        <section className='relative isolate overflow-hidden bg-navy-dark py-16 text-white lg:py-20'>
+            <div
+                aria-hidden='true'
+                className='absolute -top-40 -left-40 -z-10 size-[520px] rounded-full bg-coral/20 blur-[120px]'
+            />
+            <Container className='grid grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16'>
                 <div>
                     <Reveal>
-                        <Eyebrow className='inline-flex w-fit items-center gap-2 rounded-[5px] bg-coral-soft px-3 py-1.5'>
+                        <Eyebrow className='inline-flex w-fit items-center gap-2 rounded-[5px] bg-white px-3 py-1.5 text-navy'>
                             <Clapperboard className='size-4' aria-hidden='true' />
-                            LLC on YouTube
+                            {wall.eyebrow}
                         </Eyebrow>
                     </Reveal>
                     <Reveal delay={stagger(1)}>
-                        <Heading variant='h2' tone='ink' className='mt-4'>
+                        <Heading variant='h2' tone='white' className='mt-4'>
                             {videoShorts.title}
                         </Heading>
                     </Reveal>
                     <Reveal delay={stagger(2)}>
-                        <Text variant='lead' className='mt-5 max-w-[380px]'>
-                            {videoShorts.description}
+                        <Text variant='lead' className='mt-5 max-w-[440px] text-white/75'>
+                            {videoShorts.description} {wall.note}
                         </Text>
                     </Reveal>
-                    <Reveal delay={stagger(3)} className='mt-8'>
-                        <Button asChild size='cta'>
-                            <a href={site.youtubeShorts} target='_blank' rel='noopener noreferrer'>
+                    <Reveal delay={stagger(3)} className='mt-8 flex flex-wrap gap-3'>
+                        <Button asChild size='cta' variant='primaryOnDark'>
+                            <a href={site.socials.youtube} target='_blank' rel='noopener noreferrer'>
                                 <BrandGlyph glyph='youtube' className='size-4' />
-                                {videoShorts.cta.label}
+                                {wall.channelCta.label}
+                            </a>
+                        </Button>
+                        <Button
+                            asChild
+                            size='cta'
+                            variant='outline'
+                            className='border-white/30 bg-white/5 text-white hover:bg-white hover:text-navy'>
+                            <a href={site.youtubeShorts} target='_blank' rel='noopener noreferrer'>
+                                <PlaySquare className='size-4' aria-hidden='true' />
+                                {wall.shortsCta.label}
                             </a>
                         </Button>
                     </Reveal>
+                    <Reveal delay={stagger(4)}>
+                        <p className='mt-8 flex items-center gap-3 text-sm text-white/60'>
+                            <span className='font-poppins text-3xl font-semibold text-white tabular-nums'>
+                                {shorts.length}
+                            </span>
+                            Shorts on this wall. Hover to pause, click to watch.
+                        </p>
+                    </Reveal>
                 </div>
 
-                <ul className='-mx-5 flex snap-x snap-mandatory [scrollbar-width:none] gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-4 sm:overflow-visible sm:px-0 lg:items-start [&::-webkit-scrollbar]:hidden'>
-                    {items.map((short, index) => (
-                        <Reveal
-                            key={short.youtubeId}
-                            as='li'
-                            delay={stagger(index, 3)}
-                            className={cn('w-[62%] shrink-0 snap-start sm:w-auto', OFFSETS[index % OFFSETS.length])}>
-                            <ShortCard
-                                youtubeId={short.youtubeId}
-                                title={short.title}
-                                caption={short.caption}
-                                poster={short.poster}
-                            />
-                        </Reveal>
-                    ))}
-                </ul>
+                <Reveal delay={stagger(2)}>
+                    <ShortsWall
+                        shorts={shorts.map(({ youtubeId, caption, poster }) => ({ youtubeId, caption, poster }))}
+                    />
+                </Reveal>
             </Container>
         </section>
     );

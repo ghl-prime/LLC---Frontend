@@ -17,6 +17,7 @@ import {
     getPageSection,
     isBuildPhase
 } from '@/lib/api';
+import { NO_INDEX_ROBOTS, SITE_INDEXABLE } from '@/lib/indexing';
 
 interface BlogPostPageProps {
     params: Promise<{ slug: string }>;
@@ -32,7 +33,7 @@ export async function generateStaticParams(): Promise<Array<{ slug: string }>> {
 export async function generateMetadata({ params }: BlogPostPageProps): Promise<Metadata> {
     const { slug } = await params;
     const lookup = await getBlogPost(slug);
-    if (lookup.status !== 'found') return { robots: { index: false } };
+    if (lookup.status !== 'found') return { robots: SITE_INDEXABLE ? { index: false } : NO_INDEX_ROBOTS };
     const { post } = lookup;
     return buildMetadata(blogPath(slug), {
         title: post.title,

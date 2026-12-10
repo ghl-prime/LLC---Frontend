@@ -20,7 +20,7 @@ const programmes = PROGRAMME_HREFS.map((href) => mainNav.find((item) => item.hre
 );
 
 /** One faint brand colour per word of the watermark (navy, coral, blue). */
-const WATERMARK_COLORS = ['text-navy/[0.12]', 'text-coral/[0.22]', 'text-sky-600/[0.16]'];
+const WATERMARK_COLORS = ['text-navy/[0.32]', 'text-coral/[0.45]', 'text-sky-600/[0.38]'];
 
 const socialTile =
     'flex size-10 items-center justify-center rounded-[5px] border border-line bg-white text-navy transition-colors duration-150 hover:border-coral hover:bg-coral hover:text-white';

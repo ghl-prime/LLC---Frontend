@@ -2,10 +2,10 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
 import { LatestInsightsSection } from '@/components/pages/blog';
-import { CtaBanner, PageHero } from '@/components/shared';
+import { CtaBanner } from '@/components/shared';
 import { PageJsonLd } from '@/components/shared/json-ld';
-import { blogHero as blogHeroFallback, blogMetadata } from '@/content/blog';
-import { buildMetadata, getBlogPage, getPageSection } from '@/lib/api';
+import { blogMetadata } from '@/content/blog';
+import { buildMetadata, getBlogPage } from '@/lib/api';
 
 export function generateMetadata(): Promise<Metadata> {
     return buildMetadata('/blog', {
@@ -17,15 +17,11 @@ export function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function BlogPage() {
-    const [blogHero, blogPage] = await Promise.all([
-        getPageSection('blog', 'blogHero', blogHeroFallback),
-        getBlogPage(1)
-    ]);
+    const blogPage = await getBlogPage(1);
     if (!blogPage) notFound();
     return (
         <>
-            <PageHero title={blogHero.title} image={blogHero.image} animateTitle />
-            <LatestInsightsSection blogPage={blogPage} />
+            <LatestInsightsSection blogPage={blogPage} page={1} />
             <CtaBanner />
             <PageJsonLd path='/blog' breadcrumb={[{ name: 'Blog', path: '/blog' }]} />
         </>

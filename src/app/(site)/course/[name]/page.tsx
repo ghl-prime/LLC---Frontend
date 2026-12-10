@@ -1,11 +1,15 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
-import { CourseBodySection, CourseHeroMeta, RelatedCoursesSection } from '@/components/pages/course-detail';
-import { CtaBanner, PageHero } from '@/components/shared';
-import { Breadcrumbs } from '@/components/shared/breadcrumbs';
+import {
+    CourseBodySection,
+    CourseDetailHero,
+    RelatedCoursesSection,
+    exploreAnchor
+} from '@/components/pages/course-detail';
+import { CtaBanner } from '@/components/shared';
 import { PageJsonLd } from '@/components/shared/json-ld';
-import { courseDetailPage as courseDetailPageFallback } from '@/content/courses';
+import { courseDetailPage as courseDetailPageFallback, courseDetailLayout as layoutFallback } from '@/content/courses';
 import {
     buildMetadata,
     courseJsonLd,
@@ -15,7 +19,8 @@ import {
     getSiteConfig,
     isBuildPhase
 } from '@/lib/api';
-import { coursePath } from '@/lib/courses';
+import { coursePath, getCourseTabs } from '@/lib/courses';
+import { NO_INDEX_ROBOTS, SITE_INDEXABLE } from '@/lib/indexing';
 
 interface CoursePageProps {
     params: Promise<{ name: string }>;
@@ -31,7 +36,7 @@ export async function generateStaticParams(): Promise<Array<{ name: string }>> {
 export async function generateMetadata({ params }: CoursePageProps): Promise<Metadata> {
     const { name } = await params;
     const [lookup, site] = await Promise.all([getCourse(name), getSiteConfig()]);
-    if (lookup.status !== 'found') return { robots: { index: false } };
+    if (lookup.status !== 'found') return { robots: SITE_INDEXABLE ? { index: false } : NO_INDEX_ROBOTS };
     const { course } = lookup;
 
     const description =
@@ -61,9 +66,10 @@ export async function generateMetadata({ params }: CoursePageProps): Promise<Met
 
 export default async function CoursePage({ params }: CoursePageProps) {
     const { name } = await params;
-    const [lookup, detail] = await Promise.all([
+    const [lookup, detail, layout] = await Promise.all([
         getCourse(name),
-        getPageSection('course-detail', 'courseDetailPage', courseDetailPageFallback)
+        getPageSection('course-detail', 'courseDetailPage', courseDetailPageFallback),
+        getPageSection('course-detail', 'courseDetailLayout', layoutFallback)
     ]);
     if (lookup.status === 'not-found') notFound();
     if (lookup.status === 'unavailable') {
@@ -72,20 +78,19 @@ export default async function CoursePage({ params }: CoursePageProps) {
         throw new Error(`Course "${name}" is temporarily unavailable`);
     }
     const { course } = lookup;
+    const tabs = getCourseTabs(course, detail.fallbackTabs);
 
     return (
         <>
-            {/* Live course banner: 80vh photo under a 63% navy overlay with the 68px title. */}
-            <PageHero
-                title={course.title}
+            <CourseDetailHero
+                course={course}
                 image={course.heroImage ?? course.image ?? detail.hero.image}
-                tint
-                className='md:h-[400px] lg:h-[80vh] lg:min-h-[400px]'>
-                <CourseHeroMeta course={course} />
-            </PageHero>
-            <Breadcrumbs items={[{ label: 'Courses', href: '/courses' }, { label: course.title }]} />
-            <CourseBodySection course={course} />
-            <RelatedCoursesSection slug={course.slug} />
+                applyCta={detail.applyCta}
+                exploreHref={exploreAnchor(tabs)}
+                exploreLabel={layout.exploreLabel}
+            />
+            <CourseBodySection course={course} tabs={tabs} />
+            <RelatedCoursesSection slug={course.slug} title={layout.relatedTitle} />
             <CtaBanner />
             <PageJsonLd
                 path={coursePath(course)}

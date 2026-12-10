@@ -1,7 +1,8 @@
-export { CareerOpportunitySection } from './career-opportunity-section';
-export { GeographicCoverageSection } from './geographic-coverage-section';
-export { MissionVisionSection } from './mission-vision-section';
-export { OverviewSection } from './overview-section';
-export { QualityAssuranceSection } from './quality-assurance-section';
-export { StudentPortfolioSection } from './student-portfolio-section';
-export { UniqueApproachSection } from './unique-approach-section';
+export { AboutApproachSection } from './about-approach-section';
+export { AboutCommitmentsSection } from './about-commitments-section';
+export { AboutGallerySection } from './about-gallery-section';
+export { AboutIntakesSection } from './about-intakes-section';
+export { AboutIntroSection } from './about-intro-section';
+export { AboutNetworkSection } from './about-network-section';
+export { AboutVisitSection } from './about-visit-section';
+export { WhoWeAreSection } from './who-we-are-section';

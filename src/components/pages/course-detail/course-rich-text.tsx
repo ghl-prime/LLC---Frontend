@@ -52,10 +52,25 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
  * Renders the course-tab markup (see `CourseBlock` in `@/types`): paragraphs, `- `/`+ ` lists and `### ` headings,
  * in the live text-editor style (Poppins 20/33 grey, Astra 3em list indent).
  */
-export function CourseRichText({ content, className }: { content: string; className?: string }) {
+export function CourseRichText({
+    content,
+    className,
+    compact = false
+}: {
+    content: string;
+    className?: string;
+    /** Body-size text with tick bullets (redesigned course page). */
+    compact?: boolean;
+}) {
     const blocks = content.split(/\n{2,}/);
     return (
-        <div className={cn('flex flex-col gap-5 type-lead font-poppins text-ink-muted', className)}>
+        <div
+            className={cn(
+                compact
+                    ? 'flex flex-col gap-4 text-[15px] leading-7 text-ink-muted'
+                    : 'flex flex-col gap-5 type-lead font-poppins text-ink-muted',
+                className
+            )}>
             {blocks.map((block, blockIndex) => {
                 const key = `b${blockIndex}`;
                 const lines = block.split('\n');
@@ -63,9 +78,20 @@ export function CourseRichText({ content, className }: { content: string; classN
                     const ordered = lines[0]?.startsWith('+ ') ?? false;
                     const ListTag = ordered ? 'ol' : 'ul';
                     return (
-                        <ListTag key={key} className={cn('ms-15', ordered ? 'list-decimal' : 'list-disc')}>
+                        <ListTag
+                            key={key}
+                            className={cn(
+                                compact ? 'flex flex-col gap-2.5' : 'ms-15',
+                                !compact && (ordered ? 'list-decimal' : 'list-disc')
+                            )}>
                             {lines.map((line, lineIndex) => (
-                                <li key={`${key}-${lineIndex}`}>
+                                <li
+                                    key={`${key}-${lineIndex}`}
+                                    className={
+                                        compact
+                                            ? "relative ps-7 before:absolute before:top-[9px] before:left-1 before:size-2.5 before:rounded-full before:border-2 before:border-coral before:content-['']"
+                                            : undefined
+                                    }>
                                     {renderInline(line.slice(2), `${key}-${lineIndex}`)}
                                 </li>
                             ))}
@@ -74,7 +100,9 @@ export function CourseRichText({ content, className }: { content: string; classN
                 }
                 if (block.startsWith('### ')) {
                     return (
-                        <h3 key={key} className='type-h4 text-ink'>
+                        <h3
+                            key={key}
+                            className={compact ? 'font-poppins text-lg font-semibold text-navy' : 'type-h4 text-ink'}>
                             {renderInline(block.slice(4), key)}
                         </h3>
                     );

@@ -1,4 +1,5 @@
-export { CourseBodySection } from './course-body-section';
+export { CourseBodySection, exploreAnchor } from './course-body-section';
+export { CourseDetailHero } from './course-detail-hero';
 export { CourseInterestedCard } from './course-interested-card';
 export { CourseRichText } from './course-rich-text';
 export { CourseTabPanel } from './course-tab-panel';

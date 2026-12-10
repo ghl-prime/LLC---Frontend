@@ -8,3 +8,14 @@ export { RequirementsSection } from './requirements-section';
 export { StatsCard } from './stats-card';
 export { StudyLocationSection } from './study-location-section';
 export { SubjectRoutesSection } from './subject-routes-section';
+export {
+    IfyAlumni,
+    IfyBenefits,
+    IfyHero,
+    IfyJourney,
+    IfyOverview,
+    IfyProgression,
+    IfyRequirements,
+    IfyStudyLocation,
+    IfySubjectRoutes
+} from './ify-page';

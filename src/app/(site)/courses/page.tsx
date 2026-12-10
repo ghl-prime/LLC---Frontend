@@ -1,10 +1,17 @@
 import type { Metadata } from 'next';
 
-import { CourseDirectorySection, CoursesIntroSection, coursesHref } from '@/components/pages/courses';
-import { CtaBanner, PageHero } from '@/components/shared';
+import {
+    CourseDirectorySection,
+    CoursesHelp,
+    CoursesHero,
+    CoursesPathway,
+    CoursesPromo,
+    coursesHref
+} from '@/components/pages/courses';
 import { PageJsonLd } from '@/components/shared/json-ld';
 import { coursesPage as coursesPageFallback } from '@/content/courses';
-import { type CourseListingParams, buildMetadata, getCourseListing, getPageSection } from '@/lib/api';
+import { type CourseListingParams, buildMetadata, getCourseListing } from '@/lib/api';
+import { NO_INDEX_ROBOTS, SITE_INDEXABLE } from '@/lib/indexing';
 
 type SearchParams = Record<string, string | string[] | undefined>;
 
@@ -40,7 +47,7 @@ export async function generateMetadata({ searchParams }: CoursesPageProps): Prom
 
     const filtered = Boolean(params.q || params.category || params.level || params.sort);
     // Searches and filters are thin duplicates of the main list: keep them out of the index, canonical stays /courses.
-    if (filtered) return { ...base, robots: { index: false, follow: true } };
+    if (filtered) return { ...base, robots: SITE_INDEXABLE ? { index: false, follow: true } : NO_INDEX_ROBOTS };
 
     const listing = await getCourseListing(params);
     if (listing.page === 1 && listing.totalPages === 1) return base;
@@ -58,16 +65,14 @@ export async function generateMetadata({ searchParams }: CoursesPageProps): Prom
 }
 
 export default async function CoursesPage({ searchParams }: CoursesPageProps) {
-    const [coursesPage, raw] = await Promise.all([
-        getPageSection('courses', 'coursesPage', coursesPageFallback),
-        searchParams
-    ]);
+    const raw = await searchParams;
     return (
         <>
-            <PageHero title={coursesPage.hero.title} image={coursesPage.hero.image} />
-            <CoursesIntroSection />
+            <CoursesHero />
             <CourseDirectorySection params={parseParams(raw)} />
-            <CtaBanner />
+            <CoursesPromo />
+            <CoursesPathway />
+            <CoursesHelp />
             <PageJsonLd path='/courses' breadcrumb={[{ name: 'Courses', path: '/courses' }]} />
         </>
     );

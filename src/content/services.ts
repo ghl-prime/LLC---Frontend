@@ -170,3 +170,20 @@ export const mockInterviews = {
         }
     ] satisfies Array<{ title: string; description: string; image: ImageAsset }>
 } as const;
+
+/** Redesigned services page (new CMS key): hero copy and the four journey stages (ids are in-page anchors). */
+export const servicesJourney = {
+    heroText:
+        'From the first conversation to your admissions interview, our advisers guide every step of your UK university application, free of charge.',
+    cardTitle: 'Your route to a UK university',
+    primaryCta: { label: 'Book free advice', href: '/contact' },
+    secondaryCta: { label: 'See how it works', href: '#guidance' },
+    stages: [
+        { id: 'guidance', label: 'Personal guidance', summary: 'Choose the right course and university' },
+        { id: 'documents', label: 'Document verification', summary: 'Get every document ready and checked' },
+        { id: 'application', label: 'Application submission', summary: 'We submit and follow up for you' },
+        { id: 'interviews', label: 'Interviews and tests', summary: 'Prepare with mock interviews and test support' }
+    ],
+    contactTitle: 'Talk to an adviser today',
+    contactText: 'Free, independent advice in your own language.'
+} as const;

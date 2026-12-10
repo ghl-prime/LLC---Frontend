@@ -1,20 +1,16 @@
 import type { Metadata } from 'next';
 
 import {
-    AudienceSection,
-    HeroSection,
-    JourneySection,
-    ModulesSection,
-    PartnersSection,
-    ProgrammeFactsStrip,
-    ProgressionSection,
-    ReadyCtaSection,
-    RequirementsSection,
-    StatsStrip,
-    StudentExperienceSection,
-    WhyChooseSection
+    MedicalAudience,
+    MedicalExperience,
+    MedicalHero,
+    MedicalJourney,
+    MedicalModules,
+    MedicalProgression,
+    MedicalReady,
+    MedicalRequirements,
+    MedicalWhy
 } from '@/components/pages/medical-foundation';
-import { CtaBanner } from '@/components/shared';
 import { PageJsonLd } from '@/components/shared/json-ld';
 import { medicalMetadata } from '@/content/medical-foundation';
 import { buildMetadata } from '@/lib/api';
@@ -35,20 +31,19 @@ export function generateMetadata(): Promise<Metadata> {
 export default function MedicalFoundationPage() {
     return (
         <>
-            <HeroSection />
-            <StatsStrip />
-            <AudienceSection />
-            <WhyChooseSection />
-            <ModulesSection />
-            <ProgressionSection />
-            <PartnersSection />
-            <RequirementsSection />
-            <JourneySection />
-            <ProgrammeFactsStrip />
-            <StudentExperienceSection />
-            <ReadyCtaSection />
-            <CtaBanner />
-            <PageJsonLd path='/medical-foundation' breadcrumb={[{ name: 'Medical Foundation Programme', path: '/medical-foundation' }]} />
+            <MedicalHero />
+            <MedicalAudience />
+            <MedicalWhy />
+            <MedicalModules />
+            <MedicalProgression />
+            <MedicalRequirements />
+            <MedicalJourney />
+            <MedicalExperience />
+            <MedicalReady />
+            <PageJsonLd
+                path='/medical-foundation'
+                breadcrumb={[{ name: 'Medical Foundation Programme', path: '/medical-foundation' }]}
+            />
         </>
     );
 }

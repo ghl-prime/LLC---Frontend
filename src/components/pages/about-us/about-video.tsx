@@ -5,7 +5,8 @@ import { cn } from '@/lib/utils';
 export function AboutVideo({ video, className }: { video: AboutVideoData; className?: string }) {
     return (
         <video
-            src={video.src}
+            // `#t=0.1` makes the browser paint the first frame instead of a black box (there is no poster).
+            src={`${video.src}#t=0.1`}
             controls
             preload='metadata'
             playsInline

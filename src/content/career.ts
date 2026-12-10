@@ -52,3 +52,64 @@ export const joinTeam = {
     hrPrompt: string;
     hrContacts: ReadonlyArray<{ icon: 'phone' | 'whatsapp'; label: string; href: string; external?: boolean }>;
 };
+
+/** Redesigned career page (new CMS keys). Placeholder copy drawn from `joinTeam`; review before launch. */
+export const careerPage = {
+    hero: {
+        eyebrow: 'Careers at LLC',
+        image: {
+            src: '/images/home/advisors.webp',
+            alt: 'LLC advisers at work in the London office'
+        } satisfies ImageAsset,
+        badge: 'Now hiring in London',
+        perksTitle: 'What we offer'
+    },
+    profiles: {
+        eyebrow: 'Who we are looking for',
+        title: 'Two ways into the team',
+        items: [
+            {
+                icon: 'briefcase',
+                title: 'Experienced education consultants',
+                text: 'You already guide students through UK admissions. Bring that experience to a growing team with a network of partner colleges and universities.'
+            },
+            {
+                icon: 'sprout',
+                title: 'New to student recruitment',
+                text: 'Little or no experience is welcome. If you are passionate and driven, we provide full training to help you build the skills.'
+            }
+        ]
+    },
+    gallery: {
+        title: 'A day at LLC',
+        photos: [
+            { src: '/images/home/life-3.jpg', alt: 'An LLC workshop with students' },
+            { src: '/images/home/life-6.jpg', alt: 'A meeting room set up for a session' },
+            { src: '/images/home/life-9.jpg', alt: 'A classroom at a partner college' },
+            { src: '/images/home/life-1.jpg', alt: 'An LLC adviser at the University of Sunderland in London' }
+        ] satisfies ReadonlyArray<ImageAsset>
+    },
+    steps: {
+        eyebrow: 'How to apply',
+        title: 'From first call to first day',
+        items: [
+            {
+                title: 'Contact our HR team',
+                text: 'Call or send a WhatsApp message to tell us a little about yourself.'
+            },
+            {
+                title: 'Have a conversation',
+                text: 'We talk through the role, your experience and the hours that suit you.'
+            },
+            {
+                title: 'Start with full training',
+                text: 'You join the team and learn the work with full training provided.'
+            }
+        ]
+    },
+    contact: {
+        title: 'Talk to our HR team',
+        text: 'Interested? Get in touch by phone or WhatsApp during business hours.',
+        image: { src: '/images/home/life-5.jpg', alt: 'LLC team members together' } satisfies ImageAsset
+    }
+} as const;

@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 
 import { z } from 'zod';
 
+import { NO_INDEX_ROBOTS, SITE_INDEXABLE } from '@/lib/indexing';
+
 import { apiGet } from './client';
 import { TAGS, assetUrl } from './config';
 import { seoSchema, sitemapEntrySchema } from './schemas';
@@ -64,7 +66,8 @@ export async function buildMetadata(
                 images: [image],
                 ...og
             },
-            twitter: { card: 'summary_large_image', title, description, images: [image.url], ...fallback.twitter }
+            twitter: { card: 'summary_large_image', title, description, images: [image.url], ...fallback.twitter },
+            ...(SITE_INDEXABLE ? {} : { robots: NO_INDEX_ROBOTS })
         };
     }
 
@@ -86,7 +89,7 @@ export async function buildMetadata(
         description,
         keywords: keywordList(seo.metaKeywords),
         alternates: { canonical, languages: { [hreflang]: canonical, 'x-default': canonical } },
-        robots: { index: seo.robotsIndex, follow: seo.robotsFollow },
+        robots: SITE_INDEXABLE ? { index: seo.robotsIndex, follow: seo.robotsFollow } : NO_INDEX_ROBOTS,
         openGraph: {
             type: seo.ogType === 'article' ? 'article' : 'website',
             siteName: site.name,

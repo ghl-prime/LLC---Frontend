@@ -23,7 +23,7 @@ export async function ComparisonSection() {
 
     return (
         <section className='relative isolate overflow-hidden py-16 lg:py-24'>
-            <Image src={copy.image.src} alt='' fill sizes='100vw' className='-z-30 object-cover' />
+            <Image src={copy.image.src} alt='' fill sizes='100vw' className='-z-30 object-cover object-[center_15%]' />
             <div
                 aria-hidden='true'
                 className='absolute inset-0 -z-20 bg-gradient-to-br from-navy-dark/90 via-navy-dark/80 to-navy/85'

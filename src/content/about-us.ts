@@ -7,11 +7,6 @@ export const aboutMetadata = {
         'Founded in 2017, the London Language Club (LLC) serves as an educational representative for several prestigious colleges and universities, guiding students towards UK universities.'
 } as const;
 
-export const aboutHero = {
-    title: 'About Us',
-    image: { src: '/images/about/hero.webp', alt: 'Graduating student smiling' } satisfies ImageAsset
-} as const;
-
 /** One tile of the live 2×2 overview matrix. */
 export interface MatrixTile {
     title: string;
@@ -107,17 +102,6 @@ export const studentPortfolio = {
     } satisfies ImageAsset
 } as const;
 
-export const geographicCoverage = {
-    eyebrow: 'Geographic Coverage',
-    title: 'Our UK Network Connecting Students to Leading Universities',
-    highlight: { label: 'The London Language Club (LLC)', href: '/' } satisfies LinkAction,
-    textAfter:
-        ' has established strong collaborative alliances with renowned universities and colleges across the United Kingdom. At LLC, we offer an inclusive range of flexible entry options, diverse campuses, and a wide array of programs designed to meet the distinctive educational needs of every student.',
-    cta: { label: 'Explore Courses', href: '/courses' } satisfies LinkAction,
-    backdrop: '/images/about/geographic-coverage-bg.webp',
-    image: { src: '/images/about/uk-map.webp', alt: 'UK map with magnifying glass and compass' } satisfies ImageAsset
-} as const;
-
 /** Native `<video controls>` like the live page (no poster; `preload="metadata"`). */
 export interface AboutVideo {
     src: string;
@@ -208,4 +192,125 @@ export const aboutFaq = {
             answer: 'Since 2017, LLC has guided hundreds of students into UK universities with a consistently high enrolment success rate.'
         }
     ] satisfies Faq[]
+} as const;
+
+// ------------------------------------------------------------------------------------------ About redesign
+
+/** Split hero: copy on the left, a mosaic of real LLC photos and the "student card" panel on the right. */
+export const aboutIntro = {
+    eyebrow: 'About LLC',
+    title: 'Guiding Students Towards UK Universities Since 2017',
+    description:
+        'London Language Club (LLC) is an educational representative for colleges and universities across the UK. We help students choose the right course and apply with confidence, with free, independent advice from the first conversation to enrolment day.',
+    primaryCta: { label: 'Get Support', href: '/contact' } satisfies LinkAction,
+    secondaryCta: { label: 'Explore Courses', href: '/courses' } satisfies LinkAction,
+    photos: {
+        main: { src: '/images/home/services-bg.webp', alt: 'A UK university campus building across a lawn' },
+        side: { src: '/images/home/life-17.jpg', alt: 'LLC students at an Arden University welcome event' }
+    } satisfies Record<string, ImageAsset>,
+    mainCaption: 'Our students outside a partner university',
+    points: ['Free, independent advice', 'Advisers who speak your language', 'Support until enrolment day'],
+    card: {
+        crest: { src: '/images/brand/llc-crest.webp', alt: '' } satisfies ImageAsset,
+        name: 'London Language Club',
+        since: 'Est. 2017, London',
+        badge: 'UK admissions',
+        cta: { label: 'Talk to an adviser', href: '/contact' } satisfies LinkAction
+    }
+} as const;
+
+/** "Who we are": story on the left, the navy mission card on the right. */
+export const aboutWhoWeAre = {
+    eyebrow: 'Who We Are',
+    title: 'Independent Advice for Every Step to a UK University',
+    paragraphs: [
+        'Founded in 2017, LLC represents a network of colleges and universities and recruits students from the UK and around the world. We help you make a well-informed choice about what and where to study, then guide you through every admission formality.',
+        'Our advice is independent and honest. We explain entry requirements, study modes and funding in plain language, and our multilingual advisers can talk it through in your own language.'
+    ],
+    missionLabel: 'Our Mission',
+    missionCta: { label: 'Talk to an adviser', href: '/contact' } satisfies LinkAction
+} as const;
+
+/** Real photos of LLC students; captions are shown on the image. */
+export const aboutGallery = {
+    eyebrow: 'Our Community',
+    title: 'Life at LLC in Pictures',
+    description:
+        'Enrolment days, workshops and first days on campus. These are our students at the colleges and universities they chose with us.',
+    photos: [
+        { src: '/images/home/life-8.jpg', alt: 'LLC student on enrolment day', caption: 'Ready for day one' },
+        {
+            src: '/images/home/life-15.jpg',
+            alt: 'LLC students holding their new student IDs',
+            caption: 'New student IDs'
+        },
+        {
+            src: '/images/home/life-7.jpg',
+            alt: 'LLC student at a partner university',
+            caption: 'At a partner university'
+        },
+        { src: '/images/home/life-11.jpg', alt: 'LLC student with his student ID', caption: 'New student card' },
+        { src: '/images/home/life-2.jpg', alt: 'LLC students at enrolment', caption: 'Enrolment day' },
+        {
+            src: '/images/home/life-16.jpg',
+            alt: 'LLC student with his student ID card',
+            caption: 'First week on campus'
+        },
+        { src: '/images/home/life-10.jpg', alt: 'LLC student with her student ID', caption: 'Student ID in hand' },
+        {
+            src: '/images/home/life-5.jpg',
+            alt: 'LLC students together at a partner college',
+            caption: 'Friends from day one'
+        }
+    ] satisfies Array<ImageAsset & { caption: string }>
+} as const;
+
+/** Navy band: institutions our students have enrolled at (real photos), plus the wider network card. */
+export const aboutNetwork = {
+    eyebrow: 'Geographic Coverage',
+    title: 'Where Our Students Study',
+    description:
+        'LLC works with universities and colleges across the UK, with flexible entry options, a choice of campuses and a wide range of programmes.',
+    institutions: [
+        {
+            name: 'University of Sunderland in London',
+            note: 'LLC students study at its London campus.',
+            image: { src: '/images/home/life-1.jpg', alt: 'LLC student outside the University of Sunderland in London' }
+        },
+        {
+            name: 'Arden University',
+            note: 'LLC students at the Arden University welcome event.',
+            image: { src: '/images/home/life-12.jpg', alt: 'LLC student at Arden University' }
+        },
+        {
+            name: 'London College of Contemporary Arts',
+            note: 'LLC students study at its London campus.',
+            image: { src: '/images/home/life-14.jpg', alt: 'LLC student at London College of Contemporary Arts' }
+        }
+    ] satisfies Array<{ name: string; note: string; image: ImageAsset }>,
+    networkCard: {
+        value: '50+',
+        label: 'UK universities and colleges in our network',
+        cta: { label: 'Explore Courses', href: '/courses' } satisfies LinkAction
+    },
+    footnote: 'Courses, campuses and intake dates are confirmed with you during your free consultation.'
+} as const;
+
+/** Four ways LLC helps, shown as solid colour blocks. Icons reuse the overview icons. */
+export const aboutHelp = {
+    eyebrow: 'What We Do',
+    title: 'Four Ways We Help You',
+    cta: { label: 'Our Services', href: '/services' } satisfies LinkAction
+} as const;
+
+/** "Visit us" band: real office details come from the site config. */
+export const aboutVisit = {
+    eyebrow: 'Visit Our Office',
+    title: 'Meet Our Advisers in London',
+    description:
+        'Book a free one-to-one consultation at our London office, by phone or on video. Bring your questions, your documents and your plans.',
+    primaryCta: { label: 'Book An Appointment', href: '/contact' } satisfies LinkAction,
+    secondaryCta: { label: 'Explore Courses', href: '/courses' } satisfies LinkAction,
+    cardTitle: 'London Language Club',
+    offers: ['Free one-to-one consultation', 'Course and university matching', 'Application and document support']
 } as const;
