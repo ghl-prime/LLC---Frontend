@@ -414,7 +414,8 @@
     }
 
     html {
-        scroll-behavior: smooth;
+        /* No CSS smooth scroll: it animates Next's jump-to-top on navigation (pages opened mid-way). Lenis handles
+           smooth wheel scrolling and in-page anchors. */
         -webkit-text-size-adjust: 100%;
     }
 
