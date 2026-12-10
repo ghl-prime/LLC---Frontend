@@ -80,13 +80,6 @@ export function StudySubjects({ subjects }: { subjects: ReadonlyArray<StudySubje
                             aria-controls={panelId}
                             className='group relative flex w-full items-center gap-4 px-4 py-4 text-left sm:px-5'>
                             <span
-                                aria-hidden='true'
-                                className={cn(
-                                    'absolute inset-y-0 left-0 w-[3px] origin-top bg-coral transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]',
-                                    isOpen ? 'scale-y-100' : 'scale-y-0'
-                                )}
-                            />
-                            <span
                                 className={cn(
                                     'flex size-11 shrink-0 items-center justify-center rounded-[5px] transition-colors duration-300',
                                     isOpen

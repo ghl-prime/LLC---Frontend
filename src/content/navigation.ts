@@ -13,7 +13,18 @@ export const mainNav: ReadonlyArray<NavItem> = [
 ];
 
 /** Extra item shown only in the mobile Sheet (the desktop header exposes Contact via its CTA). */
-export const mobileExtraNav: ReadonlyArray<NavItem> = [{ label: 'Contact', href: '/contact' }];
+export const mobileExtraNav: ReadonlyArray<NavItem> = [
+    { label: 'Gallery', href: '/gallery' },
+    { label: 'Contact', href: '/contact' }
+];
+
+/** Dropdown links under a top-level item (keyed by its href); plain links, not a mega menu. */
+export const navDropdowns: Readonly<Record<string, ReadonlyArray<NavItem & { description: string }>>> = {
+    '/about-us': [
+        { label: 'Gallery', href: '/gallery', description: 'Photos from campus life' },
+        { label: 'Contact Us', href: '/contact', description: 'Talk to an adviser' }
+    ]
+};
 
 export const headerCta: LinkAction = { label: 'Join With Us', href: '/contact' };
 export const topBarCta: LinkAction = { label: 'Book an Appointment', href: '/contact' };

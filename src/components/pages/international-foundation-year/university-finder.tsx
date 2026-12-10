@@ -2,7 +2,9 @@
 
 import { useDeferredValue, useState } from 'react';
 
-import { ChevronDown, Search, X } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Search, X } from 'lucide-react';
+
+import { ifyUniversityLinks } from '@/content/international-foundation-year';
 
 const PREVIEW = 18;
 
@@ -50,14 +52,37 @@ export function UniversityFinder({ universities }: { universities: ReadonlyArray
 
             {shown.length > 0 ? (
                 <ul className='mt-6 grid gap-x-6 sm:grid-cols-2 lg:grid-cols-3'>
-                    {shown.map((name) => (
-                        <li
-                            key={name}
-                            className='flex animate-rise-in items-center gap-3 border-b border-line py-3.5 text-[15px] font-medium text-navy'>
-                            <span aria-hidden='true' className='size-1.5 shrink-0 rounded-full bg-coral' />
-                            {name}
-                        </li>
-                    ))}
+                    {shown.map((name) => {
+                        const href = ifyUniversityLinks[name];
+                        const label = (
+                            <>
+                                <span aria-hidden='true' className='size-1.5 shrink-0 rounded-full bg-coral' />
+                                <span className='flex-1'>{name}</span>
+                            </>
+                        );
+                        return (
+                            <li key={name} className='animate-rise-in border-b border-line'>
+                                {href ? (
+                                    <a
+                                        href={href}
+                                        target='_blank'
+                                        rel='noopener noreferrer'
+                                        aria-label={`${name} (official website, opens in a new tab)`}
+                                        className='group -mx-2 flex items-center gap-3 rounded-[5px] px-2 py-3.5 text-[15px] font-medium text-navy transition-colors duration-200 hover:bg-surface-soft hover:text-coral focus-visible:ring-2 focus-visible:ring-coral focus-visible:outline-none'>
+                                        {label}
+                                        <ArrowUpRight
+                                            className='size-4 shrink-0 text-ink-muted opacity-0 transition-[opacity,translate] duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-coral group-hover:opacity-100'
+                                            aria-hidden='true'
+                                        />
+                                    </a>
+                                ) : (
+                                    <span className='flex items-center gap-3 py-3.5 text-[15px] font-medium text-navy'>
+                                        {label}
+                                    </span>
+                                )}
+                            </li>
+                        );
+                    })}
                 </ul>
             ) : (
                 <p className='mt-6 rounded-[5px] bg-surface-soft px-5 py-4 text-sm text-ink-muted'>

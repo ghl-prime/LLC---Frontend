@@ -1,7 +1,17 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
-import { ArrowRight, Check, ChevronRight, Phone, Stethoscope } from 'lucide-react';
+import {
+    ArrowRight,
+    Check,
+    ChevronRight,
+    Globe2,
+    GraduationCap,
+    Languages,
+    type LucideIcon,
+    Phone,
+    Stethoscope
+} from 'lucide-react';
 
 import { Container } from '@/components/layout/container';
 import { CountUp, Marquee, Reveal, stagger } from '@/components/motion';
@@ -21,12 +31,27 @@ import {
 } from '@/content/medical-foundation';
 import { getPageSection } from '@/lib/api';
 
+import { JourneyTimeline } from './journey-timeline';
+
 const SLUG = 'medical-foundation';
 
 const pill =
     'inline-flex w-fit items-center gap-2 rounded-[5px] bg-coral-soft px-3 py-1.5 text-sm font-semibold text-coral';
 const h2 = 'mt-5 font-poppins text-[30px] leading-[1.15] font-semibold text-balance text-navy sm:text-[40px]';
 const lead = 'mt-4 text-lg leading-relaxed text-pretty text-ink-muted';
+
+/** Partner logo tickers: alternate directions and speeds so the rows never line up. */
+const REQUIREMENT_ICONS: ReadonlyArray<LucideIcon> = [GraduationCap, Languages, Globe2];
+
+function RequirementIcon({ index }: { index: number }) {
+    const Icon = REQUIREMENT_ICONS[index % REQUIREMENT_ICONS.length];
+    return <Icon className='size-5' aria-hidden='true' />;
+}
+
+const LOGO_ROWS: ReadonlyArray<{ direction: 'left' | 'right'; duration: number }> = [
+    { direction: 'left', duration: 45 },
+    { direction: 'right', duration: 52 }
+];
 
 function SvgIcon({ src, className = 'size-6' }: { src: string; className?: string }) {
     return <Image src={src} alt='' aria-hidden='true' width={28} height={28} className={className} />;
@@ -289,42 +314,59 @@ export async function MedicalProgression() {
                             as='li'
                             key={item.title}
                             delay={stagger(index % 3)}
-                            className='group relative flex items-center gap-5 overflow-hidden rounded-[5px] border border-line p-6 transition-colors duration-300 hover:border-coral/30 hover:bg-coral-soft'>
+                            className='group relative flex items-center gap-5 overflow-hidden rounded-[5px] border border-line p-6 transition-colors duration-300 hover:border-navy hover:bg-navy'>
                             <span className='flex size-14 shrink-0 items-center justify-center rounded-full bg-coral-soft transition-colors duration-300 group-hover:bg-surface'>
                                 <SvgIcon src={item.iconSrc} className='size-7' />
                             </span>
                             <div>
-                                <h3 className='font-poppins text-lg font-semibold text-navy'>{item.title}</h3>
-                                <p className='mt-0.5 text-sm leading-relaxed text-ink-muted'>{item.description}</p>
+                                <h3 className='font-poppins text-lg font-semibold text-navy transition-colors duration-300 group-hover:text-white'>
+                                    {item.title}
+                                </h3>
+                                <p className='mt-0.5 text-sm leading-relaxed text-ink-muted transition-colors duration-300 group-hover:text-white/75'>
+                                    {item.description}
+                                </p>
                             </div>
                         </Reveal>
                     ))}
                 </ul>
             </Container>
 
-            <div className='mt-16 lg:mt-20'>
+            <div className='mt-20 lg:mt-28'>
                 <Container size='wide'>
-                    <Reveal className='flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between'>
-                        <h3 className='font-poppins text-xl font-semibold text-navy'>{partners.title}</h3>
-                        <p className='max-w-md text-sm text-ink-muted'>{partners.description}</p>
+                    <Reveal className='mx-auto max-w-2xl text-center'>
+                        <p className={`${pill} mx-auto`}>{partners.eyebrow}</p>
+                        <h2 className={h2}>{partners.title}</h2>
+                        <p className={lead}>{partners.description}</p>
                     </Reveal>
                 </Container>
-                <div className='mt-8 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]'>
-                    <Marquee duration={45} pauseOnHover listClassName='flex items-center gap-5 pr-5'>
-                        {partners.logos.map((logo) => (
-                            <li
-                                key={logo.src}
-                                className='flex h-24 w-52 shrink-0 items-center justify-center rounded-[5px] border border-line bg-surface px-5'>
-                                <Image
-                                    src={logo.src}
-                                    alt={logo.alt}
-                                    width={logo.width}
-                                    height={logo.height}
-                                    className='max-h-16 w-auto object-contain'
-                                />
-                            </li>
-                        ))}
-                    </Marquee>
+                <div className='mt-12 flex flex-col gap-5 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]'>
+                    {LOGO_ROWS.map((row, rowIndex) => {
+                        const shift = Math.floor((partners.logos.length * rowIndex) / LOGO_ROWS.length);
+                        const logos = [...partners.logos.slice(shift), ...partners.logos.slice(0, shift)];
+                        return (
+                            <Marquee
+                                key={rowIndex}
+                                duration={row.duration}
+                                direction={row.direction}
+                                decorative={rowIndex > 0}
+                                pauseOnHover
+                                listClassName='flex items-center gap-5 pr-5'>
+                                {logos.map((logo) => (
+                                    <li
+                                        key={logo.src}
+                                        className='flex h-24 w-52 shrink-0 items-center justify-center rounded-[5px] border border-line bg-surface px-5'>
+                                        <Image
+                                            src={logo.src}
+                                            alt={logo.alt}
+                                            width={logo.width}
+                                            height={logo.height}
+                                            className='max-h-16 w-auto object-contain'
+                                        />
+                                    </li>
+                                ))}
+                            </Marquee>
+                        );
+                    })}
                 </div>
             </div>
         </section>
@@ -352,11 +394,14 @@ export async function MedicalRequirements() {
                             as='li'
                             key={group.title}
                             delay={stagger(index)}
-                            className='overflow-hidden rounded-[5px] bg-surface'>
-                            <h3 className='border-t-4 border-coral px-7 pt-6 font-poppins text-lg font-semibold text-navy'>
-                                {group.title}
-                            </h3>
-                            <ul className='grid gap-3 px-7 pt-4 pb-7'>
+                            className='group overflow-hidden rounded-[16px] border border-line bg-surface transition-colors duration-300 hover:border-navy/30'>
+                            <div className='flex items-center gap-3.5 px-7 pt-7'>
+                                <span className='flex size-11 shrink-0 items-center justify-center rounded-[12px] bg-navy-soft text-navy transition-colors duration-300 group-hover:bg-navy group-hover:text-white'>
+                                    <RequirementIcon index={index} />
+                                </span>
+                                <h3 className='font-poppins text-lg font-semibold text-navy'>{group.title}</h3>
+                            </div>
+                            <ul className='grid gap-3 px-7 pt-5 pb-7'>
                                 {group.items.map((item) => (
                                     <li key={item} className='flex gap-3 text-[15px] leading-relaxed text-ink'>
                                         <Check
@@ -387,21 +432,7 @@ export async function MedicalJourney() {
                     <h2 className={h2}>{journey.title}</h2>
                     <p className={lead}>{journey.description}</p>
                 </Reveal>
-                <ol className='relative mt-14 grid gap-8 md:grid-cols-5 md:gap-5'>
-                    <span
-                        aria-hidden='true'
-                        className='absolute top-6 right-[10%] left-[10%] hidden h-px bg-navy/15 md:block'
-                    />
-                    {journey.steps.map((step, index) => (
-                        <Reveal as='li' key={step.title} delay={stagger(index)} className='relative md:text-center'>
-                            <span className='relative flex size-12 items-center justify-center rounded-full border-4 border-surface bg-navy font-poppins font-semibold text-white tabular-nums md:mx-auto'>
-                                {index + 1}
-                            </span>
-                            <h3 className='mt-4 font-poppins font-semibold text-navy'>{step.title}</h3>
-                            <p className='mt-1.5 text-sm leading-relaxed text-ink-muted'>{step.description}</p>
-                        </Reveal>
-                    ))}
-                </ol>
+                <JourneyTimeline steps={journey.steps} />
                 <Reveal className='mt-12 flex justify-center'>
                     <Link
                         href={journey.cta.href}

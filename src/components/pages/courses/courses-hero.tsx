@@ -1,40 +1,17 @@
-import type { ReactNode } from 'react';
-
 import Image from 'next/image';
 import Link from 'next/link';
 
-import { ArrowDown, BookOpen, CalendarCheck, ChevronRight, CircleCheck, MessageCircle, Star } from 'lucide-react';
+import { ArrowDown, BookOpen, ChevronRight, CircleCheck, MessageCircle, Search, Star } from 'lucide-react';
 
 import { Container } from '@/components/layout/container';
 import { CountUp, Reveal, stagger } from '@/components/motion';
 import { Eyebrow, Heading, Text } from '@/components/shared/typography';
 import { coursesPage as coursesPageFallback, coursesExplorer as explorerFallback } from '@/content/courses';
 import { getCourseCards, getPageSection, getSiteConfig } from '@/lib/api';
-import { SubjectIcon } from '@/lib/subject-icons';
-import type { ImageAsset } from '@/types';
-
-/** Photo tile of the bento. */
-function PhotoTile({ image, className, children }: { image?: ImageAsset; className?: string; children?: ReactNode }) {
-    return (
-        <div className={`group relative overflow-hidden rounded-[5px] bg-navy ${className ?? ''}`}>
-            {image ? (
-                <Image
-                    src={image.src}
-                    alt={image.alt}
-                    fill
-                    sizes='240px'
-                    className='object-cover transition-[scale] duration-700 ease-out group-hover:scale-110'
-                />
-            ) : null}
-            <span aria-hidden='true' className='absolute inset-0 bg-linear-to-t from-navy-dark/60 to-transparent' />
-            {children}
-        </div>
-    );
-}
 
 /**
- * Course finder banner: campus photo under a navy wash. Copy, two actions and trust ticks on the left; a 2 × 2 bento
- * (two course photos, a glass subjects tile and a white courses tile) on the right.
+ * Course finder banner: campus photo under a navy wash. Copy, two actions and trust ticks on the left; on the right a
+ * compact finder panel (keyword search, level chips, three figures); the subject list lives in the sections below.
  */
 export async function CoursesHero() {
     const [coursesPage, copy, courses, site] = await Promise.all([
@@ -46,11 +23,10 @@ export async function CoursesHero() {
     const byFrequency = (values: ReadonlyArray<string | undefined>) => {
         const counts = new Map<string, number>();
         for (const value of values) if (value) counts.set(value, (counts.get(value) ?? 0) + 1);
-        return [...counts.entries()].toSorted((a, b) => b[1] - a[1]).map(([name]) => name);
+        return [...counts.entries()].toSorted((a, b) => b[1] - a[1]);
     };
-    const subjectNames = byFrequency(courses.map((course) => course.category));
-    const levelNames = byFrequency(courses.map((course) => course.level));
-    const photos = courses.flatMap((course) => (course.image ? [course.image] : []));
+    const subjectCounts = byFrequency(courses.map((course) => course.category));
+    const levelNames = byFrequency(courses.map((course) => course.level)).map(([name]) => name);
 
     return (
         <section className='relative isolate overflow-hidden bg-navy-dark py-14 lg:py-20'>
@@ -116,80 +92,61 @@ export async function CoursesHero() {
                 </div>
 
                 <Reveal delay={stagger(2)} animation='fadeInLeft'>
-                    <div className='grid grid-cols-2 gap-4'>
-                        <PhotoTile image={photos[0]} className='aspect-[4/3.6]'>
-                            <span className='absolute inset-x-3 bottom-3 rounded-[5px] border border-white/20 bg-navy-dark/55 p-3 text-white backdrop-blur-md'>
-                                <span className='flex items-center gap-1.5 text-xs font-semibold text-coral'>
-                                    <CalendarCheck className='size-3.5' aria-hidden='true' />
-                                    {copy.showcase.since}
-                                </span>
-                                <span className='mt-1 block text-[13px] leading-snug text-white/85'>
-                                    {copy.showcase.sinceText}
-                                </span>
-                            </span>
-                        </PhotoTile>
+                    <div className='rounded-[20px] bg-white p-5 text-navy shadow-[0_40px_80px_-30px_rgb(0_0_0/0.55)] sm:p-7'>
+                        <p className='font-poppins text-lg font-semibold'>Start your search</p>
+                        <form action='/courses#directory' method='get' role='search' className='mt-4 flex gap-2'>
+                            <label className='relative flex-1'>
+                                <span className='sr-only'>Search courses</span>
+                                <Search
+                                    className='pointer-events-none absolute top-1/2 left-4 size-[18px] -translate-y-1/2 text-ink-muted'
+                                    aria-hidden='true'
+                                />
+                                <input
+                                    type='search'
+                                    name='q'
+                                    placeholder='Course, subject or university'
+                                    className='h-12 w-full rounded-[10px] border border-line bg-[#F6F7FB] pr-3 pl-11 text-[15px] text-navy placeholder:text-ink-muted focus:border-navy focus:bg-white focus:outline-none'
+                                />
+                            </label>
+                            <button
+                                type='submit'
+                                className='h-12 shrink-0 rounded-[10px] bg-coral px-5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-crimson'>
+                                Search
+                            </button>
+                        </form>
 
-                        <div className='flex flex-col justify-between gap-4 rounded-[5px] border border-white/20 bg-white/10 p-5 text-white backdrop-blur-md transition-[translate] duration-300 hover:-translate-y-1'>
-                            <div className='flex -space-x-2'>
-                                {subjectNames.slice(0, 5).map((name) => (
-                                    <span
-                                        key={name}
-                                        title={name}
-                                        className='flex size-9 items-center justify-center rounded-full border-2 border-navy-dark bg-white text-navy'>
-                                        <SubjectIcon subject={name} className='size-4' />
-                                    </span>
-                                ))}
-                                {subjectNames.length > 5 ? (
-                                    <span className='flex size-9 items-center justify-center rounded-full border-2 border-navy-dark bg-coral text-xs font-semibold'>
-                                        +{subjectNames.length - 5}
-                                    </span>
-                                ) : null}
-                            </div>
-                            <div>
-                                <p className='font-poppins text-4xl font-semibold tabular-nums'>
-                                    <CountUp value={String(subjectNames.length)} />
-                                </p>
-                                <p className='mt-1 text-sm text-white/70'>{copy.facts.subjects}</p>
-                            </div>
+                        <div className='mt-4 flex flex-wrap gap-2'>
+                            {levelNames.slice(0, 4).map((name) => (
+                                <Link
+                                    key={name}
+                                    href={`/courses?level=${encodeURIComponent(name)}#directory`}
+                                    className='rounded-full border border-line px-3 py-1.5 text-[13px] font-medium text-navy transition-colors duration-200 hover:border-navy hover:bg-navy hover:text-white'>
+                                    {name}
+                                </Link>
+                            ))}
                         </div>
 
-                        <div className='flex flex-col justify-between gap-4 rounded-[5px] bg-white p-5 shadow-[0_24px_48px_-24px_rgba(0,0,0,0.5)] transition-[translate] duration-300 hover:-translate-y-1'>
-                            <div className='flex flex-wrap gap-1.5'>
-                                {levelNames.slice(0, 3).map((name) => (
-                                    <span
-                                        key={name}
-                                        className='rounded-[4px] bg-navy-soft px-2 py-1 text-[11px] font-semibold text-navy'>
-                                        {name}
-                                    </span>
-                                ))}
-                            </div>
+                        <dl className='mt-6 grid grid-cols-3 divide-x divide-line rounded-[12px] bg-[#F6F7FB] py-4 text-center'>
                             <div>
-                                <p className='font-poppins text-4xl font-semibold text-navy tabular-nums'>
+                                <dd className='font-poppins text-2xl font-semibold tabular-nums'>
                                     <CountUp value={String(courses.length)} />
-                                </p>
-                                <p className='mt-1 text-sm text-ink-muted'>{copy.facts.courses}</p>
+                                </dd>
+                                <dt className='mt-0.5 text-xs text-ink-muted'>{copy.facts.courses}</dt>
                             </div>
-                        </div>
-
-                        <PhotoTile image={photos[1]} className='aspect-[4/3.6]'>
-                            <a
-                                href={site.googleReviews.url}
-                                target='_blank'
-                                rel='noopener noreferrer'
-                                className='absolute inset-x-3 bottom-3 flex items-center gap-3 rounded-[5px] bg-white p-3 shadow-lg transition-[translate] duration-300 hover:-translate-y-0.5'>
-                                <span className='font-poppins text-2xl font-semibold text-navy'>
+                            <div>
+                                <dd className='font-poppins text-2xl font-semibold tabular-nums'>
+                                    <CountUp value={String(subjectCounts.length)} />
+                                </dd>
+                                <dt className='mt-0.5 text-xs text-ink-muted'>{copy.facts.subjects}</dt>
+                            </div>
+                            <div>
+                                <dd className='flex items-center justify-center gap-1 font-poppins text-2xl font-semibold'>
                                     {site.googleReviews.rating}
-                                </span>
-                                <span className='flex flex-col'>
-                                    <span className='flex text-amber-400' aria-hidden='true'>
-                                        {Array.from({ length: 5 }, (_, index) => (
-                                            <Star key={index} className='size-3.5 fill-current' />
-                                        ))}
-                                    </span>
-                                    <span className='text-[11px] text-ink-muted'>{site.googleReviews.count}</span>
-                                </span>
-                            </a>
-                        </PhotoTile>
+                                    <Star className='size-4 fill-star text-star' aria-hidden='true' />
+                                </dd>
+                                <dt className='mt-0.5 text-xs text-ink-muted'>Google rating</dt>
+                            </div>
+                        </dl>
                     </div>
                 </Reveal>
             </Container>

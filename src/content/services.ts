@@ -9,7 +9,10 @@ export const servicesMetadata = {
 
 export const servicesHero = {
     title: 'Our Services',
-    image: { src: '/images/services/hero.webp', alt: 'Students writing notes' } satisfies ImageAsset
+    image: {
+        src: '/images/services/hero-advice.webp',
+        alt: 'An LLC adviser talking a student through options on a laptop'
+    } satisfies ImageAsset
 } as const;
 
 /** Navy line icon + title + grey lead copy (intro "UK Partnerships" block). */
