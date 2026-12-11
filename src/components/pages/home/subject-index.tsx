@@ -28,8 +28,8 @@ const shortDuration = (duration: string) => duration.split(/\s+or\s+|\(/i)[0].tr
 
 /**
  * Subject filter (one scrollable row of chips with counts) over a two-column index of course rows. A row is one link:
- * thumbnail, title, level tag and duration, arrow tile. Hover (client rule): the row turns coral with white text, the
- * coral level tag and the arrow tile switch to navy and the arrow points up-right. Rows rise in on each filter change.
+ * thumbnail (the course photo from the API), title, level tag and duration, arrow tile. Hover: the row turns navy with
+ * white text, the arrow tile turns coral and the arrow points up-right. Rows rise in on each filter change.
  */
 export function SubjectIndex({ courses }: { courses: ReadonlyArray<IndexCourse> }) {
     const [subject, setSubject] = useState(ALL);
@@ -94,7 +94,7 @@ export function SubjectIndex({ courses }: { courses: ReadonlyArray<IndexCourse> 
                         transition={{ duration: 0.45, delay: Math.min(index, 8) * 0.04, ease: EASE }}>
                         <Link
                             href={course.href}
-                            className='group flex h-full items-center gap-4 rounded-xl border border-line bg-surface p-3 pr-4 transition-colors duration-300 hover:border-coral hover:bg-coral focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy'>
+                            className='group flex h-full items-center gap-4 rounded-xl border border-line bg-surface p-3 pr-4 transition-colors duration-300 hover:border-navy hover:bg-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy'>
                             <span className='relative h-[72px] w-24 shrink-0 overflow-hidden rounded-lg bg-surface-strong sm:h-20 sm:w-28'>
                                 {course.image ? (
                                     <Image src={course.image.src} alt='' fill sizes='112px' className='object-cover' />
@@ -106,7 +106,7 @@ export function SubjectIndex({ courses }: { courses: ReadonlyArray<IndexCourse> 
                                 </span>
                                 <span className='mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] font-medium'>
                                     {course.level ? (
-                                        <span className='rounded-sm bg-coral px-2 py-0.5 font-semibold text-white transition-colors duration-300 group-hover:bg-navy'>
+                                        <span className='rounded-sm bg-coral px-2 py-0.5 font-semibold text-white'>
                                             {course.level}
                                         </span>
                                     ) : null}
@@ -118,7 +118,7 @@ export function SubjectIndex({ courses }: { courses: ReadonlyArray<IndexCourse> 
                                     ) : null}
                                 </span>
                             </span>
-                            <span className='flex size-10 shrink-0 items-center justify-center rounded-md bg-navy-soft text-navy transition-colors duration-300 group-hover:bg-navy group-hover:text-white'>
+                            <span className='flex size-10 shrink-0 items-center justify-center rounded-md bg-navy-soft text-navy transition-colors duration-300 group-hover:bg-coral group-hover:text-white'>
                                 <ArrowRight className='size-4 group-hover:hidden' aria-hidden='true' />
                                 <ArrowUpRight className='hidden size-5 group-hover:block' aria-hidden='true' />
                             </span>

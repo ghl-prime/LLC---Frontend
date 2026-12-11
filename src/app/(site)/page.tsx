@@ -39,7 +39,7 @@ export default async function HomePage() {
             <StatsBanner />
             <KeyServicesSection />
             <ComparisonSection />
-            <CourseCategoriesSection />
+            {/*<CourseCategoriesSection /> */}
             <PopularCoursesSection />
             <SubjectAreasSection />
             <WhyChooseBanner />

@@ -87,8 +87,8 @@ export async function ComparisonSection() {
                 fill
                 className='-z-20'
             />
-            {/* Flat 80% veil keeps the library visible; text on it is navy or ink only (at least 7:1 over a black pixel). */}
-            <div aria-hidden='true' className='absolute inset-0 -z-10 bg-dash-bg/80' />
+            {/* Dark navy overlay: the library photo stays faintly visible; heading and intro are white (at least 14:1 on navy-dark). */}
+            <div aria-hidden='true' className='absolute inset-0 -z-10 bg-navy-dark/90' />
 
             <Container size='wide'>
                 <div className='mx-auto max-w-[680px] text-center'>
@@ -105,10 +105,10 @@ export async function ComparisonSection() {
                         }>
                         {copy.eyebrow}
                     </EyebrowPill>
-                    <Heading id='comparison-title' variant='h2' tone='navy' className='mt-3' balance>
+                    <Heading id='comparison-title' variant='h2' tone='white' className='mt-3' balance>
                         {copy.title}
                     </Heading>
-                    <p className='mt-3 type-body text-ink'>{copy.intro}</p>
+                    <p className='mt-3 type-body text-on-dark-muted'>{copy.intro}</p>
                 </div>
 
                 <div className='mx-auto mt-10 grid max-w-[1100px] grid-cols-1 items-stretch gap-6 lg:grid-cols-2'>

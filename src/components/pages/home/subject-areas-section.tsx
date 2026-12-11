@@ -14,6 +14,7 @@ import { RiseIn } from './stats-bento-motion';
 import { type IndexCourse, SubjectIndex } from './subject-index';
 
 function toIndexCourse(course: Course): IndexCourse {
+    const photo = course.image ?? course.heroImage;
     return {
         slug: course.slug,
         title: course.title,
@@ -21,7 +22,7 @@ function toIndexCourse(course: Course): IndexCourse {
         category: course.category,
         level: course.level,
         duration: course.duration,
-        image: course.image ? { src: course.image.src, alt: course.image.alt } : undefined
+        image: photo ? { src: photo.src, alt: photo.alt } : undefined
     };
 }
 
