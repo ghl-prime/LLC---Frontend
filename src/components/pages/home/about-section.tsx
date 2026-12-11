@@ -4,7 +4,7 @@ import { ArrowRight, CalendarCheck, CalendarDays, Languages, type LucideIcon, Ro
 
 import { Container } from '@/components/layout/container';
 import { CountUp } from '@/components/motion';
-import { EyebrowPill, Heading } from '@/components/shared/typography';
+import { EyebrowPill, Heading, LlcCrest } from '@/components/shared/typography';
 import { Button } from '@/components/ui/button';
 import { homeAbout as homeAboutFallback, homeStats as homeStatsFallback } from '@/content/home';
 import { getPageSection, getSiteConfig } from '@/lib/api';
@@ -46,7 +46,9 @@ export async function AboutSection() {
             <Container size='wide'>
                 <div className='grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10'>
                     <RiseIn className='lg:col-span-7'>
-                        <EyebrowPill badge={`Est. ${founded}`}>{homeAbout.eyebrow}</EyebrowPill>
+                        <EyebrowPill icon={<LlcCrest />} badge={`Est. ${founded}`}>
+                            {homeAbout.eyebrow}
+                        </EyebrowPill>
                         <Heading
                             id='about-title'
                             as='h2'

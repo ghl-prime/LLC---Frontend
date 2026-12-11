@@ -1,10 +1,10 @@
 import Link from 'next/link';
 
-import { ArrowUpRight, LayoutGrid } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 
 import { Container } from '@/components/layout/container';
 import { RefImage } from '@/components/shared/ref-image';
-import { EyebrowPill, Heading } from '@/components/shared/typography';
+import { EyebrowPill, Heading, LlcCrest } from '@/components/shared/typography';
 import { courseCategories as courseCategoriesFallback } from '@/content/home';
 import { referenceImages } from '@/content/reference-images';
 import { getCourseCards, getPageSection } from '@/lib/api';
@@ -107,7 +107,7 @@ export async function CourseCategoriesSection() {
             <Container size='wide'>
                 <div className='flex flex-col gap-6 md:flex-row md:items-end md:justify-between'>
                     <div>
-                        <EyebrowPill icon={<LayoutGrid />}>{copy.eyebrow}</EyebrowPill>
+                        <EyebrowPill icon={<LlcCrest />}>{copy.eyebrow}</EyebrowPill>
                         <Heading id='course-categories-title' variant='h2' tone='navy' className='mt-3'>
                             {copy.title}
                         </Heading>

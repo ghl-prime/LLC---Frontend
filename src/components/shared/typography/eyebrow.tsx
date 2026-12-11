@@ -1,5 +1,7 @@
 import type { ComponentProps, ReactNode } from 'react';
 
+import Image from 'next/image';
+
 import { type VariantProps, cva } from 'class-variance-authority';
 
 import { cn } from '@/lib/utils';
@@ -50,15 +52,30 @@ export interface EyebrowPillProps {
  * style. Colours: white on crimson 6.76:1, navy on white 12.17:1, crimson icon on white 6.76:1 (coral would be
  * 2.85, so the site's old coral icon becomes crimson). No blur, no pulse.
  */
+/** The LLC Union Jack crest, sized for EyebrowPill's icon slot (used on every home eyebrow). */
+export function LlcCrest() {
+    return (
+        <Image
+            src='/images/brand/llc-union-jack-crest.png'
+            alt=''
+            width={16}
+            height={24}
+            sizes='16px'
+            className='h-6 w-4 rounded-xs object-cover'
+        />
+    );
+}
+
 export function EyebrowPill({ icon, badge, children, className }: EyebrowPillProps) {
     return (
         <p
             className={cn(
                 'inline-flex w-fit items-center gap-2 rounded-md border border-line bg-surface py-1.5 pr-3.5 pl-1.5 text-[15px] leading-6 font-semibold text-navy',
                 !badge && 'pl-3.5',
+                badge && icon && 'pl-3',
                 className
             )}>
-            {icon && !badge ? (
+            {icon ? (
                 <span aria-hidden='true' className='text-crimson [&_svg]:size-4'>
                     {icon}
                 </span>

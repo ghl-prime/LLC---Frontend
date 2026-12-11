@@ -1,11 +1,11 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
-import { ArrowRight, ArrowUpRight, BookOpen, MessageCircle, Newspaper } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, BookOpen, MessageCircle } from 'lucide-react';
 
 import { Container } from '@/components/layout/container';
 import { Reveal, stagger } from '@/components/motion';
-import { Eyebrow, Heading, Text } from '@/components/shared/typography';
+import { EyebrowPill, Heading, LlcCrest, Text } from '@/components/shared/typography';
 import { Button } from '@/components/ui/button';
 import { latestArticles as latestArticlesFallback } from '@/content/home';
 import { getPageSection } from '@/lib/api';
@@ -113,10 +113,7 @@ export async function LatestArticlesSection() {
                 <div className='grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-16'>
                     <div>
                         <Reveal>
-                            <Eyebrow className='inline-flex w-fit items-center gap-2 rounded-[5px] bg-coral-soft px-3 py-1.5'>
-                                <Newspaper className='size-4' aria-hidden='true' />
-                                {copy.eyebrow}
-                            </Eyebrow>
+                            <EyebrowPill icon={<LlcCrest />}>{copy.eyebrow}</EyebrowPill>
                         </Reveal>
                         <Reveal delay={stagger(1)}>
                             <Heading variant='h2' tone='ink' className='mt-4'>

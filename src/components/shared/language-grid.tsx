@@ -1,11 +1,9 @@
 import Image from 'next/image';
 
-import { Languages } from 'lucide-react';
-
 import { Container } from '@/components/layout/container';
 import { Reveal, stagger } from '@/components/motion';
 import { type LanguageFact, LanguageSelector } from '@/components/shared/language-selector';
-import { EyebrowPill, Heading } from '@/components/shared/typography';
+import { EyebrowPill, Heading, LlcCrest } from '@/components/shared/typography';
 import { homeStats as homeStatsFallback } from '@/content/home';
 import {
     languages as languagesFallback,
@@ -79,7 +77,7 @@ export async function LanguagesSection() {
             <Container size='wide'>
                 <div className='grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10'>
                     <Reveal className='lg:col-span-7'>
-                        <EyebrowPill icon={<Languages />}>{intro.eyebrow}</EyebrowPill>
+                        <EyebrowPill icon={<LlcCrest />}>{intro.eyebrow}</EyebrowPill>
                         <Heading id='languages-title' variant='h2' className='mt-4 lg:text-[40px] lg:leading-[1.15]'>
                             {title}
                         </Heading>

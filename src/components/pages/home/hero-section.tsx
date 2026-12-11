@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 import {
+    Award,
     BadgeCheck,
     BookOpen,
     CalendarCheck,
@@ -15,7 +16,7 @@ import {
 
 import { CountUp } from '@/components/motion';
 import { GoogleG } from '@/components/shared/google-g';
-import { EyebrowPill } from '@/components/shared/typography';
+import { EyebrowPill, LlcCrest } from '@/components/shared/typography';
 import { Button } from '@/components/ui/button';
 import { homeHeroContent as contentFallback, homeHero as homeHeroFallback } from '@/content/home';
 import { getPageSection, getSiteConfig } from '@/lib/api';
@@ -24,11 +25,43 @@ import { cn } from '@/lib/utils';
 import { HeroVideo } from './hero-video';
 import { RiseIn } from './stats-bento-motion';
 
+/**
+ * Photo KPI cards, matching the client reference: a photo per card under a top-to-bottom wash (32% to 92%) in the
+ * reference's colours, white text pinned to the bottom. The wash is 92% behind the text, so it stays readable.
+ */
+const KPI_CARDS: Record<string, { from: string; to: string; photo: { src: string; position?: string } }> = {
+    blue: {
+        from: 'rgba(13,68,148,0.32)',
+        to: 'rgba(13,68,148,0.92)',
+        photo: { src: '/images/shared/students-corridor.webp', position: '50% 30%' }
+    },
+    crimson: {
+        from: 'rgba(114,42,57,0.32)',
+        to: 'rgba(114,42,57,0.92)',
+        photo: { src: '/images/blog/russell-group-universities.jpg', position: '50% 35%' }
+    },
+    navy: {
+        from: 'rgba(15,39,96,0.32)',
+        to: 'rgba(15,39,96,0.92)',
+        photo: { src: '/images/shared/students-collaborating.webp', position: '50% 0%' }
+    },
+    orange: {
+        from: 'rgba(168,36,36,0.32)',
+        to: 'rgba(143,15,21,0.92)',
+        photo: { src: '/images/services/hero-advice.webp', position: '50% 0%' }
+    },
+    teal: {
+        from: 'rgba(28,93,76,0.32)',
+        to: 'rgba(22,74,60,0.92)',
+        photo: { src: '/images/home/life-1.jpg', position: '50% 14%' }
+    }
+};
+
 const ICONS: Record<string, LucideIcon> = {
     graduation: GraduationCap,
     university: Landmark,
     languages: Languages,
-    support: BadgeCheck,
+    support: Award,
     location: MapPin
 };
 
@@ -50,15 +83,27 @@ export async function HeroSection() {
 
     return (
         <section aria-labelledby='home-hero-title' className='relative isolate overflow-hidden bg-navy-dark'>
-            <Image src={backdrop.src} alt={backdrop.alt} fill priority sizes='100vw' className='-z-20 object-cover' />
+            <Image
+                src={backdrop.src}
+                alt={backdrop.alt}
+                fill
+                priority
+                sizes='100vw'
+                data-hero-bg=''
+                className='-z-20 object-cover'
+            />
             {/* Solid veil: white text on navy-dark 85% stays above 10:1 over the lightest photo pixel. */}
             <div aria-hidden='true' className='absolute inset-0 -z-10 bg-navy-dark/85' />
 
             <div className='mx-auto flex w-full max-w-[1500px] flex-col justify-center px-5 py-16 md:px-8 lg:min-h-[860px] lg:py-24 2xl:min-h-[920px]'>
-                <div className='grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12 xl:gap-14'>
+                <div
+                    data-hero-content=''
+                    className='grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12 xl:gap-14'>
                     {/* Copy */}
                     <RiseIn className='min-w-0 lg:col-span-5'>
-                        <EyebrowPill badge={eyebrow.badge}>{eyebrow.label}</EyebrowPill>
+                        <EyebrowPill icon={<LlcCrest />} badge={eyebrow.badge}>
+                            {eyebrow.label}
+                        </EyebrowPill>
 
                         <h1
                             id='home-hero-title'
@@ -112,34 +157,45 @@ export async function HeroSection() {
 
                 {/* KPI dock */}
                 <RiseIn delay={0.3}>
+                    {/* Photo KPI cards (client reference). */}
                     <ul
                         className={cn(
-                            'mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:mt-24 lg:gap-5 xl:mt-28',
+                            'mt-12 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:mt-24 xl:mt-28',
                             kpis.length >= 5 ? 'lg:grid-cols-5' : 'lg:grid-cols-4'
                         )}>
                         {kpis.map((item, index) => {
                             const Icon = ICONS[item.icon] ?? BadgeCheck;
+                            const card = KPI_CARDS[item.tone] ?? KPI_CARDS.navy;
                             return (
                                 <li
                                     key={item.label}
                                     className={cn(
-                                        'flex items-center gap-3.5 rounded-xl border border-white/20 bg-white/10 p-4 backdrop-blur-xl transition-colors duration-300 hover:bg-white/15 lg:p-5',
-                                        index === kpis.length - 1 && kpis.length % 2 === 1 && 'col-span-2 lg:col-span-1'
+                                        'group relative isolate flex min-h-[104px] flex-col justify-end overflow-hidden rounded-xl border border-white/20 px-4 py-3.5 text-white shadow-md',
+                                        index === kpis.length - 1 &&
+                                            kpis.length % 2 === 1 &&
+                                            'sm:col-span-2 lg:col-span-1'
                                     )}>
+                                    <Image
+                                        src={card.photo.src}
+                                        alt=''
+                                        fill
+                                        sizes='(min-width: 1024px) 280px, 50vw'
+                                        style={{ objectPosition: card.photo.position }}
+                                        className='-z-20 object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none'
+                                    />
                                     <span
-                                        className={cn(
-                                            'flex size-10 shrink-0 items-center justify-center rounded-md text-white',
-                                            index === 0 ? 'bg-crimson' : 'bg-white/15'
-                                        )}>
-                                        <Icon className='size-5' aria-hidden='true' />
+                                        aria-hidden='true'
+                                        className='absolute inset-0 -z-10'
+                                        style={{
+                                            background: `linear-gradient(180deg, ${card.from} 0%, ${card.to} 100%)`
+                                        }}
+                                    />
+                                    <span className='block font-heading text-[24px] leading-none font-bold tabular-nums'>
+                                        <CountUp value={item.value} delay={400 + index * 120} />
                                     </span>
-                                    <span className='min-w-0'>
-                                        <span className='block font-heading text-[22px] leading-none font-bold text-white tabular-nums'>
-                                            <CountUp value={item.value} delay={400 + index * 120} />
-                                        </span>
-                                        <span className='mt-1 block text-[13px] leading-tight text-on-dark-muted'>
-                                            {item.label}
-                                        </span>
+                                    <span className='mt-1.5 flex items-center gap-1.5 text-[13px] leading-snug font-medium'>
+                                        <Icon className='size-3.5 shrink-0' strokeWidth={1.75} aria-hidden='true' />
+                                        {item.label}
                                     </span>
                                 </li>
                             );

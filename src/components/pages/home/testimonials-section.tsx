@@ -5,7 +5,7 @@ import { ArrowRight, PenLine, Star } from 'lucide-react';
 import { Container } from '@/components/layout/container';
 import { BrandGlyph } from '@/components/layout/social-icon';
 import { RefImage } from '@/components/shared/ref-image';
-import { EyebrowPill, Heading } from '@/components/shared/typography';
+import { EyebrowPill, Heading, LlcCrest } from '@/components/shared/typography';
 import { Button } from '@/components/ui/button';
 import { testimonials as testimonialsFallback } from '@/content/home';
 import { referenceImages } from '@/content/reference-images';
@@ -49,6 +49,7 @@ export async function TestimonialsSection() {
                 <div className='flex reveal-on-view flex-col gap-5 md:flex-row md:items-end md:justify-between'>
                     <div>
                         <EyebrowPill
+                            icon={<LlcCrest />}
                             badge={
                                 <>
                                     {google.rating}

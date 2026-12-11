@@ -24,7 +24,7 @@ const TILE = [
 
 /**
  * Four real LLC photos in a staggered two-column collage that stretches to the height of the column beside it. Each
- * tile reveals with a clip wipe on entry and opens the full-screen lightbox (whole photo, no crop) on click.
+ * tile fades and rises in on entry and opens the full-screen lightbox (whole photo, no crop) on click.
  */
 export function AboutCollage({ photos }: { photos: ReadonlyArray<ImageAsset & { position?: string }> }) {
     const [index, setIndex] = useState<number | null>(null);
@@ -34,7 +34,7 @@ export function AboutCollage({ photos }: { photos: ReadonlyArray<ImageAsset & { 
 
     return (
         <>
-            <div className='grid flex-1 grid-cols-2 gap-3 sm:gap-4'>
+            <div data-motion='off' className='grid flex-1 grid-cols-2 gap-3 sm:gap-4'>
                 {columns.map((column, c) => (
                     <div key={c} className='flex flex-col gap-3 sm:gap-4'>
                         {column.map((photo, r) => {
@@ -45,9 +45,9 @@ export function AboutCollage({ photos }: { photos: ReadonlyArray<ImageAsset & { 
                                     type='button'
                                     onClick={() => setIndex(i)}
                                     aria-label={`Open photo: ${photo.alt}`}
-                                    initial={reducedMotion ? false : { clipPath: 'inset(100% 0% 0% 0%)', opacity: 0.4 }}
-                                    whileInView={{ clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 }}
-                                    viewport={{ once: true, amount: 0.3 }}
+                                    initial={reducedMotion ? false : { opacity: 0, y: 24 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    viewport={{ once: true, amount: 0.1 }}
                                     transition={{ duration: 1, delay: 0.1 + i * 0.12, ease: EASE }}
                                     className={cn(
                                         'group relative min-h-0 w-full overflow-hidden rounded-xl bg-surface-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy',

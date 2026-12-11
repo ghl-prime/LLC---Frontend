@@ -489,7 +489,8 @@ const lifeAlts = [
 ];
 
 export const lifeAtLlc = {
-    title: 'Life at LLC',
+    eyebrow: 'Life at LLC',
+    title: "Explore LLC's Best Moments",
     description: 'Real moments, real community, real progress.',
     /** Real student photos from the live site's carousel. */
     photos: lifeAlts.map((alt, index) => ({ src: `/images/home/life-${index + 1}.jpg`, alt })) satisfies ImageAsset[]

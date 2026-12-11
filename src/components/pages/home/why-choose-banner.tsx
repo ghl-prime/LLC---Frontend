@@ -1,10 +1,10 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
-import { Route, Star, UserPlus } from 'lucide-react';
+import { Star, UserPlus } from 'lucide-react';
 
 import { Container } from '@/components/layout/container';
-import { EyebrowPill, Heading } from '@/components/shared/typography';
+import { EyebrowPill, Heading, LlcCrest } from '@/components/shared/typography';
 import { Button } from '@/components/ui/button';
 import {
     homeStats as homeStatsFallback,
@@ -109,7 +109,7 @@ export async function WhyChooseBanner() {
             <Container size='wide'>
                 <div className='mb-8 flex flex-col justify-between gap-6 lg:mb-10 lg:flex-row lg:items-end'>
                     <div className='max-w-[680px]'>
-                        <EyebrowPill icon={<Route />}>{journey.eyebrow ?? journeyFallback.eyebrow}</EyebrowPill>
+                        <EyebrowPill icon={<LlcCrest />}>{journey.eyebrow ?? journeyFallback.eyebrow}</EyebrowPill>
                         <Heading
                             as='h2'
                             id='why-choose-title'

@@ -5,6 +5,7 @@ import {
     ComparisonSection,
     CourseCategoriesSection,
     HeroSection,
+    HomeScrollMotion,
     KeyServicesSection,
     LatestArticlesSection,
     LifeAtLlcSection,
@@ -32,6 +33,7 @@ export default async function HomePage() {
     const homeFaq = await getPageSection('home', 'homeFaq', homeFaqFallback);
     return (
         <>
+            <HomeScrollMotion />
             <HeroSection />
             <CourseCategoriesSection />
             <PopularCoursesSection />

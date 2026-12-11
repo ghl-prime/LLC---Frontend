@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 
 import { Footer, Header, TopBar, WhatsAppWidget } from '@/components/layout';
+import { ScrollToTop } from '@/components/layout/scroll-to-top';
 import { MotionProvider } from '@/components/motion';
 
 /**
@@ -16,6 +17,7 @@ export function SiteChrome({ children }: Readonly<{ children: ReactNode }>) {
                 className='sr-only z-50 rounded-control bg-navy px-4 py-2 type-button text-white focus:not-sr-only focus:fixed focus:top-4 focus:left-4'>
                 Skip to content
             </a>
+            <ScrollToTop />
             <TopBar />
             <Header />
             <main id='main-content' className='flex-1'>

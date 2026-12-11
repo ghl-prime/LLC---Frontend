@@ -1,8 +1,8 @@
 import Link from 'next/link';
 
-import { ArrowRight, Flame } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
-import { EyebrowPill, Heading } from '@/components/shared/typography';
+import { EyebrowPill, Heading, LlcCrest } from '@/components/shared/typography';
 import { Button } from '@/components/ui/button';
 import { popularCourses as popularCoursesFallback } from '@/content/home';
 import { getCourseCards, getPageSection } from '@/lib/api';
@@ -46,7 +46,7 @@ export async function PopularCoursesSection() {
                 ctaLabel={copy.cardCta}
                 heading={
                     <>
-                        <EyebrowPill icon={<Flame />}>{copy.eyebrow}</EyebrowPill>
+                        <EyebrowPill icon={<LlcCrest />}>{copy.eyebrow}</EyebrowPill>
                         <Heading
                             id='popular-courses-title'
                             variant='h2'

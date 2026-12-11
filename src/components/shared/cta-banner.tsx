@@ -27,12 +27,13 @@ export async function CtaBanner({
     return (
         <section className='relative isolate overflow-hidden bg-navy-dark'>
             <Image
-                src={ctaBanner.backdrop.src}
+                // Always the face-free university building (client request), whatever the CMS backdrop is.
+                src={ctaBannerFallback.backdrop.src}
                 alt=''
                 aria-hidden='true'
                 fill
                 sizes='100vw'
-                className='-z-20 object-cover'
+                className='-z-20 object-cover object-[50%_45%]'
             />
             <div aria-hidden='true' className='absolute inset-0 -z-10 bg-navy/75' />
             {/* Soft coral glow behind the photo column. */}

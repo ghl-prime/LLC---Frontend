@@ -14,3 +14,4 @@ export { SubjectAreasSection } from './subject-areas-section';
 export { TestimonialsSection } from './testimonials-section';
 export { VideoShortsSection } from './video-shorts-section';
 export { WhyChooseBanner } from './why-choose-banner';
+export { HomeScrollMotion } from './home-scroll-motion';
