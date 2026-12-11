@@ -75,7 +75,7 @@ export async function LanguagesSection() {
     return (
         <section aria-labelledby='languages-title' className='bg-surface-soft py-16 lg:py-24'>
             <Container size='wide'>
-                <div className='grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10'>
+                <div className='section-head grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10'>
                     <Reveal className='lg:col-span-7'>
                         <EyebrowPill icon={<LlcCrest />}>{intro.eyebrow}</EyebrowPill>
                         <Heading id='languages-title' variant='h2' className='mt-4 lg:text-[40px] lg:leading-[1.15]'>

@@ -2,7 +2,6 @@
 
 import { type KeyboardEvent, useRef, useState } from 'react';
 
-import Image from 'next/image';
 import Link from 'next/link';
 
 import { AnimatePresence, m, useReducedMotion } from 'framer-motion';
@@ -23,41 +22,22 @@ export interface StageService {
     iconSrc: string;
     lead: string;
     points: ReadonlyArray<ServicePoint>;
-    image?: { src: string; alt: string };
     moreHref: string;
 }
 
 const EASE = [0.22, 1, 0.36, 1] as const;
-const pad = (value: number) => String(value).padStart(2, '0');
 
 /** The service's Services-page content: icon, title and lead beside a small photo, what's included, two CTAs. */
 function DetailPanel({ service, bookHref }: { service: StageService; bookHref: string }) {
     return (
         <div className='flex h-full flex-col rounded-xl bg-surface p-6 text-ink sm:p-8'>
-            <div className='grid gap-6 sm:grid-cols-[minmax(0,1fr)_200px] sm:items-start'>
-                <div>
-                    <div className='flex items-center gap-3'>
-                        <span className='flex size-11 shrink-0 items-center justify-center rounded-md bg-navy-soft'>
-                            <IconImage src={service.iconSrc} size={24} className='size-6' />
-                        </span>
-                        <h3 className='font-heading text-[22px] leading-7 font-bold text-navy'>{service.title}</h3>
-                    </div>
-                    <p className='mt-4 text-[16px] leading-[1.65] text-ink-muted'>{service.lead}</p>
-                </div>
-                {service.image ? (
-                    <div className='hidden overflow-hidden rounded-lg bg-surface-strong sm:block'>
-                        {/* Natural aspect ratio: the photos range from square to portrait, so a fixed box cut heads off. */}
-                        <Image
-                            src={service.image.src}
-                            alt={service.image.alt}
-                            width={0}
-                            height={0}
-                            sizes='200px'
-                            className='block h-auto w-full'
-                        />
-                    </div>
-                ) : null}
+            <div className='flex items-center gap-3'>
+                <span className='flex size-11 shrink-0 items-center justify-center rounded-md bg-navy-soft'>
+                    <IconImage src={service.iconSrc} size={24} className='size-6' />
+                </span>
+                <h3 className='font-heading text-[22px] leading-7 font-bold text-navy'>{service.title}</h3>
             </div>
+            <p className='mt-4 max-w-[60ch] text-[16px] leading-[1.65] text-ink-muted'>{service.lead}</p>
 
             {service.points.length > 0 ? (
                 <div className='mt-6'>
@@ -159,13 +139,6 @@ export function KeyServicesStage({ services, bookHref }: { services: ReadonlyArr
                                     'flex w-full items-start gap-5 rounded-lg px-4 py-5 text-left transition-colors duration-300 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white lg:flex-1 lg:items-center',
                                     selected ? 'bg-coral' : 'bg-white/5 hover:bg-white/10'
                                 )}>
-                                <span
-                                    className={cn(
-                                        'w-8 shrink-0 font-heading text-[24px] leading-7 font-bold tabular-nums transition-colors duration-300',
-                                        selected ? 'text-white' : 'text-coral'
-                                    )}>
-                                    {pad(index + 1)}
-                                </span>
                                 <span className='min-w-0 flex-1'>
                                     <span className='block font-heading text-[20px] leading-7 font-bold text-white'>
                                         {service.title}

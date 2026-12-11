@@ -159,7 +159,7 @@ export function PopularCoursesRail({
 
     return (
         <div ref={rootRef}>
-            <Container size='wide' className='grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10'>
+            <Container size='wide' className='section-head grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10'>
                 <RiseIn className='lg:col-span-8'>{heading}</RiseIn>
                 <RiseIn
                     delay={0.1}

@@ -100,28 +100,28 @@ export async function HeroSection() {
                     data-hero-content=''
                     className='grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12 xl:gap-14'>
                     {/* Copy */}
-                    <RiseIn className='min-w-0 lg:col-span-5'>
+                    <RiseIn className='section-head min-w-0 lg:col-span-5'>
                         <EyebrowPill icon={<LlcCrest />} badge={eyebrow.badge}>
                             {eyebrow.label}
                         </EyebrowPill>
 
                         <h1
                             id='home-hero-title'
-                            className='mt-6 max-w-[640px] font-heading text-[36px] leading-[1.08] font-bold tracking-[-0.02em] text-balance text-white sm:text-[46px] xl:text-[56px]'>
+                            className='mt-6 max-w-[640px] font-heading text-[30px] leading-[1.1] font-bold tracking-[-0.02em] text-balance text-white sm:text-[44px] xl:text-[56px]'>
                             {content.title}
                         </h1>
                         <p className='mt-5 max-w-[560px] text-[16px] leading-relaxed text-on-dark-muted lg:text-[17px]'>
                             {content.lead}
                         </p>
 
-                        <div className='mt-8 flex flex-wrap items-center gap-3'>
-                            <Button asChild variant='primary' size='cta' className='h-12 px-6'>
+                        <div className='mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center lg:justify-start'>
+                            <Button asChild variant='primary' size='cta' className='h-12 w-full px-6 sm:w-auto'>
                                 <Link href={content.primaryCta.href}>
                                     <CalendarCheck className='size-[18px]' aria-hidden='true' />
                                     {content.primaryCta.label}
                                 </Link>
                             </Button>
-                            <Button asChild variant='outlineOnDark' size='cta' className='h-12 px-6'>
+                            <Button asChild variant='outlineOnDark' size='cta' className='h-12 w-full px-6 sm:w-auto'>
                                 <Link href={content.secondaryCta.href}>
                                     <BookOpen className='size-[18px]' aria-hidden='true' />
                                     {content.secondaryCta.label}

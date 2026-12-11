@@ -1,6 +1,6 @@
 'use client';
 
-import { type ComponentProps, useLayoutEffect, useRef, useState } from 'react';
+import { type ComponentProps, useLayoutEffect, useRef } from 'react';
 
 import { cn } from '@/lib/utils';
 
@@ -11,18 +11,17 @@ import { cn } from '@/lib/utils';
  */
 export function RevealList({ className, ...props }: ComponentProps<'ul'>) {
     const ref = useRef<HTMLUListElement>(null);
-    const [state, setState] = useState<'idle' | 'armed' | 'shown'>('idle');
 
     useLayoutEffect(() => {
         const list = ref.current;
         if (!list || !('IntersectionObserver' in window)) return;
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        const update = setState;
-        update('armed');
+        // Written straight to the DOM (not state): the observer drives it, React never re-renders the list.
+        list.dataset.reveal = 'armed';
         const observer = new IntersectionObserver(
             ([entry]) => {
                 if (!entry.isIntersecting) return;
-                update('shown');
+                list.dataset.reveal = 'shown';
                 observer.disconnect();
             },
             { threshold: 0.25 }
@@ -31,7 +30,7 @@ export function RevealList({ className, ...props }: ComponentProps<'ul'>) {
         return () => observer.disconnect();
     }, []);
 
-    return <ul ref={ref} data-reveal={state} className={cn('group/reveal', className)} {...props} />;
+    return <ul ref={ref} className={cn('group/reveal', className)} {...props} />;
 }
 
 /** Classes for a RevealList item; pair with `style={{ animationDelay }}`. */

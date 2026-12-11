@@ -110,7 +110,7 @@ export async function LatestArticlesSection() {
     return (
         <section className='bg-surface py-16 lg:py-24'>
             <Container>
-                <div className='grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-16'>
+                <div className='section-head grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-16'>
                     <div>
                         <Reveal>
                             <EyebrowPill icon={<LlcCrest />}>{copy.eyebrow}</EyebrowPill>

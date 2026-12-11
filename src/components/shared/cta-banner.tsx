@@ -44,7 +44,7 @@ export async function CtaBanner({
 
             <Container size={containerSize} className='relative py-12 lg:py-16'>
                 <div className='grid grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-16'>
-                    <div>
+                    <div className='section-head'>
                         <Reveal>
                             <p className='flex items-center gap-2.5 text-[15px] font-medium text-coral'>
                                 <span className='h-px w-8 bg-coral' aria-hidden='true' />
@@ -52,7 +52,7 @@ export async function CtaBanner({
                             </p>
                         </Reveal>
                         <Reveal delay={stagger(1)}>
-                            <h2 className='mt-4 font-poppins text-4xl leading-[1.15] font-semibold text-white sm:text-5xl'>
+                            <h2 className='mt-4 font-poppins text-[28px] leading-[1.15] font-semibold text-white sm:text-5xl'>
                                 {ctaBanner.titleLight} {ctaBanner.titleBold}
                             </h2>
                         </Reveal>

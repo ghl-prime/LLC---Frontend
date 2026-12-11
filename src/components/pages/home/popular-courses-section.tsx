@@ -40,7 +40,7 @@ export async function PopularCoursesSection() {
     const courses = [...featured, ...fill].slice(0, copy.count).map(toPopular);
 
     return (
-        <section aria-labelledby='popular-courses-title' className='bg-surface-soft py-16 lg:py-24'>
+        <section aria-labelledby='popular-courses-title' className='bg-surface py-16 lg:py-24'>
             <PopularCoursesRail
                 courses={courses}
                 ctaLabel={copy.cardCta}

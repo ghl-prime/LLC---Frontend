@@ -45,7 +45,7 @@ export async function SubjectAreasSection() {
     return (
         <section aria-labelledby='subjects-title' className='bg-surface-soft py-16 lg:py-24'>
             <Container size='wide'>
-                <div className='grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10'>
+                <div className='section-head grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10'>
                     <RiseIn className='lg:col-span-7'>
                         <EyebrowPill icon={<LlcCrest />}>{subjectAreas.eyebrow}</EyebrowPill>
                         <Heading
@@ -57,8 +57,7 @@ export async function SubjectAreasSection() {
                         </Heading>
                     </RiseIn>
                     <RiseIn delay={0.1} className='flex flex-col items-start gap-5 lg:col-span-5'>
-                        <p className='max-w-[480px] text-[17px] leading-[1.7] text-ink-muted'>{subjectAreas.intro}</p>
-                        <Button asChild variant='outlineNavy' size='cta'>
+                        <Button asChild variant='primary' className='btn-fill-navy lg:self-end' size='cta'>
                             <Link href={subjectAreas.cta.href}>
                                 {subjectAreas.cta.label}
                                 <ArrowRight className='size-4' aria-hidden='true' />

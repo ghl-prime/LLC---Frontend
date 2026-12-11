@@ -74,7 +74,7 @@ export function FaqSection({
     return (
         <section className='bg-surface py-16 lg:py-24'>
             <Container size='wide' className='grid gap-10 lg:grid-cols-12 lg:gap-16'>
-                <div className='lg:sticky lg:top-32 lg:col-span-4 lg:self-start'>
+                <div className='section-head lg:sticky lg:top-32 lg:col-span-4 lg:self-start'>
                     <EyebrowPill icon={<LlcCrest />}>{eyebrow}</EyebrowPill>
                     <Heading as='h2' variant='h2' balance className='mt-4'>
                         {title}

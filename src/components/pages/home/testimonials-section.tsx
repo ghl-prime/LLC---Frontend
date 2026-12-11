@@ -46,7 +46,7 @@ export async function TestimonialsSection() {
             <div aria-hidden='true' className='absolute inset-0 -z-10 bg-dash-bg/80' />
 
             <Container size='wide'>
-                <div className='flex reveal-on-view flex-col gap-5 md:flex-row md:items-end md:justify-between'>
+                <div className='section-head flex reveal-on-view flex-col gap-5 lg:flex-row lg:items-end lg:justify-between'>
                     <div>
                         <EyebrowPill
                             icon={<LlcCrest />}
