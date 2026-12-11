@@ -39,7 +39,7 @@ export async function VideoShortsSection() {
                 className='absolute -top-40 -left-40 -z-10 size-[520px] rounded-full bg-coral/20 blur-[120px]'
             />
             <Container className='grid grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16'>
-                <div>
+                <div className='section-head'>
                     <Reveal>
                         <Eyebrow className='inline-flex w-fit items-center gap-2 rounded-[5px] bg-white px-3 py-1.5 text-navy'>
                             <Image

@@ -20,7 +20,6 @@ import { RiseIn } from './stats-bento-motion';
 interface ServiceDetail {
     lead: string;
     points: ServicePoint[];
-    image?: { src: string; alt: string };
     moreHref: string;
 }
 
@@ -46,40 +45,31 @@ export async function KeyServicesSection() {
         'Finding the Right University': {
             lead: intro.text,
             points: application.items.map((title) => ({ title })),
-            image: intro.image,
             moreHref: '/services#guidance'
         },
         'Course Selection': {
             lead: details.descriptions['Course Selection'] ?? '',
             points: intro.features.slice(0, 1).map((item) => ({ title: item.title, text: item.description })),
-            image: {
-                src: '/images/services/hero-advice.webp',
-                alt: 'An LLC adviser talking a student through options'
-            },
             moreHref: '/courses'
         },
         'Document Preparation': {
             lead: documents.description,
             points: documents.items.map((item) => ({ title: item.title, text: item.description })),
-            image: { src: '/images/services/application-video.webp', alt: 'Application submission preview' },
             moreHref: '/services#documents'
         },
         'Interview Preparation': {
             lead: interviews.description,
             points: interviewPoints,
-            image: interviews.items.find((item) => /mock/i.test(item.title))?.image,
             moreHref: '/services#interviews'
         },
         'Preparation Classes': {
             lead: details.descriptions['Preparation Classes'] ?? '',
             points: testGuidance.length > 0 ? testGuidance : interviewPoints,
-            image: interviews.items.find((item) => /test/i.test(item.title))?.image,
             moreHref: '/services#interviews'
         },
         'One-to-One Counselling': {
             lead: details.descriptions['One-to-One Counselling'] ?? '',
             points: intro.features.map((item) => ({ title: item.title, text: item.description })),
-            image: { src: '/images/home/advisors.webp', alt: 'London Language Club education advisors' },
             moreHref: '/contact'
         }
     };
@@ -92,7 +82,6 @@ export async function KeyServicesSection() {
             iconSrc: item.iconSrc,
             lead: detail?.lead || details.descriptions[item.title] || item.description,
             points: detail?.points ?? [],
-            image: detail?.image,
             moreHref: detail?.moreHref ?? item.href ?? '/services'
         };
     });
@@ -100,7 +89,7 @@ export async function KeyServicesSection() {
     return (
         <section id='services' aria-labelledby='services-title' className='bg-navy py-16 lg:py-24'>
             <Container size='wide'>
-                <div className='grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10'>
+                <div className='section-head grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10'>
                     <RiseIn className='lg:col-span-7'>
                         <EyebrowPill icon={<LlcCrest />}>{keyServices.eyebrow}</EyebrowPill>
                         <Heading

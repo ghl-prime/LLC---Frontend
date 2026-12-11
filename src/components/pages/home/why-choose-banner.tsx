@@ -107,7 +107,7 @@ export async function WhyChooseBanner() {
     return (
         <section id='why-choose' aria-labelledby='why-choose-title' className='bg-surface py-16 lg:py-24'>
             <Container size='wide'>
-                <div className='mb-8 flex flex-col justify-between gap-6 lg:mb-10 lg:flex-row lg:items-end'>
+                <div className='section-head mb-8 flex flex-col justify-between gap-6 lg:mb-10 lg:flex-row lg:items-end'>
                     <div className='max-w-[680px]'>
                         <EyebrowPill icon={<LlcCrest />}>{journey.eyebrow ?? journeyFallback.eyebrow}</EyebrowPill>
                         <Heading

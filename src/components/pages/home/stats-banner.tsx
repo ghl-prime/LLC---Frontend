@@ -157,7 +157,7 @@ export async function StatsBanner() {
             <Container size='wide' className='grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12'>
                 {/* Left anchor card */}
                 <RiseIn className='lg:col-span-4'>
-                    <div className={cn(glass, 'flex h-full flex-col justify-between p-7 md:p-8')}>
+                    <div className={cn(glass, 'section-head flex h-full flex-col justify-between p-6 md:p-8')}>
                         <div>
                             <p className='inline-flex w-fit items-center gap-2 rounded-full bg-white px-3 py-1 text-[13px] font-semibold text-navy'>
                                 <Image

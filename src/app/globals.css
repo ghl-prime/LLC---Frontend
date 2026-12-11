@@ -225,8 +225,12 @@
 @utility type-h2 {
     font-family: var(--font-heading);
     font-weight: 600;
-    font-size: 28px;
-    line-height: 36px;
+    font-size: 25px;
+    line-height: 32px;
+    @media (width >= 40rem) {
+        font-size: 28px;
+        line-height: 36px;
+    }
     @media (width >= 64rem) {
         font-size: 34px;
         line-height: 44.2px;
@@ -587,6 +591,29 @@
  * colour follows at the same pace, and a trailing arrow nudges forward 3px. Reduced motion: instant colour swap.
  * Pair with btn-premium for the focus ring.
  */
+/* Section headers: centred under lg (eyebrow, title, intro, buttons). Unlayered so it beats layout utilities. */
+@media (width < 64rem) {
+    .section-head {
+        text-align: center;
+        align-items: center;
+    }
+
+    .section-head .items-start {
+        align-items: center;
+    }
+
+    .section-head .flex-wrap,
+    .section-head p.flex {
+        justify-content: center;
+    }
+
+    .section-head p,
+    .section-head h1,
+    .section-head h2 {
+        margin-inline: auto;
+    }
+}
+
 /* Modifier for btn-primary on light bands: the hover wipe fills solid navy (white text, 12.17:1) instead of white. */
 @utility btn-fill-navy {
     &.btn-primary::before {

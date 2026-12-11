@@ -35,18 +35,18 @@ export default async function HomePage() {
         <>
             <HomeScrollMotion />
             <HeroSection />
+            <AboutSection />
+            <StatsBanner />
+            <KeyServicesSection />
+            <ComparisonSection />
             <CourseCategoriesSection />
             <PopularCoursesSection />
-            <StatsBanner />
-            <AboutSection />
-            <KeyServicesSection />
             <SubjectAreasSection />
-            <LanguagesSection />
-            <ComparisonSection />
             <WhyChooseBanner />
+            <TestimonialsSection />
+            <LanguagesSection />
             <VideoShortsSection />
             <LifeAtLlcSection />
-            <TestimonialsSection />
             <LatestArticlesSection />
             <FaqSection
                 eyebrow={homeFaq.eyebrow}

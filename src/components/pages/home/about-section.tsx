@@ -44,7 +44,7 @@ export async function AboutSection() {
     return (
         <section id='about' aria-labelledby='about-title' className='bg-surface py-16 lg:py-24'>
             <Container size='wide'>
-                <div className='grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10'>
+                <div className='section-head grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10'>
                     <RiseIn className='lg:col-span-7'>
                         <EyebrowPill icon={<LlcCrest />} badge={`Est. ${founded}`}>
                             {homeAbout.eyebrow}

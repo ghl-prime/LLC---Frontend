@@ -105,7 +105,7 @@ export async function CourseCategoriesSection() {
     return (
         <section aria-labelledby='course-categories-title' className='bg-surface-soft py-16 lg:py-24'>
             <Container size='wide'>
-                <div className='flex flex-col gap-6 md:flex-row md:items-end md:justify-between'>
+                <div className='section-head flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between'>
                     <div>
                         <EyebrowPill icon={<LlcCrest />}>{copy.eyebrow}</EyebrowPill>
                         <Heading id='course-categories-title' variant='h2' tone='navy' className='mt-3'>

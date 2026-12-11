@@ -27,7 +27,7 @@ export async function LifeAtLlcSection() {
     return (
         <section className='bg-surface-alt py-16 lg:py-24'>
             <Container>
-                <Reveal className='flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-8'>
+                <Reveal className='section-head flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between lg:gap-8'>
                     <div>
                         <EyebrowPill
                             icon={
@@ -42,12 +42,12 @@ export async function LifeAtLlcSection() {
                             }>
                             {lifeAtLlcFallback.eyebrow}
                         </EyebrowPill>
-                        <h2 className='mt-4 font-poppins text-3xl leading-tight font-semibold text-ink lg:text-[40px]'>
+                        <h2 className='mt-4 font-heading text-[25px] leading-tight font-semibold text-navy sm:text-3xl lg:text-[40px]'>
                             {title}
                         </h2>
                         <p className='mt-2 text-base text-ink-muted lg:text-lg'>{lifeAtLlc.description}</p>
                     </div>
-                    <div className='flex shrink-0 flex-col gap-3 sm:items-end'>
+                    <div className='flex shrink-0 flex-col gap-3 lg:items-end'>
                         <Button asChild variant='primary' size='cta'>
                             <Link href={headerCta.href}>
                                 <UserPlus className='size-4' aria-hidden='true' />

@@ -70,18 +70,18 @@ export function EyebrowPill({ icon, badge, children, className }: EyebrowPillPro
     return (
         <p
             className={cn(
-                'inline-flex w-fit items-center gap-2 rounded-md border border-line bg-surface py-1.5 pr-3.5 pl-1.5 text-[15px] leading-6 font-semibold text-navy',
+                'inline-flex w-fit items-center gap-2 rounded-md border border-line bg-surface py-1.5 pr-3.5 pl-1.5 text-left text-[13px] leading-5 font-semibold text-navy sm:text-[15px] sm:leading-6',
                 !badge && 'pl-3.5',
                 badge && icon && 'pl-3',
                 className
             )}>
             {icon ? (
-                <span aria-hidden='true' className='text-crimson [&_svg]:size-4'>
+                <span aria-hidden='true' className='shrink-0 text-crimson [&_svg]:size-4'>
                     {icon}
                 </span>
             ) : null}
             {badge ? (
-                <span className='inline-flex items-center gap-1 rounded-sm bg-crimson px-2 py-0.5 text-[13px] leading-5 text-white tabular-nums'>
+                <span className='inline-flex shrink-0 items-center gap-1 rounded-sm bg-crimson px-2 py-0.5 text-[13px] leading-5 text-white tabular-nums'>
                     {badge}
                 </span>
             ) : null}
