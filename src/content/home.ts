@@ -17,7 +17,7 @@ export const homeHero = {
     videoSrc: '/videos/hero.mp4',
     poster: sharedImages.studentsCorridor,
     /** Full-width photo behind the hero, under a navy tint. */
-    backdrop: { src: '/images/courses/hero-campus.webp', alt: '' } satisfies ImageAsset,
+    backdrop: { src: '/images/home/hero-students.webp', alt: '' } satisfies ImageAsset,
     unmuteLabel: 'Tap to Unmute'
 } as const;
 
@@ -93,14 +93,14 @@ export const homeAbout = {
     collage: [
         { src: '/images/home/advisors.webp', alt: 'London Language Club education advisors', position: '50% 20%' },
         {
-            src: '/images/home/life-17.jpg',
-            alt: 'LLC students at an Arden University welcome event',
+            src: '/images/stock/team-table.webp',
+            alt: 'Students working together around a table',
             position: '50% 35%'
         },
-        { src: '/images/home/life-15.jpg', alt: 'LLC students holding their new student IDs', position: '50% 30%' },
+        { src: '/images/stock/meeting-room.webp', alt: 'Students in a seminar with their tutor', position: '50% 30%' },
         {
-            src: '/images/home/life-1.jpg',
-            alt: 'LLC student outside the University of Sunderland in London',
+            src: '/images/stock/seminar.webp',
+            alt: 'Students listening to a presentation',
             position: '50% 30%'
         }
     ] satisfies ReadonlyArray<ImageAsset & { position?: string }>
@@ -260,21 +260,25 @@ export const whyChooseSteps = {
     /** One photo per stage (same order as `steps`). `position` is the focal point kept in frame when the photo fills its box (heads stay in view). */
     photos: [
         {
-            src: '/images/shared/students-collaborating.webp',
-            alt: 'Adviser in a one-to-one consultation with students',
-            position: '50% 40%'
+            src: '/images/home/why-stage-1.webp',
+            alt: 'Students talking through course options around a laptop',
+            position: '50% 35%'
         },
         {
-            src: '/images/shared/cta-feature.webp',
-            alt: 'Students preparing their university applications at a desk',
-            position: '50% 25%'
-        },
-        {
-            src: '/images/about/student-portfolio.webp',
-            alt: 'Students holding their application documents',
+            src: '/images/home/why-stage-2.webp',
+            alt: 'Students working on their applications together at a laptop',
             position: '50% 30%'
         },
-        { src: '/images/home/advisors.webp', alt: 'London Language Club admissions advisers', position: '50% 15%' }
+        {
+            src: '/images/home/why-stage-3.webp',
+            alt: 'Students checking their documents in a library',
+            position: '50% 30%'
+        },
+        {
+            src: '/images/home/why-stage-4.webp',
+            alt: 'Students practising for interviews around a table',
+            position: '40% 30%'
+        }
     ] satisfies ReadonlyArray<ImageAsset & { position?: string }>
 };
 

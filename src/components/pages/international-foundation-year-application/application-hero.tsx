@@ -2,7 +2,7 @@ import Image from 'next/image';
 
 import { Container } from '@/components/layout/container';
 import { Reveal, stagger } from '@/components/motion';
-import { Heading } from '@/components/shared/typography';
+import { EyebrowPill, Heading, LlcCrest } from '@/components/shared/typography';
 import { ifyApplicationHero as ifyApplicationHeroFallback } from '@/content/international-foundation-year-application';
 import { getPageSection } from '@/lib/api';
 
@@ -16,7 +16,7 @@ export async function ApplicationHero() {
     return (
         <section className='relative flex min-h-[320px] items-center overflow-hidden bg-navy-dark lg:h-[460px]'>
             <Image
-                src={ifyApplicationHero.image.src}
+                src='/images/stock/adviser-session.webp'
                 alt={ifyApplicationHero.image.alt}
                 fill
                 priority
@@ -26,10 +26,12 @@ export async function ApplicationHero() {
             <div className='absolute inset-0 bg-navy/60' aria-hidden='true' />
             <Container className='relative py-14 text-center'>
                 <Reveal distance={24}>
-                    <p className='type-body leading-4 tracking-[0.5px] text-coral'>{ifyApplicationHero.eyebrow}</p>
+                    <EyebrowPill className='mx-auto' icon={<LlcCrest />}>
+                        {ifyApplicationHero.eyebrow}
+                    </EyebrowPill>
                 </Reveal>
                 <Reveal distance={24} delay={stagger(1)}>
-                    <Heading as='h1' variant='hero-sm' tone='white' balance className='mt-2.5'>
+                    <Heading as='h1' variant='hero-sm' tone='white' balance className='mt-5'>
                         {ifyApplicationHero.title}
                     </Heading>
                 </Reveal>

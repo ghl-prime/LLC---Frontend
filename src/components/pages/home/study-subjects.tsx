@@ -84,7 +84,7 @@ export function StudySubjects({ subjects }: { subjects: ReadonlyArray<StudySubje
                                     'flex size-11 shrink-0 items-center justify-center rounded-[5px] transition-colors duration-300',
                                     isOpen
                                         ? 'bg-navy text-white'
-                                        : 'bg-navy-soft text-navy group-hover:bg-coral-soft group-hover:text-coral'
+                                        : 'bg-navy-soft text-navy group-hover:bg-navy group-hover:text-white'
                                 )}>
                                 <Icon className='size-5' aria-hidden='true' />
                             </span>

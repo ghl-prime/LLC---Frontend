@@ -115,7 +115,7 @@ export async function ComparisonSection() {
                     <div className={card}>
                         <div className={`${stage} isolate flex flex-col items-center justify-center gap-3 p-4`}>
                             <Image
-                                src='/images/courses/hero-campus.webp'
+                                src='/images/stock/workshop.webp'
                                 alt=''
                                 fill
                                 sizes='(min-width: 1024px) 500px, 100vw'
@@ -202,7 +202,7 @@ export async function ComparisonSection() {
                             {copy.cta.label}
                         </Link>
                     </Button>
-                    <Button asChild size='cta' variant='outlineNavy'>
+                    <Button asChild size='cta' variant='outlineOnDark'>
                         <Link href={copy.secondaryCta.href}>
                             {copy.secondaryCta.label}
                             <ArrowRight className='size-4' aria-hidden='true' />

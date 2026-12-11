@@ -1,10 +1,10 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
-import { ArrowUpRight, MapPinned } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 
 import { Container } from '@/components/layout/container';
-import { Eyebrow, Heading } from '@/components/shared/typography';
+import { EyebrowPill, Heading, LlcCrest } from '@/components/shared/typography';
 import { aboutNetwork as networkFallback } from '@/content/about-us';
 import { getPageSection } from '@/lib/api';
 
@@ -17,10 +17,9 @@ export async function AboutNetworkSection() {
             <Container size='wide'>
                 <div className='mb-10 grid gap-6 lg:grid-cols-12 lg:items-end'>
                     <div className='lg:col-span-6'>
-                        <Eyebrow className='mb-4 inline-flex w-fit items-center gap-2 rounded-[5px] bg-white px-3 py-1.5 text-navy'>
-                            <MapPinned className='size-4' aria-hidden='true' />
+                        <EyebrowPill className='mb-4' icon={<LlcCrest />}>
                             {network.eyebrow}
-                        </Eyebrow>
+                        </EyebrowPill>
                         <Heading as='h2' variant='h2' tone='white' balance>
                             {network.title}
                         </Heading>

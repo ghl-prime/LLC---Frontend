@@ -31,7 +31,7 @@ export async function AboutGallerySection() {
                 <SectionHeader
                     layout='split'
                     eyebrow={gallery.eyebrow}
-                    eyebrowSize='md'
+                    eyebrowPill
                     title={gallery.title}
                     description={gallery.description}
                 />

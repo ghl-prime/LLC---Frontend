@@ -5,6 +5,7 @@ import { BriefcaseBusiness, Check, ChevronRight, Clock3, Mail, MessageCircle, Ph
 
 import { Container } from '@/components/layout/container';
 import { Reveal, stagger } from '@/components/motion';
+import { EyebrowPill, LlcCrest } from '@/components/shared/typography';
 import { careerPage as careerPageFallback, joinTeam as joinTeamFallback } from '@/content/career';
 import { getPageSection, getSiteConfig } from '@/lib/api';
 
@@ -13,9 +14,6 @@ const getCopy = () =>
         getPageSection('career', 'joinTeam', joinTeamFallback),
         getPageSection('career', 'careerPage', careerPageFallback)
     ]);
-
-const eyebrowClass =
-    'inline-flex w-fit items-center gap-2 rounded-[5px] bg-coral-soft px-3 py-1.5 text-sm font-semibold text-coral';
 
 /** Photo hero (advisers at work) under a navy overlay; the pitch on the left, a glass "now hiring" card on the right. */
 export async function CareerHero() {
@@ -54,10 +52,7 @@ export async function CareerHero() {
                 <div className='mt-10 grid items-center gap-12 lg:mt-14 lg:grid-cols-12 lg:gap-10'>
                     <div className='lg:col-span-7'>
                         <Reveal>
-                            <p className='inline-flex w-fit items-center gap-2 rounded-[5px] border border-white/20 bg-white/10 px-3 py-1.5 text-sm font-semibold backdrop-blur-sm'>
-                                <BriefcaseBusiness className='size-4 text-coral' aria-hidden='true' />
-                                {page.hero.eyebrow}
-                            </p>
+                            <EyebrowPill icon={<LlcCrest />}>{page.hero.eyebrow}</EyebrowPill>
                         </Reveal>
                         <Reveal delay={stagger(1)}>
                             <h1 className='mt-6 max-w-[16ch] font-poppins text-[36px] leading-[1.08] font-semibold text-balance sm:text-[48px] lg:text-[58px]'>
@@ -122,7 +117,7 @@ export async function CareerProfiles() {
             <Container size='wide'>
                 <div className='grid gap-10 lg:grid-cols-12 lg:gap-12'>
                     <Reveal className='lg:col-span-4'>
-                        <p className={eyebrowClass}>{page.profiles.eyebrow}</p>
+                        <EyebrowPill icon={<LlcCrest />}>{page.profiles.eyebrow}</EyebrowPill>
                         <h2 className='mt-5 font-poppins text-[30px] leading-tight font-semibold text-navy sm:text-[38px]'>
                             {page.profiles.title}
                         </h2>
@@ -181,7 +176,7 @@ export async function CareerSteps() {
         <section className='bg-surface-soft py-16 lg:py-24'>
             <Container size='wide'>
                 <Reveal className='max-w-xl'>
-                    <p className={eyebrowClass}>{page.steps.eyebrow}</p>
+                    <EyebrowPill icon={<LlcCrest />}>{page.steps.eyebrow}</EyebrowPill>
                     <h2 className='mt-5 font-poppins text-[30px] leading-tight font-semibold text-navy sm:text-[38px]'>
                         {page.steps.title}
                     </h2>

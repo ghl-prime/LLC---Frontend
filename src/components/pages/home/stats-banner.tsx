@@ -7,7 +7,7 @@ import { Container } from '@/components/layout/container';
 import { SOCIAL_LABELS, SOCIAL_ORDER, SocialIcon } from '@/components/layout/social-icon';
 import { CountUp } from '@/components/motion';
 import { GoogleG } from '@/components/shared/google-g';
-import { Heading } from '@/components/shared/typography';
+import { EyebrowPill, Heading, LlcCrest } from '@/components/shared/typography';
 import { Button } from '@/components/ui/button';
 import { aboutNetwork } from '@/content/about-us';
 import {
@@ -21,8 +21,8 @@ import { cn } from '@/lib/utils';
 
 import { GrowBar, RiseIn } from './stats-bento-motion';
 
-/** Frosted glass tile on the navy photo (glass requested by the user for this section). */
-const glass = 'rounded-2xl border border-white/20 bg-white/10 backdrop-blur-xl';
+/** Solid navy tile on the navy photo. */
+const glass = 'rounded-2xl border border-white/15 bg-navy';
 const pad = (n: number) => String(n).padStart(2, '0');
 
 /** Short names for the partner footer line ("University of Sunderland in London" -> "Sunderland"). */
@@ -63,17 +63,17 @@ function StatTile({
             <div
                 className={cn(
                     glass,
-                    'flex h-full flex-col justify-between p-6 transition-colors duration-300 hover:bg-white/15'
+                    'group flex h-full flex-col justify-between p-6 transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-primary hover:bg-primary'
                 )}>
                 <div className='flex items-center justify-between'>
                     <span
                         className={cn(
                             'flex size-10 items-center justify-center rounded-lg text-white',
-                            'border border-white/20 bg-navy/70 backdrop-blur-md'
+                            'border border-white/15 bg-navy transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:bg-white group-hover:text-primary'
                         )}>
                         <Icon className='size-5' aria-hidden='true' />
                     </span>
-                    <span className='text-[13px] font-semibold text-on-dark-muted tabular-nums'>
+                    <span className='text-[13px] font-semibold text-on-dark-muted tabular-nums transition-colors duration-500 group-hover:text-white'>
                         {pad(index)} / {pad(total)}
                     </span>
                 </div>
@@ -82,9 +82,13 @@ function StatTile({
                         <CountUp value={value} delay={delay * 1000} />
                     </p>
                     <p className='mt-2 font-heading text-[17px] leading-6 font-semibold text-white'>{label}</p>
-                    <p className='mt-0.5 text-[13px] text-on-dark-muted'>{caption}</p>
+                    <p className='mt-0.5 text-[13px] text-on-dark-muted transition-colors duration-500 group-hover:text-white'>
+                        {caption}
+                    </p>
                 </div>
-                <div className='border-t border-white/15 pt-3 text-[13px] font-medium text-on-dark-muted'>{footer}</div>
+                <div className='border-t border-white/15 pt-3 text-[13px] font-medium text-on-dark-muted transition-colors duration-500 group-hover:text-white'>
+                    {footer}
+                </div>
             </div>
         </RiseIn>
     );
@@ -159,17 +163,7 @@ export async function StatsBanner() {
                 <RiseIn className='lg:col-span-4'>
                     <div className={cn(glass, 'section-head flex h-full flex-col justify-between p-6 md:p-8')}>
                         <div>
-                            <p className='inline-flex w-fit items-center gap-2 rounded-full bg-white px-3 py-1 text-[13px] font-semibold text-navy'>
-                                <Image
-                                    src='/images/brand/llc-union-jack-crest.png'
-                                    alt=''
-                                    width={16}
-                                    height={24}
-                                    sizes='16px'
-                                    className='h-6 w-4 rounded-xs object-cover'
-                                />
-                                {intro.eyebrow}
-                            </p>
+                            <EyebrowPill icon={<LlcCrest />}>{intro.eyebrow}</EyebrowPill>
                             <Heading id='stats-title' variant='h2' tone='white' balance className='mt-5'>
                                 {intro.title}
                             </Heading>

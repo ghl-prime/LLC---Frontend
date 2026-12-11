@@ -14,7 +14,7 @@ export async function TopBar() {
     const site = await getSiteConfig();
     return (
         <div className='hidden bg-navy text-white md:block'>
-            <ChromeContainer className='flex min-h-[52px] flex-wrap items-center justify-between gap-x-6 gap-y-2 py-2.5'>
+            <ChromeContainer className='flex min-h-[36px] flex-wrap items-center justify-between gap-x-6 gap-y-1 py-1'>
                 <div className='flex flex-wrap items-center gap-x-5 gap-y-1'>
                     <a href={site.phone.href} className={itemClasses}>
                         <span className={badgeClasses}>

@@ -8,6 +8,7 @@ import { Check, CheckCircle2, Loader2, Send } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 
+import { Button } from '@/components/ui/button';
 import { submitContact } from '@/lib/forms';
 import { cn } from '@/lib/utils';
 
@@ -183,17 +184,19 @@ export function ContactForm({ copy }: { copy: ContactFormCopy }) {
             </div>
 
             <div className='flex flex-col gap-4 sm:col-span-2'>
-                <button
+                <Button
                     type='submit'
+                    variant='primary'
+                    size='cta'
                     disabled={isSubmitting}
-                    className='btn-premium inline-flex h-12 w-full items-center justify-center gap-2 rounded-control btn-primary px-7 text-[15px] font-medium disabled:cursor-wait disabled:opacity-80 sm:w-auto sm:self-start'>
+                    className='w-full disabled:cursor-wait sm:w-auto sm:self-start'>
                     {isSubmitting ? (
                         <Loader2 className='size-[18px] animate-spin' aria-hidden='true' />
                     ) : (
                         <Send className='size-[18px]' strokeWidth={2.2} aria-hidden='true' />
                     )}
                     {copy.submit}
-                </button>
+                </Button>
                 <div role='status' aria-live='polite'>
                     <AnimatePresence>
                         {sent ? (

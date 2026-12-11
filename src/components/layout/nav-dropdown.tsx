@@ -85,7 +85,7 @@ export function NavDropdown({ label, href, items, className }: NavDropdownProps)
             <Link
                 href={href}
                 aria-current={isActivePath(pathname, href) ? 'page' : undefined}
-                className={cn(className, active || open ? 'text-coral' : 'text-text hover:text-coral')}>
+                className={cn(className, active || open ? 'text-primary' : 'text-text hover:text-primary')}>
                 {label}
             </Link>
             <button
@@ -95,9 +95,9 @@ export function NavDropdown({ label, href, items, className }: NavDropdownProps)
                 aria-controls={menuId}
                 aria-label={`${open ? 'Close' : 'Open'} ${label} menu`}
                 onClick={() => setOpen((value) => !value)}
-                className='ml-0.5 flex size-6 items-center justify-center rounded-[4px] text-ink-muted transition-colors duration-150 hover:text-coral focus-visible:ring-2 focus-visible:ring-coral focus-visible:outline-none'>
+                className='ml-0.5 flex size-6 items-center justify-center rounded-[4px] text-ink-muted transition-colors duration-150 hover:text-primary focus-visible:ring-2 focus-visible:ring-coral focus-visible:outline-none'>
                 <ChevronDown
-                    className={cn('size-4 transition-transform duration-200', open && 'rotate-180 text-coral')}
+                    className={cn('size-4 transition-transform duration-200', open && 'rotate-180 text-primary')}
                     aria-hidden='true'
                 />
             </button>

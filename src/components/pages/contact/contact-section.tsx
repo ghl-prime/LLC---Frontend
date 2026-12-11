@@ -5,6 +5,7 @@ import { Clock, Mail, MapPin, Navigation, Phone, Star } from 'lucide-react';
 import { Container } from '@/components/layout/container';
 import { BrandGlyph } from '@/components/layout/social-icon';
 import { Reveal, stagger } from '@/components/motion';
+import { Button } from '@/components/ui/button';
 import type { contactIntro } from '@/content/contact';
 import { contactCard as contactCardFallback, contactForm as contactFormFallback } from '@/content/contact';
 import { getPageSection, getSiteConfig } from '@/lib/api';
@@ -50,7 +51,7 @@ export async function ContactSection({ intro }: { intro: typeof contactIntro }) 
             value: site.email,
             href: `mailto:${site.email}`,
             icon: <Mail className='size-[18px]' strokeWidth={2.2} />,
-            tone: 'bg-coral-soft text-coral group-hover:bg-coral group-hover:text-white'
+            tone: 'bg-navy-soft text-navy group-hover:bg-navy group-hover:text-white'
         }
     ];
 
@@ -147,14 +148,15 @@ export async function ContactSection({ intro }: { intro: typeof contactIntro }) 
                                     </address>
                                 </div>
                             </div>
-                            <a
-                                href={`https://www.google.com/maps/dir/?api=1&destination=${mapsQuery}`}
-                                target='_blank'
-                                rel='noopener noreferrer'
-                                className='inline-flex h-11 items-center gap-2.5 rounded-[5px] bg-navy px-5 text-sm font-medium text-white transition-[background-color,transform] duration-300 ease-card hover:bg-coral active:scale-[0.98]'>
-                                <Navigation className='size-4' strokeWidth={2.2} aria-hidden='true' />
-                                {intro.directionsLabel}
-                            </a>
+                            <Button asChild variant='primary' size='cta'>
+                                <a
+                                    href={`https://www.google.com/maps/dir/?api=1&destination=${mapsQuery}`}
+                                    target='_blank'
+                                    rel='noopener noreferrer'>
+                                    <Navigation className='size-4' aria-hidden='true' />
+                                    {intro.directionsLabel}
+                                </a>
+                            </Button>
                         </div>
                     </div>
                 </Reveal>

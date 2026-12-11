@@ -90,7 +90,7 @@ function SliderControls() {
     }, [api]);
 
     const arrow =
-        'flex size-11 items-center justify-center rounded-[5px] border border-line bg-surface text-navy transition-colors duration-200 hover:border-navy hover:bg-navy hover:text-white';
+        'flex size-11 items-center justify-center rounded-md border border-white/30 text-white transition-colors duration-150 hover:bg-surface hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white';
     return (
         <div className='flex gap-2'>
             <button type='button' aria-label='Previous review' onClick={scrollPrev} className={arrow}>
@@ -99,21 +99,6 @@ function SliderControls() {
             <button type='button' aria-label='Next review' onClick={scrollNext} className={arrow}>
                 <ChevronRight className='size-5' aria-hidden='true' />
             </button>
-        </div>
-    );
-}
-
-/** Thin progress track showing the current position in the loop. */
-function SliderProgress() {
-    const { selectedIndex, snapCount } = useCarouselControls();
-    if (snapCount < 2) return null;
-    const width = 100 / snapCount;
-    return (
-        <div className='relative mt-8 h-[3px] overflow-hidden rounded-[2px] bg-line' aria-hidden='true'>
-            <span
-                className='absolute inset-y-0 rounded-[2px] bg-navy transition-[left] duration-500 ease-card'
-                style={{ width: `${width}%`, left: `${selectedIndex * width}%` }}
-            />
         </div>
     );
 }
@@ -129,27 +114,29 @@ function ReviewCard({
 }) {
     const timeAgo = useTimeAgo(review.date);
     return (
-        <article className='group relative flex h-full min-h-[280px] flex-col rounded-[5px] border border-line bg-surface p-6 transition-colors duration-300 hover:border-navy/30'>
+        <article className='group relative flex h-full min-h-[300px] flex-col rounded-lg bg-surface p-6 transition-colors duration-200 hover:bg-primary'>
             <Quote
-                className='absolute top-5 right-5 size-9 fill-navy-soft text-navy-soft transition-colors duration-300 group-hover:fill-coral-soft group-hover:text-coral-soft'
+                className='absolute top-5 right-5 size-9 fill-navy-soft text-navy-soft transition-colors duration-200 group-hover:fill-white/15 group-hover:text-white/15'
                 aria-hidden='true'
             />
             <div className='flex items-center'>
                 <Stars size='sm' rating={review.rating} />
                 <VerifiedBadge />
             </div>
-            <p className='mt-4 line-clamp-5 text-[15px] leading-relaxed text-text'>{review.text}</p>
+            <p className='mt-4 line-clamp-5 text-[16px] leading-relaxed text-ink transition-colors duration-200 group-hover:text-white'>
+                {review.text}
+            </p>
             {review.text ? (
                 <a
                     href={reviewsUrl}
                     target='_blank'
                     rel='noopener noreferrer'
-                    className='mt-2 self-start text-sm font-medium text-navy underline-offset-4 hover:underline'>
+                    className='mt-2 self-start text-sm font-medium text-navy underline-offset-4 transition-colors duration-200 group-hover:text-white hover:underline'>
                     {readMoreLabel}
                     <span className='sr-only'> review by {review.name}</span>
                 </a>
             ) : null}
-            <footer className='mt-auto flex items-center gap-3 border-t border-line pt-4'>
+            <footer className='mt-auto flex items-center gap-3 border-t border-line pt-4 transition-colors duration-200 group-hover:border-white/15'>
                 {review.avatar ? (
                     <Image
                         src={review.avatar}
@@ -168,8 +155,12 @@ function ReviewCard({
                     </span>
                 )}
                 <div className='min-w-0 flex-1'>
-                    <h3 className='truncate font-poppins text-[15px] font-medium text-ink'>{review.name}</h3>
-                    <p className='min-h-4 text-[13px] leading-4 text-ink-muted'>{timeAgo}</p>
+                    <h3 className='truncate font-poppins text-[15px] font-medium text-ink transition-colors duration-200 group-hover:text-white'>
+                        {review.name}
+                    </h3>
+                    <p className='min-h-4 text-[13px] leading-4 text-ink-muted transition-colors duration-200 group-hover:text-white'>
+                        {timeAgo}
+                    </p>
                 </div>
                 <IconImage src='/images/icons/google-g.svg' size={20} className='size-5 shrink-0' />
             </footer>
@@ -185,7 +176,7 @@ interface ReviewsSliderProps {
     header?: ReactNode;
 }
 
-/** Google review cards in a looping, autoplaying slider with header arrows and a progress track. */
+/** Google review cards in a looping, autoplaying slider with header arrows. */
 export function ReviewsSlider({ reviews, readMoreLabel, reviewsUrl, header }: ReviewsSliderProps) {
     return (
         <Carousel opts={{ align: 'start', loop: true }} aria-label='Google reviews'>
@@ -202,7 +193,6 @@ export function ReviewsSlider({ reviews, readMoreLabel, reviewsUrl, header }: Re
                     </CarouselItem>
                 ))}
             </CarouselContent>
-            <SliderProgress />
         </Carousel>
     );
 }

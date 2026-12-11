@@ -10,6 +10,7 @@ import {
     AboutVisitSection,
     WhoWeAreSection
 } from '@/components/pages/about-us';
+import { WhyChooseBanner } from '@/components/pages/home';
 import { CtaBanner, FaqSection } from '@/components/shared';
 import { PageJsonLd } from '@/components/shared/json-ld';
 import { aboutFaq as aboutFaqFallback, aboutMetadata } from '@/content/about-us';
@@ -30,6 +31,7 @@ export default async function AboutUsPage() {
         <>
             <AboutIntroSection />
             <WhoWeAreSection />
+            <WhyChooseBanner />
             <AboutGallerySection />
             <AboutNetworkSection />
             <AboutApproachSection />

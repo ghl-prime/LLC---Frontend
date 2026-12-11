@@ -1,11 +1,11 @@
 import Image from 'next/image';
 
-import { Compass, Globe2 } from 'lucide-react';
+import { Globe2 } from 'lucide-react';
 
 import { Container } from '@/components/layout/container';
 import { Reveal, stagger } from '@/components/motion';
 import { IconImage } from '@/components/shared/icon-image';
-import { Heading, Text } from '@/components/shared/typography';
+import { EyebrowPill, Heading, LlcCrest, Text } from '@/components/shared/typography';
 import { uniqueApproach as approachFallback, studentPortfolio as portfolioFallback } from '@/content/about-us';
 import { getPageSection } from '@/lib/api';
 
@@ -38,8 +38,8 @@ export async function AboutApproachSection() {
                             aria-hidden='true'
                             className='absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-gradient-to-t from-navy/70 to-transparent'
                         />
-                        <figcaption className='absolute inset-x-4 bottom-4 rounded-[5px] border border-white/20 bg-navy/85 p-5 text-sm leading-relaxed text-white/80 backdrop-blur-md sm:inset-x-5 sm:bottom-5 sm:p-6'>
-                            <span className='mb-1.5 block font-poppins text-base font-semibold text-white'>
+                        <figcaption className='absolute inset-x-4 bottom-4 max-w-[400px] rounded-[5px] bg-navy px-4 py-3.5 text-[13px] leading-snug text-on-dark-muted sm:inset-x-5 sm:right-auto sm:bottom-5'>
+                            <span className='mb-1 block font-poppins text-[15px] leading-snug font-semibold text-white'>
                                 {portfolio.title}
                             </span>
                             {portfolio.description}
@@ -49,10 +49,7 @@ export async function AboutApproachSection() {
 
                 <div className='flex flex-col justify-center lg:col-span-7'>
                     <Reveal>
-                        <p className='inline-flex w-fit items-center gap-2 rounded-[5px] bg-coral-soft px-3 py-1.5 text-sm font-semibold text-coral'>
-                            <Compass className='size-4' aria-hidden='true' />
-                            {approach.eyebrow}
-                        </p>
+                        <EyebrowPill icon={<LlcCrest />}>{approach.eyebrow}</EyebrowPill>
                         <Heading as='h2' variant='h2' balance className='mt-5'>
                             {approach.title}
                         </Heading>
@@ -68,7 +65,7 @@ export async function AboutApproachSection() {
                                 key={item.title}
                                 delay={stagger(index)}
                                 className='group relative flex gap-4 border-line bg-surface p-6 transition-colors duration-300 not-last:border-b hover:bg-navy sm:odd:border-r sm:nth-last-[-n+2]:border-b-0'>
-                                <span className='flex size-11 shrink-0 items-center justify-center rounded-[8px] bg-coral-soft transition-colors duration-300 group-hover:bg-white'>
+                                <span className='flex size-11 shrink-0 items-center justify-center rounded-[8px] bg-navy-soft transition-colors duration-300 group-hover:bg-white'>
                                     <IconImage src={item.icon.src} size={24} className='size-6' />
                                 </span>
                                 <div>

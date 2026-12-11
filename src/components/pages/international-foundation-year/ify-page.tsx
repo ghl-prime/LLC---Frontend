@@ -1,10 +1,11 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
-import { ArrowRight, Check, ChevronRight, GraduationCap, Phone } from 'lucide-react';
+import { ArrowRight, Check, ChevronRight, Phone } from 'lucide-react';
 
 import { Container } from '@/components/layout/container';
 import { CountUp, Reveal, stagger } from '@/components/motion';
+import { EyebrowPill, LlcCrest } from '@/components/shared/typography';
 import {
     ifyAlumni as alumniFallback,
     ifyBenefits as benefitsFallback,
@@ -23,8 +24,6 @@ import { cn } from '@/lib/utils';
 import { UniversityFinder } from './university-finder';
 
 const SLUG = 'international-foundation-year';
-const pill =
-    'inline-flex w-fit items-center gap-2 rounded-[5px] bg-coral-soft px-3 py-1.5 text-sm font-semibold text-coral';
 const h2 = 'mt-5 font-poppins text-[30px] leading-[1.15] font-semibold text-balance text-navy sm:text-[40px]';
 const lead = 'mt-4 text-lg leading-relaxed text-pretty text-ink-muted';
 const primaryBtn =
@@ -74,10 +73,7 @@ export async function IfyHero() {
                 <div className='mt-10 grid items-center gap-12 lg:mt-14 lg:grid-cols-12 lg:gap-10'>
                     <div className='lg:col-span-7'>
                         <Reveal>
-                            <p className='inline-flex w-fit items-center gap-2 rounded-[5px] border border-white/20 bg-white/10 px-3 py-1.5 text-sm font-semibold backdrop-blur-sm'>
-                                <GraduationCap className='size-4 text-coral' aria-hidden='true' />
-                                {hero.eyebrow}
-                            </p>
+                            <EyebrowPill icon={<LlcCrest />}>{hero.eyebrow}</EyebrowPill>
                         </Reveal>
                         <Reveal delay={stagger(1)}>
                             <h1 className='mt-6 max-w-[14ch] font-poppins text-[38px] leading-[1.05] font-semibold text-balance sm:text-[52px] lg:text-[64px]'>
@@ -125,7 +121,7 @@ export async function IfyOverview() {
             <Container size='wide'>
                 <div className='grid items-center gap-10 lg:grid-cols-12 lg:gap-16'>
                     <Reveal className='lg:col-span-5'>
-                        <p className={pill}>{overview.eyebrow}</p>
+                        <EyebrowPill icon={<LlcCrest />}>{overview.eyebrow}</EyebrowPill>
                         <h2 className={h2}>{overview.title}</h2>
                         <p className={lead}>{overview.paragraphs[0]}</p>
                     </Reveal>
@@ -150,11 +146,11 @@ export async function IfyOverview() {
                             key={feature.title}
                             delay={stagger(index % 3)}
                             className={cn(
-                                'group rounded-[5px] border border-line bg-surface p-7 transition-colors duration-300 hover:border-coral/30 hover:bg-coral-soft/60',
+                                'group rounded-[5px] border border-line bg-surface p-7 transition-colors duration-300 hover:bg-surface-soft',
                                 index < 3 ? 'lg:col-span-2' : 'lg:col-span-3',
                                 index === 4 && 'sm:col-span-2 lg:col-span-3'
                             )}>
-                            <span className='flex size-11 items-center justify-center rounded-[5px] bg-coral-soft transition-colors duration-300 group-hover:bg-surface'>
+                            <span className='flex size-11 items-center justify-center rounded-[5px] bg-navy-soft transition-colors duration-300 group-hover:bg-surface'>
                                 <SvgIcon src={feature.iconSrc} />
                             </span>
                             <h3 className='mt-5 font-poppins text-lg font-semibold text-navy'>{feature.title}</h3>
@@ -179,9 +175,7 @@ export async function IfyBenefits() {
             <Container size='wide' className='grid gap-12 lg:grid-cols-12 lg:gap-16'>
                 <div className='lg:col-span-4'>
                     <Reveal className='lg:sticky lg:top-[120px]'>
-                        <p className='inline-flex w-fit rounded-[5px] bg-white/10 px-3 py-1.5 text-sm font-semibold'>
-                            {benefits.eyebrow}
-                        </p>
+                        <EyebrowPill icon={<LlcCrest />}>{benefits.eyebrow}</EyebrowPill>
                         <h2 className='mt-5 font-poppins text-[34px] leading-tight font-semibold sm:text-[44px]'>
                             {benefits.title}
                         </h2>
@@ -220,7 +214,7 @@ export async function IfySubjectRoutes() {
         <section className='bg-surface-soft py-16 lg:py-24'>
             <Container size='wide'>
                 <Reveal className='max-w-3xl'>
-                    <p className={pill}>{routes.eyebrow}</p>
+                    <EyebrowPill icon={<LlcCrest />}>{routes.eyebrow}</EyebrowPill>
                     <h2 className={h2}>{routes.title}</h2>
                     <p className={lead}>{routes.description}</p>
                 </Reveal>
@@ -274,7 +268,7 @@ export async function IfyProgression() {
             <Container size='wide'>
                 <div className='grid gap-6 lg:grid-cols-2 lg:items-end lg:gap-16'>
                     <Reveal>
-                        <p className={pill}>{progression.eyebrow}</p>
+                        <EyebrowPill icon={<LlcCrest />}>{progression.eyebrow}</EyebrowPill>
                         <h2 className={h2}>{progression.title}</h2>
                     </Reveal>
                     <Reveal delay={stagger(1)}>
@@ -285,8 +279,7 @@ export async function IfyProgression() {
                     <UniversityFinder universities={progression.universities} />
                 </Reveal>
                 <p className='mt-10 rounded-[5px] bg-surface-soft px-5 py-4 text-sm leading-relaxed text-ink-muted'>
-                    <strong className='font-semibold text-navy'>{progression.disclaimer.label}</strong>
-                    {' '}
+                    <strong className='font-semibold text-navy'>{progression.disclaimer.label}</strong>{' '}
                     {progression.disclaimer.text}
                 </p>
             </Container>
@@ -301,7 +294,7 @@ export async function IfyRequirements() {
         <section className='bg-surface-soft py-16 lg:py-24'>
             <Container size='wide'>
                 <Reveal className='max-w-2xl'>
-                    <p className={pill}>{req.eyebrow}</p>
+                    <EyebrowPill icon={<LlcCrest />}>{req.eyebrow}</EyebrowPill>
                     <h2 className={h2}>{req.title}</h2>
                     <p className={lead}>{req.description}</p>
                 </Reveal>
@@ -339,10 +332,12 @@ export async function IfyRequirements() {
 export async function IfyJourney() {
     const journey = await getPageSection(SLUG, 'ifyJourney', journeyFallback);
     return (
-        <section className='bg-surface py-16 lg:py-24'>
+        <section className='bg-surface-soft py-16 lg:py-24'>
             <Container size='wide'>
                 <Reveal className='mx-auto max-w-2xl text-center'>
-                    <p className={`${pill} mx-auto`}>{journey.eyebrow}</p>
+                    <EyebrowPill className='mx-auto' icon={<LlcCrest />}>
+                        {journey.eyebrow}
+                    </EyebrowPill>
                     <h2 className={h2}>{journey.title}</h2>
                     <p className={lead}>{journey.description}</p>
                 </Reveal>
@@ -376,31 +371,17 @@ export async function IfyJourney() {
     );
 }
 
-/** Where you study: photo with the four facts as a navy panel; the fee stands out. */
+/** Where you study: copy and the four facts (fee stands out) on the left, a full-height photo on the right. */
 export async function IfyStudyLocation() {
     const location = await getPageSection(SLUG, 'ifyStudyLocation', locationFallback);
     return (
-        <section className='bg-surface-soft py-16 lg:py-24'>
-            <Container size='wide' className='grid gap-10 lg:grid-cols-12 lg:gap-16'>
-                <Reveal className='flex flex-col justify-center lg:col-span-5'>
-                    <p className={pill}>{location.eyebrow}</p>
+        <section className='bg-surface py-16 lg:py-24'>
+            <Container size='wide' className='grid gap-10 lg:grid-cols-12 lg:items-stretch lg:gap-16'>
+                <Reveal className='flex flex-col justify-center lg:col-span-6'>
+                    <EyebrowPill icon={<LlcCrest />}>{location.eyebrow}</EyebrowPill>
                     <h2 className={h2}>{location.title}</h2>
                     <p className={lead}>{location.description}</p>
-                </Reveal>
-                <Reveal
-                    animation='fadeIn'
-                    delay={stagger(1)}
-                    className='relative isolate overflow-hidden rounded-[5px] lg:col-span-7'>
-                    <div className='relative aspect-[16/10]'>
-                        <Image
-                            src={location.image.src}
-                            alt={location.image.alt}
-                            fill
-                            sizes='(min-width: 1024px) 700px, 100vw'
-                            className='object-cover'
-                        />
-                    </div>
-                    <dl className='grid grid-cols-2 gap-px bg-white/15 sm:grid-cols-4'>
+                    <dl className='mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-[5px] bg-white/15'>
                         {location.facts.map((fact) => (
                             <div key={fact.label} className={cn('bg-navy p-5 text-white', fact.note && 'bg-coral')}>
                                 <SvgIcon src={fact.iconSrc} className='size-5' />
@@ -410,6 +391,18 @@ export async function IfyStudyLocation() {
                             </div>
                         ))}
                     </dl>
+                </Reveal>
+                <Reveal
+                    animation='fadeIn'
+                    delay={stagger(1)}
+                    className='relative aspect-[16/11] overflow-hidden rounded-[5px] lg:col-span-6 lg:aspect-auto lg:min-h-full'>
+                    <Image
+                        src='/images/home/why-stage-3.webp'
+                        alt='Students studying together in a library'
+                        fill
+                        sizes='(min-width: 1024px) 640px, 100vw'
+                        className='object-cover'
+                    />
                 </Reveal>
             </Container>
         </section>
@@ -423,10 +416,16 @@ export async function IfyAlumni() {
         getPageSection(SLUG, 'ifyHero', heroFallback)
     ]);
     return (
-        <section className='bg-surface py-16 lg:py-24'>
+        <section className='bg-surface-soft py-16 lg:py-24'>
             <Container size='wide'>
                 <Reveal className='relative isolate overflow-hidden rounded-[5px] bg-navy px-8 py-14 text-center text-white sm:px-14 lg:py-20'>
-                    <Image src={hero.image.src} alt='' fill sizes='1200px' className='-z-20 object-cover opacity-25' />
+                    <Image
+                        src='/images/stock/lecture-hall.webp'
+                        alt=''
+                        fill
+                        sizes='1200px'
+                        className='-z-20 object-cover opacity-25'
+                    />
                     <span aria-hidden='true' className='absolute inset-0 -z-10 bg-gradient-to-b from-navy/60 to-navy' />
                     <h2 className='mx-auto max-w-2xl font-poppins text-[30px] leading-tight font-semibold text-balance sm:text-[42px]'>
                         {alumni.title}

@@ -1,11 +1,11 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
-import { ArrowDown, BookOpen, ChevronRight, CircleCheck, MessageCircle, Search, Star } from 'lucide-react';
+import { ArrowDown, ChevronRight, CircleCheck, MessageCircle, Search, Star } from 'lucide-react';
 
 import { Container } from '@/components/layout/container';
 import { CountUp, Reveal, stagger } from '@/components/motion';
-import { Eyebrow, Heading, Text } from '@/components/shared/typography';
+import { EyebrowPill, Heading, LlcCrest, Text } from '@/components/shared/typography';
 import { coursesPage as coursesPageFallback, coursesExplorer as explorerFallback } from '@/content/courses';
 import { getCourseCards, getPageSection, getSiteConfig } from '@/lib/api';
 
@@ -45,10 +45,9 @@ export async function CoursesHero() {
                         </span>
                     </nav>
                     <Reveal>
-                        <Eyebrow className='mt-6 inline-flex w-fit items-center gap-2 rounded-[5px] bg-white px-3 py-1.5 text-navy'>
-                            <BookOpen className='size-4' aria-hidden='true' />
+                        <EyebrowPill className='mt-6' icon={<LlcCrest />}>
                             {copy.eyebrow}
-                        </Eyebrow>
+                        </EyebrowPill>
                     </Reveal>
                     <Reveal delay={stagger(1)}>
                         <Heading
@@ -68,7 +67,7 @@ export async function CoursesHero() {
                     <Reveal delay={stagger(3)} className='mt-8 flex flex-wrap gap-3'>
                         <a
                             href={copy.browseCta.href}
-                            className='btn-premium inline-flex h-12 items-center gap-2 rounded-control btn-primary px-6 text-sm font-semibold'>
+                            className='btn-primary inline-flex h-12 items-center gap-2 rounded-control px-6 text-sm font-semibold btn-premium'>
                             {copy.browseCta.label}
                             <ArrowDown className='size-4' aria-hidden='true' />
                         </a>
@@ -110,7 +109,7 @@ export async function CoursesHero() {
                             </label>
                             <button
                                 type='submit'
-                                className='h-12 shrink-0 rounded-[10px] btn-premium btn-primary px-5 text-sm font-semibold'>
+                                className='btn-primary h-12 shrink-0 rounded-[10px] px-5 text-sm font-semibold btn-premium'>
                                 Search
                             </button>
                         </form>

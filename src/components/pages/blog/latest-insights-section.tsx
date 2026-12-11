@@ -1,10 +1,11 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
-import { ArrowRight, ChevronRight, Clock3, Newspaper } from 'lucide-react';
+import { ArrowRight, ChevronRight, Clock3 } from 'lucide-react';
 
 import { Container } from '@/components/layout/container';
 import { Reveal, stagger } from '@/components/motion';
+import { EyebrowPill, LlcCrest } from '@/components/shared/typography';
 import { blogHero as blogHeroFallback, blogIntro as blogIntroFallback } from '@/content/blog';
 import { type BlogPage, getPageSection } from '@/lib/api';
 
@@ -50,10 +51,7 @@ export async function LatestInsightsSection({ blogPage, page = 1 }: { blogPage: 
 
                     <div className='mt-8 flex flex-col gap-5 border-b border-line pb-10 lg:mt-10 lg:flex-row lg:items-end lg:justify-between lg:gap-16 lg:pb-12'>
                         <Reveal>
-                            <p className='inline-flex w-fit items-center gap-2 rounded-[5px] bg-coral-soft px-3 py-1.5 text-sm font-semibold text-coral'>
-                                <Newspaper className='size-4' aria-hidden='true' />
-                                {intro.title}
-                            </p>
+                            <EyebrowPill icon={<LlcCrest />}>{intro.title}</EyebrowPill>
                             <h1 className='mt-5 font-poppins text-[40px] leading-[1.05] font-semibold tracking-[-0.01em] text-navy sm:text-[52px] lg:text-[60px]'>
                                 {hero.title}
                             </h1>

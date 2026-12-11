@@ -2,71 +2,64 @@ import type { ReactNode } from 'react';
 
 import Link from 'next/link';
 
-import { Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowRight, Clock, Mail, MapPin, Phone } from 'lucide-react';
 
 import { BrandLogo } from '@/components/layout/brand-logo';
 import { ChromeContainer } from '@/components/layout/chrome-container';
 import { NavLink } from '@/components/layout/nav-link';
 import { BrandGlyph, SOCIAL_LABELS, SOCIAL_ORDER, SocialIcon } from '@/components/layout/social-icon';
-import { Stars } from '@/components/pages/home/reviews-slider';
 import { Button } from '@/components/ui/button';
-import { mainNav } from '@/content/navigation';
 import { getNavigation, getSiteConfig } from '@/lib/api';
 import type { NavItem } from '@/types';
 
-/** Programme pages, taken from the header navigation so the footer never drifts from it. */
-const PROGRAMME_HREFS = ['/courses', '/medical-foundation', '/international-foundation-year', '/services'];
-const programmes = PROGRAMME_HREFS.map((href) => mainNav.find((item) => item.href === href)).filter(
-    (item): item is NavItem => Boolean(item)
-);
+const subject = (name: string) => `/courses?${new URLSearchParams({ category: name })}#directory`;
 
-/** Policy links shown in the bottom row next to the social icons. */
-const BOTTOM_HREFS = ['/cookies-policy', '/legal-disclaimer'];
+/** Footer link columns (fixed here so every real page and the main subject areas are reachable). */
+const QUICK_LINKS: ReadonlyArray<NavItem> = [
+    { label: 'Home', href: '/' },
+    { label: 'About Us', href: '/about-us' },
+    { label: 'Courses', href: '/courses' },
+    { label: 'Services', href: '/services' },
+    { label: 'Contact Us', href: '/contact' }
+];
+const PROGRAMMES: ReadonlyArray<NavItem> = [
+    { label: 'Medical Foundation', href: '/medical-foundation' },
+    { label: 'NCUK Foundation', href: '/international-foundation-year' },
+    { label: 'Foundation Year application', href: '/international-foundation-year-application' },
+    { label: 'Business & Management', href: subject('Business & Management') },
+    { label: 'Computing & Technology', href: subject('Computing & Technology') },
+    { label: 'Health & Social Care', href: subject('Health & Social Care') }
+];
+const RESOURCES: ReadonlyArray<NavItem> = [
+    { label: 'Blog', href: '/blog' },
+    { label: 'Career', href: '/career' },
+    { label: 'Student Reviews', href: '/reviews' },
+    { label: 'Gallery', href: '/gallery' }
+];
 
-const focusRing ='focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy';
+/** Policy pages get their own column instead of sitting in Site Resources. */
+const POLICY_HREFS = ['/privacy-policy', '/cookies-policy', '/legal-disclaimer'];
+
+const focusRing = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white';
 const linkClasses = `text-[15px] leading-6 transition-colors duration-150 ${focusRing}`;
 
-/** Contact row: plain icon (it names the channel), label, value. Hover changes the background only. */
-function ContactRow({
-    icon,
-    label,
-    href,
-    external,
-    children
-}: {
-    icon: ReactNode;
-    label: string;
-    href?: string;
-    external?: boolean;
-    children: ReactNode;
-}) {
-    const body = (
-        <>
-            <span className='shrink-0 text-navy'>{icon}</span>
-            <span className='flex min-w-0 flex-col'>
-                <span className='text-[13px] text-ink-muted'>{label}</span>
-                <span className='text-[15px] leading-[22px] font-medium break-words text-navy'>{children}</span>
-            </span>
-        </>
-    );
-    const row = 'flex items-center gap-3 rounded-md border border-line px-4 py-3.5';
-    if (!href) return <address className={`${row} not-italic`}>{body}</address>;
+/** Icon row in the brand column: the icon names the channel, the value carries the content. */
+function InfoRow({ icon, children }: { icon: ReactNode; children: ReactNode }) {
     return (
-        <a
-            href={href}
-            {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-            className={`${row} transition-colors duration-150 hover:bg-surface-soft ${focusRing}`}>
-            {body}
-        </a>
+        <li className='flex max-w-[34ch] gap-3 text-[15px] leading-6 text-on-dark-muted'>
+            <span className='mt-0.5 shrink-0 text-white'>{icon}</span>
+            <div className='min-w-0'>{children}</div>
+        </li>
     );
 }
+
+const inlineLink = `text-on-dark-muted transition-colors duration-150 hover:text-white ${focusRing}`;
 
 /** Agency credit link, tagged so the agency can see visits that come from this footer. */
 const DEVELOPER_NAME = 'Octopi Digital LLC';
 const DEVELOPER_URL =
     'https://www.octopi-digital.com/?utm_source=londonlanguageclub.co.uk&utm_medium=referral&utm_campaign=footer_credit';
 
-/** "Developed by Octopi Digital LLC" with the agency name linked (the rest of the text comes from site settings). */
 function DeveloperCredit({ text }: { text: string }) {
     const at = text.indexOf(DEVELOPER_NAME);
     const link = (
@@ -74,7 +67,7 @@ function DeveloperCredit({ text }: { text: string }) {
             href={DEVELOPER_URL}
             target='_blank'
             rel='noopener'
-            className={`font-medium text-navy underline-offset-4 hover:underline ${focusRing}`}>
+            className={`font-medium text-white underline-offset-4 hover:underline ${focusRing}`}>
             {DEVELOPER_NAME}
         </a>
     );
@@ -91,27 +84,17 @@ function DeveloperCredit({ text }: { text: string }) {
 function LinkColumn({ title, items }: { title: string; items: ReadonlyArray<NavItem> }) {
     return (
         <nav aria-label={title}>
-            <h2 className='text-[15px] font-semibold text-navy'>{title}</h2>
-            <ul className='mt-3 flex flex-col gap-2'>
+            <h2 className='text-[12px] font-semibold tracking-[0.14em] text-white uppercase'>{title}</h2>
+            <ul className='mt-5 flex flex-col gap-3'>
                 {items.map((item) => (
                     <li key={item.label}>
-                        {'external' in item && item.external ? (
-                            <a
-                                href={item.href}
-                                target='_blank'
-                                rel='noopener noreferrer'
-                                className={`${linkClasses} text-ink-muted hover:text-navy`}>
-                                {item.label}
-                            </a>
-                        ) : (
-                            <NavLink
-                                href={item.href}
-                                className={linkClasses}
-                                activeClassName='font-semibold text-navy'
-                                inactiveClassName='text-ink-muted hover:text-navy'>
-                                {item.label}
-                            </NavLink>
-                        )}
+                        <NavLink
+                            href={item.href}
+                            className={linkClasses}
+                            activeClassName='font-semibold text-white'
+                            inactiveClassName='text-on-dark-muted hover:text-white'>
+                            {item.label}
+                        </NavLink>
                     </li>
                 ))}
             </ul>
@@ -120,145 +103,141 @@ function LinkColumn({ title, items }: { title: string; items: ReadonlyArray<NavI
 }
 
 /**
- * Asymmetric split footer: a navy brand panel (logo, about, Google rating, hours, booking) beside a light panel with
- * contact rows, three link columns and socials, then the legal line.
+ * Footer: a white call-to-action card on top, then a brand column (logo, about, contact rows, socials) beside four
+ * link columns, closed by the legal line.
  */
 export async function Footer() {
     const [site, { footer: footerContent }] = await Promise.all([getSiteConfig(), getNavigation()]);
     const [explore, resourcesColumn] = footerContent.columns;
-    // Cookie and legal pages sit in the bottom row beside the socials, not in the Site Resources column.
-    const isBottomLink = (item: NavItem) => BOTTOM_HREFS.includes(item.href);
-    const bottomLinks = resourcesColumn?.items.filter(isBottomLink) ?? [];
-    const resources = resourcesColumn
-        ? { ...resourcesColumn, items: resourcesColumn.items.filter((item) => !isBottomLink(item)) }
-        : undefined;
+    const allResources = resourcesColumn?.items ?? [];
+    const isPolicy = (item: NavItem) => POLICY_HREFS.includes(item.href);
+    const policies = allResources.filter(isPolicy);
     const [hours, days] = site.businessHours;
-    const google = site.googleReviews;
 
     return (
-        <footer className='bg-surface-soft text-ink'>
-            <ChromeContainer className='pt-12 pb-7 lg:pt-16'>
-                <div className='grid grid-cols-1 items-stretch gap-5 lg:grid-cols-12'>
-                    {/* Brand panel */}
-                    <div className='flex flex-col justify-between gap-8 rounded-lg bg-navy p-7 text-white lg:col-span-4'>
-                        <div>
-                            <Link
-                                href='/'
-                                className='block w-fit focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white'
-                                aria-label='London Language Club - Home'>
-                                <BrandLogo variant='white' className='h-20 w-auto' sizes='160px' />
+        <footer className='bg-navy-dark text-white'>
+            <ChromeContainer className='pt-12 pb-8 lg:pt-16'>
+                {/* Call to action */}
+                <div className='flex flex-col gap-6 rounded-lg bg-surface p-7 md:flex-row md:items-center md:justify-between md:p-9'>
+                    <div className='max-w-[60ch]'>
+                        <h2 className='text-[24px] leading-tight font-semibold text-navy md:text-[28px]'>
+                            Ready to plan your studies in the UK?
+                        </h2>
+                        <p className='mt-2 text-[16px] leading-7 text-ink-muted'>
+                            Talk to an adviser about courses, foundation years and university applications.
+                        </p>
+                    </div>
+                    <div className='flex shrink-0 flex-col gap-3 sm:flex-row'>
+                        <Button asChild size='cta' variant='primary'>
+                            <Link href='/contact'>
+                                Book an appointment
+                                <ArrowRight className='size-4' aria-hidden='true' />
                             </Link>
-                            <p className='mt-5 text-[15px] leading-7 text-on-dark-muted'>
-                                {footerContent.about}{' '}
-                                <Link
-                                    href={footerContent.readMore.href}
-                                    className='font-medium text-white underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white'>
-                                    {footerContent.readMore.label.replace(/\s*→\s*$/, '')}
-                                </Link>
-                            </p>
-                            <a
-                                href={google.url}
-                                target='_blank'
-                                rel='noopener noreferrer'
-                                className='group mt-6 flex w-fit flex-wrap items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white'>
-                                <span className='flex size-6 items-center justify-center rounded-sm bg-white'>
-                                    <BrandGlyph glyph='google' className='size-4 text-navy' />
-                                </span>
-                                <span className='font-semibold tabular-nums'>{google.rating}</span>
-                                <Stars size='sm' rating={Number(google.rating)} />
-                                <span className='text-[15px] text-on-dark-muted underline-offset-4 group-hover:underline'>
-                                    {google.count}
-                                </span>
+                        </Button>
+                        <Button asChild size='cta' variant='outline'>
+                            <a href={site.whatsapp.href} target='_blank' rel='noopener noreferrer'>
+                                <BrandGlyph glyph='whatsapp' className='size-[18px]' />
+                                WhatsApp us
                             </a>
-                        </div>
+                        </Button>
+                    </div>
+                </div>
 
-                        <div className='border-t border-white/20 pt-5'>
-                            <p className='flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-[15px]'>
-                                <span className='text-on-dark-muted'>Opening hours</span>
-                                <span className='font-medium'>
-                                    {days ? `${days}, ` : ''}
-                                    {hours}
-                                </span>
-                            </p>
-                            <Button asChild size='cta' variant='primaryOnDark' className='mt-5 w-full'>
-                                <Link href='/contact'>Book an appointment</Link>
-                            </Button>
-                        </div>
+                <div className='mt-14 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10'>
+                    {/* Brand column */}
+                    <div className='lg:col-span-4'>
+                        <Link href='/' className={`block w-fit ${focusRing}`} aria-label='London Language Club - Home'>
+                            <BrandLogo variant='white' className='h-20 w-auto' sizes='160px' />
+                        </Link>
+                        <p className='mt-5 max-w-[46ch] text-[15px] leading-7 text-on-dark-muted'>
+                            {footerContent.about}{' '}
+                            <Link
+                                href={footerContent.readMore.href}
+                                className={`font-medium text-white underline underline-offset-4 ${focusRing}`}>
+                                {footerContent.readMore.label.replace(/\s*→\s*$/, '')}
+                            </Link>
+                        </p>
+                        <p className='mt-4 text-[13px] text-on-dark-muted'>{site.companyRegistration}</p>
+                        <ul
+                            className='mt-6 flex flex-wrap items-center gap-2.5'
+                            aria-label={footerContent.socialHeading}>
+                            {SOCIAL_ORDER.map((platform) => (
+                                <li key={platform}>
+                                    <a
+                                        href={site.socials[platform]}
+                                        target='_blank'
+                                        rel='noopener noreferrer'
+                                        aria-label={SOCIAL_LABELS[platform]}
+                                        className={`flex size-11 items-center justify-center rounded-full border border-white/25 text-white transition-colors duration-150 hover:bg-navy ${focusRing}`}>
+                                        <SocialIcon platform={platform} className='size-[18px]' />
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
                     </div>
 
-                    {/* Content panel */}
-                    <div className='flex flex-col gap-8 rounded-lg border border-line bg-surface p-6 md:p-7 lg:col-span-8'>
-                        <div className='grid grid-cols-1 gap-3 sm:grid-cols-2'>
-                            <ContactRow icon={<Phone className='size-5' aria-hidden='true' />} label='Call us' href={site.phone.href}>
-                                <span className='tabular-nums'>{site.phone.display}</span>
-                            </ContactRow>
-                            <ContactRow
-                                icon={<BrandGlyph glyph='whatsapp' className='size-5' />}
-                                label='WhatsApp'
-                                href={site.whatsapp.href}
-                                external>
-                                <span className='tabular-nums'>{site.whatsapp.display}</span>
-                            </ContactRow>
-                            <ContactRow
-                                icon={<Mail className='size-5' aria-hidden='true' />}
-                                label='Email us'
-                                href={`mailto:${site.email}`}>
-                                <span className='break-all'>{site.email}</span>
-                            </ContactRow>
-                            <ContactRow icon={<MapPin className='size-5' aria-hidden='true' />} label='Visit us'>
-                                {site.address}
-                            </ContactRow>
-                        </div>
-
-                        <div className='grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3'>
-                            {explore ? <LinkColumn title={explore.title} items={explore.items} /> : null}
-                            <LinkColumn title='Programmes' items={programmes} />
-                            {resources ? <LinkColumn title={resources.title} items={resources.items} /> : null}
-                        </div>
-
-                        <div className='mt-auto flex flex-col gap-4 border-t border-line pt-5 md:flex-row md:items-center md:justify-between'>
-                            <div className='flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6'>
-                                <p className='text-[15px] font-semibold text-navy'>{footerContent.socialHeading}</p>
-                                {bottomLinks.length ? (
-                                    <nav aria-label='Legal'>
-                                        <ul className='flex flex-wrap items-center gap-x-5 gap-y-2'>
-                                            {bottomLinks.map((item) => (
-                                                <li key={item.href}>
-                                                    <NavLink
-                                                        href={item.href}
-                                                        className={linkClasses}
-                                                        activeClassName='font-semibold text-navy'
-                                                        inactiveClassName='text-ink-muted hover:text-navy'>
-                                                        {item.label}
-                                                    </NavLink>
-                                                </li>
-                                            ))}
-                                        </ul>
-                                    </nav>
-                                ) : null}
-                            </div>
-                            <ul className='flex flex-wrap items-center gap-2'>
-                                {SOCIAL_ORDER.map((platform) => (
-                                    <li key={platform}>
-                                        <a
-                                            href={site.socials[platform]}
-                                            target='_blank'
-                                            rel='noopener noreferrer'
-                                            aria-label={SOCIAL_LABELS[platform]}
-                                            className={`flex size-11 items-center justify-center rounded-md border border-line text-navy transition-colors duration-150 hover:bg-navy-soft ${focusRing}`}>
-                                            <SocialIcon platform={platform} className='size-[18px]' />
-                                        </a>
-                                    </li>
-                                ))}
+                    {/* Link columns + contact */}
+                    <div className='grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-[1fr_1fr_1fr_1.5fr] lg:col-span-8 lg:pl-8'>
+                        <LinkColumn title={explore?.title ?? 'Quick Links'} items={QUICK_LINKS} />
+                        <LinkColumn title='Programmes' items={PROGRAMMES} />
+                        <LinkColumn title={resourcesColumn?.title ?? 'Site Resources'} items={RESOURCES} />
+                        <div className='col-span-2 sm:col-span-1'>
+                            <h2 className='text-[12px] font-semibold tracking-[0.14em] text-white uppercase'>
+                                Contact
+                            </h2>
+                            <ul className='mt-5 flex flex-col gap-4'>
+                                <InfoRow icon={<MapPin className='size-5' aria-hidden='true' />}>
+                                    <address className='not-italic'>{site.address}</address>
+                                </InfoRow>
+                                <li className='grid grid-cols-[20px_1fr] gap-x-3 gap-y-1 text-[15px] leading-6 tabular-nums'>
+                                    <Phone className='mt-0.5 size-5 text-white' aria-hidden='true' />
+                                    <a href={site.phone.href} className={`w-fit ${inlineLink}`}>
+                                        {site.phone.display}
+                                    </a>
+                                    <BrandGlyph glyph='whatsapp' className='mt-0.5 size-5 text-white' />
+                                    <a
+                                        href={site.whatsapp.href}
+                                        target='_blank'
+                                        rel='noopener noreferrer'
+                                        aria-label={`WhatsApp ${site.whatsapp.display}`}
+                                        className={`w-fit ${inlineLink}`}>
+                                        {site.whatsapp.display}
+                                    </a>
+                                </li>
+                                <InfoRow icon={<Mail className='size-5' aria-hidden='true' />}>
+                                    <a href={`mailto:${site.email}`} className={`break-all ${inlineLink}`}>
+                                        {site.email}
+                                    </a>
+                                </InfoRow>
+                                <InfoRow icon={<Clock className='size-5' aria-hidden='true' />}>
+                                    <p>{days}</p>
+                                    <p className='text-white'>{hours}</p>
+                                </InfoRow>
                             </ul>
                         </div>
                     </div>
                 </div>
 
-                {/* Legal line */}
-                <div className='mt-6 flex flex-col gap-3 border-t border-line pt-5 text-[13px] text-ink-muted lg:flex-row lg:items-center lg:justify-between'>
+                {/* Legal line: copyright, policies, developer credit */}
+                <div className='mt-12 flex flex-col gap-4 border-t border-white/15 pt-6 text-[13px] text-on-dark-muted lg:flex-row lg:items-center lg:justify-between'>
                     <p>{footerContent.copyright}</p>
-                    <p>{site.companyRegistration}</p>
+                    {policies.length ? (
+                        <nav aria-label='Policies'>
+                            <ul className='flex flex-wrap items-center gap-x-6 gap-y-2'>
+                                {policies.map((item) => (
+                                    <li key={item.label}>
+                                        <NavLink
+                                            href={item.href}
+                                            className={`text-[13px] transition-colors duration-150 ${focusRing}`}
+                                            activeClassName='font-semibold text-white'
+                                            inactiveClassName='text-on-dark-muted hover:text-white'>
+                                            {item.label}
+                                        </NavLink>
+                                    </li>
+                                ))}
+                            </ul>
+                        </nav>
+                    ) : null}
                     <DeveloperCredit text={site.developer} />
                 </div>
             </ChromeContainer>

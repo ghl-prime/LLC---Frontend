@@ -5,6 +5,7 @@ import { ChevronRight, Phone } from 'lucide-react';
 
 import { BrandGlyph } from '@/components/layout/social-icon';
 import { Reveal, stagger } from '@/components/motion';
+import { Button } from '@/components/ui/button';
 import type { ImageAsset } from '@/types';
 
 interface ContactHeroProps {
@@ -60,24 +61,18 @@ export function ContactHero({ title, image, lead, phone, whatsappHref, whatsappL
                     animation='fadeInUp'
                     delay={stagger(3)}
                     className='mt-9 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row'>
-                    <a
-                        href={phone.href}
-                        className='group inline-flex h-[52px] w-full items-center justify-center gap-3 rounded-[5px] bg-white pr-6 pl-2 font-medium text-navy shadow-[0_12px_32px_-12px_rgba(0,0,0,0.45)] transition-[background-color,color,box-shadow,transform] duration-300 ease-card hover:bg-coral hover:text-white hover:shadow-[0_10px_30px_-10px_rgba(255,101,117,0.7)] active:scale-[0.98] sm:w-auto'>
-                        <span className='flex size-9 items-center justify-center rounded-[4px] bg-coral text-white transition-colors duration-300 group-hover:bg-navy'>
-                            <Phone className='size-4' strokeWidth={2.2} aria-hidden='true' />
-                        </span>
-                        {phone.display}
-                    </a>
-                    <a
-                        href={whatsappHref}
-                        target='_blank'
-                        rel='noopener noreferrer'
-                        className='group inline-flex h-[52px] w-full items-center justify-center gap-3 rounded-[5px] border border-white/30 bg-white/10 pr-6 pl-2 font-medium text-white backdrop-blur-md transition-[background-color,border-color,transform] duration-300 ease-card hover:border-whatsapp hover:bg-whatsapp active:scale-[0.98] sm:w-auto'>
-                        <span className='flex size-9 items-center justify-center rounded-[4px] bg-whatsapp text-white transition-colors duration-300 group-hover:bg-navy'>
+                    <Button asChild variant='primary' size='cta' className='w-full sm:w-auto'>
+                        <a href={phone.href}>
+                            <Phone className='size-4' aria-hidden='true' />
+                            {phone.display}
+                        </a>
+                    </Button>
+                    <Button asChild variant='outlineOnDark' size='cta' className='w-full sm:w-auto'>
+                        <a href={whatsappHref} target='_blank' rel='noopener noreferrer'>
                             <BrandGlyph glyph='whatsapp' className='size-[18px]' />
-                        </span>
-                        {whatsappLabel}
-                    </a>
+                            {whatsappLabel}
+                        </a>
+                    </Button>
                 </Reveal>
             </div>
         </section>

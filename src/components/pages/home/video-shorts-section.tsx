@@ -1,11 +1,9 @@
-import Image from 'next/image';
-
 import { PlaySquare } from 'lucide-react';
 
 import { Container } from '@/components/layout/container';
 import { BrandGlyph } from '@/components/layout/social-icon';
 import { Reveal, stagger } from '@/components/motion';
-import { Eyebrow, Heading, Text } from '@/components/shared/typography';
+import { EyebrowPill, Heading, LlcCrest, Text } from '@/components/shared/typography';
 import { Button } from '@/components/ui/button';
 import {
     moreVideoShorts,
@@ -41,17 +39,7 @@ export async function VideoShortsSection() {
             <Container className='grid grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16'>
                 <div className='section-head'>
                     <Reveal>
-                        <Eyebrow className='inline-flex w-fit items-center gap-2 rounded-[5px] bg-white px-3 py-1.5 text-navy'>
-                            <Image
-                                src='/images/brand/llc-union-jack-crest.png'
-                                alt=''
-                                width={16}
-                                height={24}
-                                sizes='16px'
-                                className='h-6 w-4 rounded-xs object-cover'
-                            />
-                            {wall.eyebrow}
-                        </Eyebrow>
+                        <EyebrowPill icon={<LlcCrest />}>{wall.eyebrow}</EyebrowPill>
                     </Reveal>
                     <Reveal delay={stagger(1)}>
                         <Heading variant='h2' tone='white' className='mt-4'>

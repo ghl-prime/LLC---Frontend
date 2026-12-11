@@ -124,11 +124,11 @@ export async function AboutSection() {
                                     <RiseIn key={reason.title} delay={0.2 + index * 0.08} className='h-full'>
                                         <div
                                             className={cn(
-                                                'group flex h-full flex-col justify-between gap-8 rounded-xl p-6 transition-colors duration-300 hover:bg-coral',
+                                                'group flex h-full flex-col justify-between gap-8 rounded-xl p-6 transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-primary',
                                                 index === 0 ? 'bg-navy-soft' : 'bg-surface-soft'
                                             )}>
                                             <div className='flex items-center justify-between gap-3'>
-                                                <span className='flex size-11 items-center justify-center rounded-md bg-navy text-white'>
+                                                <span className='flex size-11 items-center justify-center rounded-md bg-navy text-white transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:bg-white group-hover:text-primary'>
                                                     <Icon className='size-5' aria-hidden='true' />
                                                 </span>
                                                 {tag ? (
@@ -138,10 +138,10 @@ export async function AboutSection() {
                                                 ) : null}
                                             </div>
                                             <div>
-                                                <h3 className='font-heading text-[20px] leading-7 font-bold text-navy transition-colors duration-300 group-hover:text-white'>
+                                                <h3 className='font-heading text-[20px] leading-7 font-bold text-navy transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-white'>
                                                     {reason.title}
                                                 </h3>
-                                                <p className='mt-1.5 text-[16px] leading-6 text-ink-muted transition-colors duration-300 group-hover:text-white'>
+                                                <p className='mt-1.5 text-[16px] leading-6 text-ink-muted transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-white'>
                                                     {reason.description}
                                                 </p>
                                             </div>

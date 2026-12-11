@@ -7,7 +7,6 @@ import {
     IfyJourney,
     IfyOverview,
     IfyProgression,
-    IfyRequirements,
     IfyStudyLocation,
     IfySubjectRoutes
 } from '@/components/pages/international-foundation-year';
@@ -36,7 +35,6 @@ export default function InternationalFoundationYearPage() {
             <IfyBenefits />
             <IfySubjectRoutes />
             <IfyProgression />
-            <IfyRequirements />
             <IfyJourney />
             <IfyStudyLocation />
             <IfyAlumni />
