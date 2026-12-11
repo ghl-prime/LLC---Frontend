@@ -7,7 +7,7 @@ import type { Faq, IconCard, ImageAsset, LinkAction, Review, Stat, VideoShort } 
  */
 
 export const homeMetadata = {
-    title: 'London Language Club — Free Expert UK University Guidance',
+    title: 'London Language Club - Free Expert UK University Guidance',
     description:
         'London Language Club: Find Your Perfect UK University Course - Free Expert Guidance. Free, personalised support to choose the right course, apply with confidence, and succeed at top UK universities.'
 } as const;
@@ -23,6 +23,8 @@ export const homeHero = {
 
 /** Text and highlight tiles over the hero video (CMS key `homeHeroContent`). */
 export const homeHeroContent = {
+    /** Split pill above the H1: `badge` is a short real fact, `label` the section label. */
+    eyebrow: { badge: 'Free', label: 'UK university admissions advice in London' },
     title: 'Find Your Perfect UK University Course',
     lead: 'Free, personalised guidance to help you choose the right course, apply with confidence and succeed at top UK universities. From course selection and document checks to interview coaching and enrolment day, our multilingual advisers support you at every step.',
     primaryCta: { label: 'Book an Appointment', href: '/contact' } satisfies LinkAction,
@@ -86,7 +88,22 @@ export const homeAbout = {
     cta: { label: 'More About Us', href: '/about-us' } satisfies LinkAction,
     secondaryCta: { label: 'Book a Free Consultation', href: '/contact' } satisfies LinkAction,
     /** Badge pinned to the team photo. */
-    badge: { title: 'Established in 2017', subtitle: 'UK university admissions' }
+    badge: { title: 'Established in 2017', subtitle: 'UK university admissions' },
+    /** Staggered photo collage (opens a lightbox). Order: tall left, short left, short right, tall right. */
+    collage: [
+        { src: '/images/home/advisors.webp', alt: 'London Language Club education advisors', position: '50% 20%' },
+        {
+            src: '/images/home/life-17.jpg',
+            alt: 'LLC students at an Arden University welcome event',
+            position: '50% 35%'
+        },
+        { src: '/images/home/life-15.jpg', alt: 'LLC students holding their new student IDs', position: '50% 30%' },
+        {
+            src: '/images/home/life-1.jpg',
+            alt: 'LLC student outside the University of Sunderland in London',
+            position: '50% 30%'
+        }
+    ] satisfies ReadonlyArray<ImageAsset & { position?: string }>
 } as const;
 
 export const homeStats: ReadonlyArray<Stat> = [
@@ -221,7 +238,7 @@ export const whyChooseBanner = {
     textBefore: 'At ',
     link: { label: 'London Language Club', href: '/about-us' } satisfies LinkAction,
     textAfter:
-        ', we support students at every stage of their UK university course journey – from choosing the right course and preparing applications to verifying documents and getting ready for interviews. Our experienced team provides personalised guidance to help each student find the university that best fits their goals, interests, and qualifications.',
+        ', we support students at every stage of their UK university course journey, from choosing the right course and preparing applications to verifying documents and getting ready for interviews. Our experienced team provides personalised guidance to help each student find the university that best fits their goals, interests, and qualifications.',
     cta: { label: 'About Us', href: '/about-us' } satisfies LinkAction,
     image: sharedImages.graduate
 } as const;
@@ -232,7 +249,33 @@ export const whyChooseSteps = {
         src: '/images/home/why-choose.webp',
         alt: 'Graduate holding a mortarboard up outside a university building'
     } satisfies ImageAsset,
-    steps: ['Choose the right course', 'Prepare your application', 'Verify your documents', 'Get ready for interviews']
+    steps: ['Choose the right course', 'Prepare your application', 'Verify your documents', 'Get ready for interviews'],
+    /** Short tab labels and captions for the stage tabs (same order as `steps`). */
+    tabs: [
+        { label: 'Discover your course', caption: 'Goals, grades and budget' },
+        { label: 'Apply with us', caption: 'Statement and submission' },
+        { label: 'Verify documents', caption: 'Transcripts and references' },
+        { label: 'Ace the interview', caption: 'Mock practice and feedback' }
+    ],
+    /** One photo per stage (same order as `steps`). `position` is the focal point kept in frame when the photo fills its box (heads stay in view). */
+    photos: [
+        {
+            src: '/images/shared/students-collaborating.webp',
+            alt: 'Adviser in a one-to-one consultation with students',
+            position: '50% 40%'
+        },
+        {
+            src: '/images/shared/cta-feature.webp',
+            alt: 'Students preparing their university applications at a desk',
+            position: '50% 25%'
+        },
+        {
+            src: '/images/about/student-portfolio.webp',
+            alt: 'Students holding their application documents',
+            position: '50% 30%'
+        },
+        { src: '/images/home/advisors.webp', alt: 'London Language Club admissions advisers', position: '50% 15%' }
+    ] satisfies ReadonlyArray<ImageAsset & { position?: string }>
 };
 
 /**
@@ -319,7 +362,7 @@ export const latestArticles = {
 
 /** Comparison: applying alone vs with LLC (claims limited to the services listed above). */
 export const comparison = {
-    eyebrow: 'Why it matters',
+    eyebrow: 'Why apply with LLC',
     title: 'Applying Alone vs Applying With LLC',
     intro: 'The same university application, with and without an adviser beside you.',
     alone: {
@@ -347,6 +390,23 @@ export const comparison = {
     cta: { label: 'Book a free consultation', href: '/contact' },
     secondaryCta: { label: 'See our services', href: '/services' },
     image: { src: '/images/home/advisors.webp', alt: '' }
+};
+
+/** Comparison stages (layout copy, kept out of the CMS-shaped `comparison` object). */
+export const comparisonStage = {
+    alone: {
+        label: 'Every step is yours to manage',
+        tasks: [
+            'Course search',
+            'Entry requirements',
+            'Applications',
+            'Student finance',
+            'Personal statement',
+            'Deadlines',
+            'Interviews'
+        ]
+    },
+    llc: { label: 'One adviser, start to finish' }
 };
 
 export const videoShorts = {
@@ -429,7 +489,8 @@ const lifeAlts = [
 ];
 
 export const lifeAtLlc = {
-    title: 'Life at LLC',
+    eyebrow: 'Life at LLC',
+    title: "Explore LLC's Best Moments",
     description: 'Real moments, real community, real progress.',
     /** Real student photos from the live site's carousel. */
     photos: lifeAlts.map((alt, index) => ({ src: `/images/home/life-${index + 1}.jpg`, alt })) satisfies ImageAsset[]
@@ -456,7 +517,7 @@ export const testimonials = {
             name: 'Cîrciumaru Andreea',
             avatar: '/images/home/reviews/circiumaru-andreea.webp',
             date: '2026-10-03',
-            text: "I had an excellent experience with these wonderful people. Petruța is a truly special person; whenever I had questions, she was quick to respond and helped me with everything I needed ♥️. And I mustn't forget Sakina —I couldn't have done it without her help and patience . Thank you, and I highly recommend you!"
+            text: "I had an excellent experience with these wonderful people. Petruța is a truly special person; whenever I had questions, she was quick to respond and helped me with everything I needed ♥️. And I mustn't forget Sakina -I couldn't have done it without her help and patience . Thank you, and I highly recommend you!"
         },
         {
             name: 'Luis De Sousa',
@@ -474,7 +535,7 @@ export const testimonials = {
             name: 'Lela Ionela',
             avatar: '/images/home/reviews/lela-ionela.webp',
             date: '2026-09-25',
-            text: "A dream come true, thanks entirely to Petruta’s guidance—characterized by professionalism, trust, support, and flawless communication. I wouldn't miss the chance to give an outstanding recommendation. I highly recommend her services; it was a true pleasure to rely on her guidance for university enrollment! Thank you for all your support, Petruta!"
+            text: "A dream come true, thanks entirely to Petruta’s guidance-characterized by professionalism, trust, support, and flawless communication. I wouldn't miss the chance to give an outstanding recommendation. I highly recommend her services; it was a true pleasure to rely on her guidance for university enrollment! Thank you for all your support, Petruta!"
         },
         {
             name: 'Gheorghe Vilagi',

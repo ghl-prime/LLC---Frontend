@@ -61,7 +61,7 @@ export function CountUp({ value, duration = 1800, delay = 0, className }: CountU
     useIsomorphicLayoutEffect(() => {
         const parsed = parseValue(text);
         if (ref.current && parsed && !reduceMotion) ref.current.textContent = formatValue(parsed, 0);
-        // Mount only — the count itself is driven by the in-view effect below.
+        // Mount only - the count itself is driven by the in-view effect below.
     }, []);
 
     useEffect(() => {

@@ -1,7 +1,7 @@
 import type { ImageAsset } from '@/types';
 
 /**
- * NCUK International Foundation Year — application page. Copy, field labels and dropdown options are taken verbatim
+ * NCUK International Foundation Year - application page. Copy, field labels and dropdown options are taken verbatim
  * from the live page and its embedded form
  * (https://londonlanguageclub.co.uk/international-foundation-year-application/).
  */

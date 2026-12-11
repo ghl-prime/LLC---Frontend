@@ -43,7 +43,7 @@ function Poster({ short, onPlay, hidden }: { short: WallShort; onPlay: () => voi
                 aria-hidden='true'
                 className='absolute inset-0 bg-linear-to-t from-navy-dark/90 via-navy-dark/10 to-transparent'
             />
-            <span className='absolute top-1/2 left-1/2 flex size-14 -translate-x-1/2 -translate-y-1/2 scale-90 items-center justify-center rounded-full bg-white/20 text-white opacity-0 backdrop-blur-md transition-[opacity,scale,background-color] duration-300 group-hover:scale-100 group-hover:bg-coral group-hover:opacity-100 group-focus-visible:opacity-100'>
+            <span aria-hidden='true' className='absolute top-1/2 left-1/2 flex size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-navy shadow-card'>
                 <Play className='ml-0.5 size-5 fill-current' aria-hidden='true' />
             </span>
             <span className='absolute inset-x-3.5 bottom-3.5 font-poppins text-sm leading-snug font-semibold text-white'>

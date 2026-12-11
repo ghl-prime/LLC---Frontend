@@ -5,7 +5,7 @@ import { imageUnoptimized } from '@/lib/api/config';
 import { coursePath } from '@/lib/courses';
 import type { Course } from '@/types';
 
-/** Font Awesome `book-reader` — the live list bullet. */
+/** Font Awesome `book-reader` - the live list bullet. */
 function BookReaderIcon({ className }: { className?: string }) {
     return (
         <svg viewBox='0 0 512 512' fill='currentColor' aria-hidden='true' className={className}>

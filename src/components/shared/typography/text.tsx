@@ -25,11 +25,14 @@ const textVariants = cva('', {
             link: 'text-link',
             footer: 'text-footer-text',
             navy: 'text-navy',
-            coral: 'text-coral',
+            /* Kept for callers; renders crimson because coral text fails on light backgrounds (2.85:1). */
+            coral: 'text-crimson',
             white: 'text-white',
-            'white-soft': 'text-white/90',
-            'white-muted': 'text-white/85',
-            'white-faint': 'text-white/80',
+            /* Muted text on navy: one solid token instead of opacity (AGENTS.md rule 5). Old names kept for callers. */
+            'on-dark': 'text-on-dark-muted',
+            'white-soft': 'text-on-dark-muted',
+            'white-muted': 'text-on-dark-muted',
+            'white-faint': 'text-on-dark-muted',
             inherit: ''
         },
         pretty: {

@@ -324,7 +324,7 @@ export function WhyChoosePlanner({ steps, stepTimes, degrees, careers, courses, 
                             type='button'
                             onClick={() => goTo(Math.min(last, step + 1))}
                             disabled={atGoal}
-                            className='flex h-11 items-center gap-1.5 rounded-[8px] bg-coral px-[18px] text-[15px] font-semibold text-white transition-colors duration-200 enabled:hover:bg-crimson disabled:cursor-default disabled:opacity-40'>
+                            className='btn-primary flex h-11 items-center gap-1.5 rounded-[8px] px-[18px] text-[15px] font-semibold btn-premium disabled:cursor-default disabled:opacity-40'>
                             Next step
                             <ChevronRight className='size-4' aria-hidden='true' />
                         </button>

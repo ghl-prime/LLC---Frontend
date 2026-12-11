@@ -72,7 +72,7 @@ export async function CareerHero() {
                         <Reveal delay={stagger(3)} className='mt-9 flex flex-wrap gap-3'>
                             <a
                                 href={site.phone.href}
-                                className='btn-premium inline-flex h-12 items-center gap-2 rounded-[5px] bg-coral px-6 text-sm font-semibold text-white [--btn-fill:var(--color-surface)] hover:text-navy'>
+                                className='btn-primary inline-flex h-12 items-center gap-2 rounded-control px-6 text-sm font-semibold btn-premium'>
                                 <Phone className='size-4' aria-hidden='true' />
                                 Call our HR team
                             </a>
@@ -80,7 +80,7 @@ export async function CareerHero() {
                                 href={site.whatsapp.href}
                                 target='_blank'
                                 rel='noopener noreferrer'
-                                className='btn-premium inline-flex h-12 items-center gap-2 rounded-[5px] border border-white/40 bg-white/5 px-6 text-sm font-semibold text-white backdrop-blur-sm [--btn-fill:var(--color-surface)] hover:text-navy'>
+                                className='btn-outline-light inline-flex h-12 items-center gap-2 rounded-control px-6 text-sm font-semibold btn-premium'>
                                 <MessageCircle className='size-4' aria-hidden='true' />
                                 Message on WhatsApp
                             </a>
@@ -90,9 +90,7 @@ export async function CareerHero() {
                     <Reveal
                         delay={stagger(2)}
                         className='mx-auto w-full max-w-[400px] rounded-[5px] border border-white/20 bg-white/10 p-6 shadow-2xl shadow-navy-dark/40 backdrop-blur-md lg:col-span-5 lg:mr-0'>
-                        <p className='font-poppins text-lg font-semibold'>
-                            {page.hero.perksTitle}
-                        </p>
+                        <p className='font-poppins text-lg font-semibold'>{page.hero.perksTitle}</p>
                         <ul className='mt-4 grid gap-3.5'>
                             {join.perks.map((perk) => (
                                 <li key={perk} className='flex gap-3 text-[15px] leading-snug text-white/85'>

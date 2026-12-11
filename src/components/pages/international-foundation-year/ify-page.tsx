@@ -28,9 +28,9 @@ const pill =
 const h2 = 'mt-5 font-poppins text-[30px] leading-[1.15] font-semibold text-balance text-navy sm:text-[40px]';
 const lead = 'mt-4 text-lg leading-relaxed text-pretty text-ink-muted';
 const primaryBtn =
-    'btn-premium inline-flex h-12 items-center gap-2 rounded-[5px] bg-coral px-6 text-sm font-semibold text-white [--btn-fill:var(--color-surface)] hover:text-navy';
+    'btn-premium inline-flex h-12 items-center gap-2 rounded-control btn-primary px-6 text-sm font-semibold';
 const ghostBtn =
-    'btn-premium inline-flex h-12 items-center gap-2 rounded-[5px] border border-white/40 bg-white/5 px-6 text-sm font-semibold text-white backdrop-blur-sm [--btn-fill:var(--color-surface)] hover:text-navy';
+    'btn-premium btn-outline-light inline-flex h-12 items-center gap-2 rounded-control px-6 text-sm font-semibold';
 
 function SvgIcon({ src, className = 'size-5' }: { src: string; className?: string }) {
     return <Image src={src} alt='' aria-hidden='true' width={24} height={24} className={className} />;
@@ -285,7 +285,8 @@ export async function IfyProgression() {
                     <UniversityFinder universities={progression.universities} />
                 </Reveal>
                 <p className='mt-10 rounded-[5px] bg-surface-soft px-5 py-4 text-sm leading-relaxed text-ink-muted'>
-                    <strong className='font-semibold text-navy'>{progression.disclaimer.label}</strong>{' '}
+                    <strong className='font-semibold text-navy'>{progression.disclaimer.label}</strong>
+                    {' '}
                     {progression.disclaimer.text}
                 </p>
             </Container>
@@ -365,7 +366,7 @@ export async function IfyJourney() {
                 <Reveal className='mt-12 flex justify-center'>
                     <Link
                         href={journey.cta.href}
-                        className='btn-premium inline-flex h-12 items-center gap-2 rounded-[5px] bg-coral px-7 text-sm font-semibold text-white [--btn-fill:var(--color-navy)]'>
+                        className='btn-primary inline-flex h-12 items-center gap-2 rounded-control px-7 text-sm font-semibold btn-premium'>
                         {journey.cta.label}
                         <ArrowRight className='size-4' aria-hidden='true' />
                     </Link>

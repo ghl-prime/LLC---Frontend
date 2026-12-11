@@ -4,7 +4,7 @@ import type { ImageAsset, Video } from '@/types';
 export const servicesMetadata = {
     title: 'Our Services',
     description:
-        'Comprehensive London Language Club Services for UK University Admission Programmes — personalised guidance, document verification, application submission, mock interviews and test guidance.'
+        'Comprehensive London Language Club Services for UK University Admission Programmes - personalised guidance, document verification, application submission, mock interviews and test guidance.'
 } as const;
 
 export const servicesHero = {

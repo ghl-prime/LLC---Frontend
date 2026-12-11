@@ -1,4 +1,4 @@
-/** Ease-out cubic — fast start, soft landing (used by counters and progress bars so they stay in sync). */
+/** Ease-out cubic - fast start, soft landing (used by counters and progress bars so they stay in sync). */
 export const easeOutCubic = (progress: number) => 1 - Math.pow(1 - progress, 3);
 
 /**

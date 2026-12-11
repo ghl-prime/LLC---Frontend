@@ -1,40 +1,43 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { type CSSProperties, useEffect, useMemo, useRef, useState } from 'react';
 
 import Image from 'next/image';
 
-import { AnimatePresence, m } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Quote } from 'lucide-react';
+import { ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
 
-import { IconImage } from '@/components/shared/icon-image';
+import { BrandGlyph } from '@/components/layout/social-icon';
 import { cn } from '@/lib/utils';
 import type { Review } from '@/types';
 
-import { Stars, VerifiedBadge, useTimeAgo } from './reviews-slider';
+import { Stars, useTimeAgo } from './reviews-slider';
 
-const AUTOPLAY_MS = 6000;
-/** Circumference of the progress ring (r = 25.5). */
-const RING = 2 * Math.PI * 25.5;
+/** Reviews longer than this get a "Read full review" toggle (the quote is clamped to 5 lines until opened). */
+const LONG_REVIEW = 260;
+
+function initials(name: string) {
+    const parts = name.trim().split(/\s+/);
+    return ((parts[0]?.[0] ?? '') + (parts.length > 1 ? (parts.at(-1)?.[0] ?? '') : '')).toUpperCase();
+}
 
 function Avatar({ review, className }: { review: Review; className?: string }) {
     return review.avatar ? (
         <Image
             src={review.avatar}
             alt=''
-            width={56}
-            height={56}
-            sizes='56px'
+            width={44}
+            height={44}
+            sizes='44px'
             className={cn('shrink-0 rounded-full object-cover', className)}
         />
     ) : (
         <span
             aria-hidden='true'
             className={cn(
-                'flex shrink-0 items-center justify-center rounded-full bg-coral font-semibold text-white',
+                'flex shrink-0 items-center justify-center rounded-full bg-navy text-[13px] font-semibold text-white',
                 className
             )}>
-            {review.name.charAt(0).toUpperCase()}
+            {initials(review.name)}
         </span>
     );
 }
@@ -42,11 +45,11 @@ function Avatar({ review, className }: { review: Review; className?: string }) {
 function Byline({ review }: { review: Review }) {
     const timeAgo = useTimeAgo(review.date);
     return (
-        <div className='flex items-center gap-3.5'>
-            <Avatar review={review} className='size-12 ring-2 ring-white/25' />
+        <div className='flex min-w-0 items-center gap-3'>
+            <Avatar review={review} className='size-10' />
             <div className='min-w-0'>
-                <p className='truncate font-poppins text-base font-medium text-white'>{review.name}</p>
-                <p className='min-h-5 text-sm text-white/60'>
+                <p className='truncate text-[15px] font-semibold text-white'>{review.name}</p>
+                <p className='min-h-5 text-[13px] text-on-dark-muted'>
                     {timeAgo ? `Google review, ${timeAgo}` : 'Google review'}
                 </p>
             </div>
@@ -60,178 +63,205 @@ interface ReviewsSpotlightProps {
     reviewsUrl: string;
 }
 
+/** Time each review stays up while autoplay runs. */
+const AUTOPLAY_MS = 7000;
+
 /**
- * One review at a time, set large on a navy panel; the reviewers' faces underneath act as the navigation.
- * Auto-advances (paused on hover/focus); visitors can also pick a review or use the arrows.
+ * One review at a time on a navy panel. It advances on its own: the active avatar's ring fills over AUTOPLAY_MS and,
+ * when it completes, the next review slides in from the direction of travel. Autoplay (and the ring) pauses on hover,
+ * keyboard focus, an expanded review, or when the panel is off screen; reduced-motion visitors get no autoplay.
  */
 export function ReviewsSpotlight({ reviews: allReviews, readMoreLabel, reviewsUrl }: ReviewsSpotlightProps) {
-    const [index, setIndex] = useState(0);
     // Fuller stories first so the spotlight opens on a review that says something; one-liners follow.
     const reviews = useMemo(
         () => [...allReviews].sort((a, b) => Number(b.text.length >= 120) - Number(a.text.length >= 120)),
         [allReviews]
     );
-    const [paused, setPaused] = useState(false);
-    const ringRef = useRef<SVGCircleElement>(null);
-    const clock = useRef({ index: -1, elapsed: 0 });
+    const rootRef = useRef<HTMLDivElement>(null);
+    const [index, setIndex] = useState(0);
+    const [direction, setDirection] = useState<1 | -1>(1);
+    const [expanded, setExpanded] = useState(false);
+    const [hovered, setHovered] = useState(false);
+    const [focused, setFocused] = useState(false);
+    const [onScreen, setOnScreen] = useState(false);
+    const [reducedMotion, setReducedMotion] = useState(true);
 
-    // Autoplay clock (rAF): fills the active avatar's ring, advances when full, freezes while paused.
     useEffect(() => {
-        if (clock.current.index !== index) clock.current = { index, elapsed: 0 };
-        const ring = ringRef.current;
-        const paint = (value: number) => ring?.setAttribute('stroke-dashoffset', String(RING * (1 - value)));
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            paint(1);
-            return;
-        }
-        paint(clock.current.elapsed / AUTOPLAY_MS);
-        if (paused || reviews.length < 2) return;
-        let frame = 0;
-        let last = performance.now();
-        const tick = (now: number) => {
-            clock.current.elapsed += now - last;
-            last = now;
-            const value = Math.min(1, clock.current.elapsed / AUTOPLAY_MS);
-            paint(value);
-            if (value >= 1) {
-                setIndex((current) => (current + 1) % reviews.length);
-                return;
-            }
-            frame = requestAnimationFrame(tick);
+        const query = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const sync = () => setReducedMotion(query.matches);
+        sync();
+        query.addEventListener('change', sync);
+        const root = rootRef.current;
+        const observer = new IntersectionObserver(([entry]) => setOnScreen(entry.isIntersecting), { threshold: 0.3 });
+        if (root) observer.observe(root);
+        return () => {
+            query.removeEventListener('change', sync);
+            observer.disconnect();
         };
-        frame = requestAnimationFrame(tick);
-        return () => cancelAnimationFrame(frame);
-    }, [paused, index, reviews.length]);
+    }, []);
+
+    const autoplay = !reducedMotion && reviews.length > 1;
+    const running = autoplay && !hovered && !focused && !expanded && onScreen;
 
     if (reviews.length === 0) return null;
     const review = reviews[index];
+    const isLong = review.text.length > LONG_REVIEW;
 
-    const go = (step: number) => setIndex((current) => (current + step + reviews.length) % reviews.length);
+    const select = (next: number, dir?: 1 | -1) => {
+        const target = (next + reviews.length) % reviews.length;
+        if (target === index) return;
+        setDirection(dir ?? (next > index ? 1 : -1));
+        setIndex(target);
+        setExpanded(false);
+    };
     const counter = (n: number) => String(n).padStart(2, '0');
     const arrow =
-        'flex size-11 items-center justify-center rounded-[5px] border border-white/25 text-white transition-colors duration-200 hover:border-white hover:bg-white hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white';
+        'flex size-11 items-center justify-center rounded-md border border-white/30 text-white transition-colors duration-150 hover:bg-navy-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white';
 
     return (
         <div
-            onMouseEnter={() => setPaused(true)}
-            onMouseLeave={() => setPaused(false)}
-            onFocus={() => setPaused(true)}
-            onBlur={() => setPaused(false)}>
-            <figure className='relative overflow-hidden rounded-[5px] bg-navy px-6 py-10 sm:px-10 lg:px-16 lg:py-14'>
-                <Quote
-                    aria-hidden='true'
-                    className='pointer-events-none absolute top-8 right-8 size-24 fill-white/[0.06] text-transparent lg:top-10 lg:right-14 lg:size-32'
-                />
-                <div className='relative flex items-center gap-3'>
-                    <div className='flex items-center'>
-                        <Stars size='lg' rating={review.rating} />
-                        <VerifiedBadge />
-                    </div>
-                    <IconImage
-                        src='/images/icons/google-g.svg'
-                        size={24}
-                        className='size-6 rounded-full bg-white p-1'
-                    />
-                </div>
-
-                <div className='relative mt-7 min-h-[150px] lg:min-h-[170px]'>
-                    <AnimatePresence mode='wait' initial={false}>
-                        <m.div
-                            key={index}
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -10 }}
-                            transition={{ duration: 0.3, ease: [0.2, 0, 0, 1] }}>
-                            <blockquote className='line-clamp-6 max-w-[860px] font-poppins text-xl leading-[1.55] font-normal text-white sm:text-2xl lg:line-clamp-5 lg:text-[28px] lg:leading-[1.5]'>
-                                {review.text}
-                            </blockquote>
-                            <a
-                                href={reviewsUrl}
-                                target='_blank'
-                                rel='noopener noreferrer'
-                                className='mt-4 inline-block text-sm font-medium text-coral underline-offset-4 hover:underline'>
-                                {readMoreLabel}
-                                <span className='sr-only'> review by {review.name} on Google</span>
-                            </a>
-                        </m.div>
-                    </AnimatePresence>
-                </div>
-
-                <figcaption className='relative mt-8 flex flex-col gap-6 border-t border-white/15 pt-6 sm:flex-row sm:items-center sm:justify-between'>
-                    <AnimatePresence mode='wait' initial={false}>
-                        <m.div
-                            key={index}
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            exit={{ opacity: 0 }}
-                            transition={{ duration: 0.25 }}>
-                            <Byline review={review} />
-                        </m.div>
-                    </AnimatePresence>
-                    <div className='flex items-center gap-4'>
-                        <span className='font-poppins text-sm text-white/60 tabular-nums' aria-live='polite'>
-                            <span className='text-white'>{counter(index + 1)}</span> / {counter(reviews.length)}
+            ref={rootRef}
+            className='flex h-full flex-col gap-5'
+            onMouseEnter={() => setHovered(true)}
+            onMouseLeave={() => setHovered(false)}
+            onFocus={() => setFocused(true)}
+            onBlur={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(false);
+            }}>
+            <figure className='relative flex flex-1 flex-col justify-between overflow-hidden rounded-xl bg-navy p-6 text-white md:p-8'>
+                <div key={index} style={{ '--review-dir': direction } as CSSProperties} className='animate-review-in'>
+                    <div className='flex flex-wrap items-center justify-between gap-3'>
+                        <span className='flex items-center gap-3'>
+                            <Stars size='sm' rating={review.rating} />
+                            <span className='flex items-center gap-1.5 text-[13px] text-on-dark-muted'>
+                                <span className='flex size-5 items-center justify-center rounded-sm bg-white'>
+                                    <BrandGlyph glyph='google' className='size-3.5 text-navy' />
+                                </span>
+                                Google review
+                            </span>
                         </span>
-                        <div className='flex gap-2'>
-                            <button type='button' aria-label='Previous review' onClick={() => go(-1)} className={arrow}>
-                                <ChevronLeft className='size-5' aria-hidden='true' />
-                            </button>
-                            <button type='button' aria-label='Next review' onClick={() => go(1)} className={arrow}>
-                                <ChevronRight className='size-5' aria-hidden='true' />
-                            </button>
-                        </div>
+                        <a
+                            href={reviewsUrl}
+                            target='_blank'
+                            rel='noopener noreferrer'
+                            className='text-[13px] font-medium text-white underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white'>
+                            {readMoreLabel}
+                            <span className='sr-only'>, review by {review.name}</span>
+                        </a>
+                    </div>
+                    <blockquote
+                        id='review-spotlight-quote'
+                        aria-live={running ? 'off' : 'polite'}
+                        className={cn(
+                            'mt-5 max-w-[66ch] text-[17px] leading-[1.6] text-white md:text-[19px]',
+                            !expanded && 'line-clamp-5'
+                        )}>
+                        {review.text}
+                    </blockquote>
+                    {isLong ? (
+                        <button
+                            type='button'
+                            aria-expanded={expanded}
+                            aria-controls='review-spotlight-quote'
+                            onClick={() => setExpanded((open) => !open)}
+                            className='mt-3 inline-flex min-h-11 items-center gap-1 text-[15px] font-semibold text-white underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white'>
+                            {expanded ? 'Show less' : 'Read full review'}
+                            <ChevronDown className={cn('size-4', expanded && 'rotate-180')} aria-hidden='true' />
+                        </button>
+                    ) : null}
+                </div>
+
+                <figcaption className='mt-7 flex flex-col gap-4 border-t border-white/20 pt-5 sm:flex-row sm:items-center sm:justify-between'>
+                    <div
+                        key={index}
+                        style={{ '--review-dir': direction } as CSSProperties}
+                        className='animate-review-in'>
+                        <Byline review={review} />
+                    </div>
+                    <div className='flex items-center gap-3'>
+                        <span className='text-[13px] text-on-dark-muted tabular-nums'>
+                            {counter(index + 1)} / {counter(reviews.length)}
+                        </span>
+                        <button
+                            type='button'
+                            aria-label='Previous review'
+                            onClick={() => select(index - 1, -1)}
+                            className={arrow}>
+                            <ChevronLeft className='size-5' aria-hidden='true' />
+                        </button>
+                        <button
+                            type='button'
+                            aria-label='Next review'
+                            onClick={() => select(index + 1, 1)}
+                            className={arrow}>
+                            <ChevronRight className='size-5' aria-hidden='true' />
+                        </button>
                     </div>
                 </figcaption>
             </figure>
 
-            <ul className='mt-5 flex [scrollbar-width:none] gap-2 overflow-x-auto p-1' aria-label='Choose a review'>
-                {reviews.map((item, i) => {
-                    const active = i === index;
-                    return (
-                        <li key={`${item.name}-${item.date}`} className='shrink-0'>
-                            <button
-                                type='button'
-                                onClick={() => setIndex(i)}
-                                aria-label={`Show review by ${item.name}`}
-                                aria-pressed={active}
-                                className={cn(
-                                    'relative block size-[54px] rounded-full p-[5px] transition-[opacity,transform] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy',
-                                    active ? '' : 'opacity-60 hover:scale-105 hover:opacity-100'
-                                )}>
-                                {active ? (
-                                    /* Ring fills over the autoplay interval; when it completes the next review shows (pauses with the slider, off for reduced motion). */
+            <div className='flex flex-col gap-3 rounded-lg border border-line bg-surface px-4 py-3 sm:flex-row sm:items-center sm:justify-between'>
+                <ul className='flex flex-wrap gap-2' aria-label='Choose a review'>
+                    {reviews.map((item, i) => {
+                        const active = i === index;
+                        return (
+                            <li key={`${item.name}-${item.date}`} className='relative'>
+                                {active && autoplay ? (
+                                    // Progress ring: fills around the active avatar; when it completes, the next review shows.
                                     <svg
-                                        viewBox='0 0 54 54'
                                         aria-hidden='true'
-                                        className='pointer-events-none absolute inset-0 size-full -rotate-90'>
+                                        viewBox='0 0 52 52'
+                                        className='pointer-events-none absolute -inset-1 size-13 -rotate-90'>
                                         <circle
-                                            cx='27'
-                                            cy='27'
-                                            r='25.5'
+                                            cx='26'
+                                            cy='26'
+                                            r='25'
                                             fill='none'
                                             strokeWidth='2'
-                                            className='stroke-coral/20'
+                                            className='stroke-line'
                                         />
                                         <circle
-                                            cx='27'
-                                            cy='27'
-                                            r='25.5'
+                                            key={index}
+                                            cx='26'
+                                            cy='26'
+                                            r='25'
                                             fill='none'
                                             strokeWidth='2'
                                             strokeLinecap='round'
-                                            ref={ringRef}
-                                            strokeDasharray={RING}
-                                            strokeDashoffset={RING}
-                                            className='stroke-coral'
+                                            pathLength={100}
+                                            strokeDasharray='100'
+                                            onAnimationEnd={() => select(index + 1, 1)}
+                                            style={{
+                                                animationDuration: `${AUTOPLAY_MS}ms`,
+                                                animationPlayState: running ? 'running' : 'paused'
+                                            }}
+                                            className='animate-review-ring stroke-navy'
                                         />
                                     </svg>
                                 ) : null}
-                                <Avatar review={item} className='size-11 text-sm' />
-                            </button>
-                        </li>
-                    );
-                })}
-            </ul>
+                                <button
+                                    type='button'
+                                    onClick={() => select(i)}
+                                    aria-label={`Show review by ${item.name}`}
+                                    aria-pressed={active}
+                                    className={cn(
+                                        'block rounded-full outline-2 outline-offset-2 transition-[outline-color,opacity] duration-300 ease-out focus-visible:outline-navy',
+                                        active
+                                            ? autoplay
+                                                ? 'outline-transparent'
+                                                : 'outline-navy'
+                                            : 'opacity-75 outline-transparent hover:opacity-100'
+                                    )}>
+                                    <Avatar review={item} className='size-11' />
+                                </button>
+                            </li>
+                        );
+                    })}
+                </ul>
+                <p className='hidden shrink-0 text-[13px] text-ink-muted sm:block'>
+                    Select a student to read their review
+                </p>
+            </div>
         </div>
     );
 }

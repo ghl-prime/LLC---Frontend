@@ -11,7 +11,7 @@ export type EntranceAnimation =
     | 'fadeInDown'
     | 'fadeInLeft'
     | 'fadeInRight'
-    /** Gentle scale-up from 96% — for compact blocks, never whole sections. */
+    /** Gentle scale-up from 96% - for compact blocks, never whole sections. */
     | 'zoomIn'
     /** Media: fade + settle from 104% to 100% (put it on the image inside an `overflow-hidden` frame). */
     | 'imageReveal';

@@ -150,12 +150,12 @@ export function CoursesMenu({ label, href, subjects, total, adviser, className }
                     open ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-2 opacity-0'
                 )}>
                 <Container size='wide'>
-                    {/* The top padding bridges the gap under the header so the pointer never "leaves" the menu. */}
-                    <div className='pointer-events-auto pt-2'>
-                        <div className='overflow-hidden rounded-[5px] border border-line bg-surface shadow-[0_24px_60px_-24px_rgba(32,50,106,0.35)]'>
+                    {/* Flush with the header's bottom edge, so there is no gap for the pointer to fall through. */}
+                    <div className='pointer-events-auto'>
+                        <div className='overflow-hidden rounded-b-[5px] border border-t-0 border-line bg-surface shadow-[0_24px_60px_-24px_rgba(32,50,106,0.35)]'>
                             <div className='grid grid-cols-[288px_minmax(0,1fr)_232px]'>
-                                {/* Subjects: the active row is white and runs into the course column. */}
-                                <ul className='grid content-start gap-0.5 bg-surface-soft py-4 pl-3'>
+                                {/* Subjects: white on solid coral (client request); the active / hovered row is solid navy (white on navy 12.17:1). */}
+                                <ul className='grid content-start gap-0.5 bg-coral p-3'>
                                     {subjects.map((item, index) => {
                                         const current = index === active;
                                         return (
@@ -166,25 +166,16 @@ export function CoursesMenu({ label, href, subjects, total, adviser, className }
                                                     onFocus={() => pick(index)}
                                                     aria-current={current ? 'true' : undefined}
                                                     className={cn(
-                                                        'flex items-center gap-3 rounded-l-[5px] py-2.5 pr-5 pl-3 text-sm transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-coral focus-visible:outline-none focus-visible:ring-inset',
-                                                        current
-                                                            ? 'bg-surface font-semibold text-navy'
-                                                            : 'text-ink hover:text-navy'
+                                                        'flex items-center gap-3 rounded-[5px] py-2.5 pr-4 pl-3 text-sm text-white transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none focus-visible:ring-inset',
+                                                        current ? 'bg-navy font-semibold' : 'hover:bg-navy'
                                                     )}>
                                                     <SubjectIcon
                                                         subject={item.name}
-                                                        className={cn(
-                                                            'size-[18px] shrink-0 transition-colors duration-150',
-                                                            current ? 'text-coral' : 'text-ink-muted'
-                                                        )}
+                                                        className={cn('size-[18px] shrink-0 text-white')}
                                                         aria-hidden='true'
                                                     />
                                                     <span className='min-w-0 flex-1 truncate'>{item.name}</span>
-                                                    <span
-                                                        className={cn(
-                                                            'text-xs font-normal tabular-nums',
-                                                            current ? 'text-coral' : 'text-ink-muted/70'
-                                                        )}>
+                                                    <span className={cn('text-xs font-normal text-white tabular-nums')}>
                                                         {item.count}
                                                     </span>
                                                 </Link>
@@ -313,7 +304,7 @@ export function CoursesMenu({ label, href, subjects, total, adviser, className }
                                     <p className='mt-1 text-[13px] leading-relaxed text-ink-muted'>{adviser.text}</p>
                                     <Link
                                         href={adviser.cta.href}
-                                        className='btn-premium mt-4 inline-flex h-10 w-full items-center justify-center rounded-[5px] bg-navy text-sm font-semibold text-white [--btn-fill:var(--color-coral)]'>
+                                        className='btn-secondary mt-4 inline-flex h-10 w-full items-center justify-center rounded-control text-sm font-semibold btn-premium'>
                                         {adviser.cta.label}
                                     </Link>
                                 </aside>

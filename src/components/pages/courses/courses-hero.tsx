@@ -68,7 +68,7 @@ export async function CoursesHero() {
                     <Reveal delay={stagger(3)} className='mt-8 flex flex-wrap gap-3'>
                         <a
                             href={copy.browseCta.href}
-                            className='btn-premium inline-flex h-12 items-center gap-2 rounded-[5px] bg-coral px-6 text-sm font-semibold text-white [--btn-fill:var(--color-surface)] hover:text-navy'>
+                            className='btn-premium inline-flex h-12 items-center gap-2 rounded-control btn-primary px-6 text-sm font-semibold'>
                             {copy.browseCta.label}
                             <ArrowDown className='size-4' aria-hidden='true' />
                         </a>
@@ -110,7 +110,7 @@ export async function CoursesHero() {
                             </label>
                             <button
                                 type='submit'
-                                className='h-12 shrink-0 rounded-[10px] bg-coral px-5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-crimson'>
+                                className='h-12 shrink-0 rounded-[10px] btn-premium btn-primary px-5 text-sm font-semibold'>
                                 Search
                             </button>
                         </form>

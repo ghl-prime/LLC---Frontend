@@ -7,8 +7,12 @@ import { cn } from '@/lib/utils';
 
 /**
  * Brand button. Variants map 1:1 to the button treatments found in the export:
- * - `primary`        coral, navy wipes in on hover (light backgrounds); see `btn-premium` in globals.css
- * - `primaryOnDark`  coral, white wipes in on hover (navy backgrounds)
+ * - `primary`        white on coral (2.85:1, client request), hover crimson on white (6.76:1); light and dark backgrounds (btn-primary)
+ * - `secondary`      white on navy (12.17:1), hover navy on white with navy border; fill rises from the bottom
+ * - `outlineNavy`    navy text + border on clear bg, hover white on navy; fill opens from the centre (light sections)
+ * - `outlineOnDark`  white text + border on dark sections, hover navy on white; same centre-out fill
+ * - `primaryOnDark` navy on white (12.17:1), hover navy-soft; navy / navy-dark backgrounds
+ * Hover changes the background only (AGENTS.md rule 4). One radius for every size: rounded-control.
  * - `outline`        white with hairline border (secondary actions, e.g. "Call …")
  * - `soft`           soft-surface chip button ("Write a review")
  * - `navy`           navy → navy-dark (search submit)
@@ -18,13 +22,16 @@ const buttonVariants = cva(
     {
         variants: {
             variant: {
-                primary: 'btn-premium bg-coral text-white',
-                primaryOnDark: 'btn-premium bg-coral text-white [--btn-fill:var(--color-surface)] hover:text-navy',
+                primary: 'btn-premium btn-primary',
+                secondary: 'btn-premium btn-secondary',
+                outlineNavy: 'btn-premium btn-outline-navy',
+                outlineOnDark: 'btn-premium btn-outline-light',
+                primaryOnDark:'btn-premium bg-surface text-navy hover:bg-navy-soft',
                 outline: 'border border-line bg-surface text-navy hover:bg-surface-strong',
                 soft: 'border border-line bg-surface-soft text-ink hover:bg-surface-strong',
                 navy: 'bg-navy text-white hover:bg-navy-dark',
                 ghost: 'text-ink-muted hover:bg-navy-soft hover:text-navy',
-                danger: 'bg-crimson text-white hover:bg-crimson/90',
+                danger: 'bg-crimson text-white hover:bg-crimson-dark',
                 dangerSoft: 'border border-crimson/30 bg-crimson-soft text-crimson hover:bg-crimson/15'
             },
             size: {
@@ -38,7 +45,7 @@ const buttonVariants = cva(
                 /** Dashboard controls: 36px tall, compact text. */
                 dash: 'h-9 gap-1.5 px-3.5 font-body text-sm font-medium',
                 dashIcon: 'size-9 rounded-control',
-                cta: 'h-11 gap-1.5 rounded-[5px] px-6 type-button'
+                cta: 'h-11 gap-1.5 px-6 type-button'
             }
         },
         defaultVariants: {

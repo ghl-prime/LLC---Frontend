@@ -33,7 +33,7 @@ const keywordList = (keywords: string | undefined): string[] | undefined => {
 
 /**
  * Metadata for a route from the dashboard's SEO row: absolute title, description, keywords, canonical + hreflang,
- * robots, Open Graph and Twitter. When the API has no row (or is down) `fallback` — the page's static metadata — is used.
+ * robots, Open Graph and Twitter. When the API has no row (or is down) `fallback` - the page's static metadata - is used.
  */
 export interface MetadataOptions {
     /** Image of the entity (e.g. a course photo): used when the SEO row has no OG image or only the site default. */

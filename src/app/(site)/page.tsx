@@ -5,12 +5,12 @@ import {
     ComparisonSection,
     CourseCategoriesSection,
     HeroSection,
+    HomeScrollMotion,
     KeyServicesSection,
     LatestArticlesSection,
     LifeAtLlcSection,
     PopularCoursesSection,
     StatsBanner,
-    StudentJourneySection,
     SubjectAreasSection,
     TestimonialsSection,
     VideoShortsSection,
@@ -33,6 +33,7 @@ export default async function HomePage() {
     const homeFaq = await getPageSection('home', 'homeFaq', homeFaqFallback);
     return (
         <>
+            <HomeScrollMotion />
             <HeroSection />
             <CourseCategoriesSection />
             <PopularCoursesSection />
@@ -40,7 +41,6 @@ export default async function HomePage() {
             <AboutSection />
             <KeyServicesSection />
             <SubjectAreasSection />
-            <StudentJourneySection />
             <LanguagesSection />
             <ComparisonSection />
             <WhyChooseBanner />

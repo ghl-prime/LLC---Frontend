@@ -1,4 +1,6 @@
-import { Clapperboard, PlaySquare } from 'lucide-react';
+import Image from 'next/image';
+
+import { PlaySquare } from 'lucide-react';
 
 import { Container } from '@/components/layout/container';
 import { BrandGlyph } from '@/components/layout/social-icon';
@@ -40,7 +42,14 @@ export async function VideoShortsSection() {
                 <div>
                     <Reveal>
                         <Eyebrow className='inline-flex w-fit items-center gap-2 rounded-[5px] bg-white px-3 py-1.5 text-navy'>
-                            <Clapperboard className='size-4' aria-hidden='true' />
+                            <Image
+                                src='/images/brand/llc-union-jack-crest.png'
+                                alt=''
+                                width={16}
+                                height={24}
+                                sizes='16px'
+                                className='h-6 w-4 rounded-xs object-cover'
+                            />
                             {wall.eyebrow}
                         </Eyebrow>
                     </Reveal>
@@ -55,17 +64,13 @@ export async function VideoShortsSection() {
                         </Text>
                     </Reveal>
                     <Reveal delay={stagger(3)} className='mt-8 flex flex-wrap gap-3'>
-                        <Button asChild size='cta' variant='primaryOnDark'>
+                        <Button asChild size='cta' variant='primary'>
                             <a href={site.socials.youtube} target='_blank' rel='noopener noreferrer'>
                                 <BrandGlyph glyph='youtube' className='size-4' />
                                 {wall.channelCta.label}
                             </a>
                         </Button>
-                        <Button
-                            asChild
-                            size='cta'
-                            variant='outline'
-                            className='border-white/30 bg-white/5 text-white hover:bg-white hover:text-navy'>
+                        <Button asChild size='cta' variant='outlineOnDark'>
                             <a href={site.youtubeShorts} target='_blank' rel='noopener noreferrer'>
                                 <PlaySquare className='size-4' aria-hidden='true' />
                                 {wall.shortsCta.label}

@@ -13,7 +13,7 @@ interface PageHeroProps {
     image: ImageAsset;
     /** `display` (36px) for long titles such as course names; default is the live 68px hero title. */
     titleVariant?: 'hero' | 'display';
-    /** Add a navy tint — only for photos that are not already tinted like the live banners. */
+    /** Add a navy tint - only for photos that are not already tinted like the live banners. */
     tint?: boolean;
     position?: 'center' | 'top';
     /** Live sub-pages fade the banner title up; opt-in per page. */

@@ -60,7 +60,7 @@ function openMailClient({ subject, lines }: Mailto): FormResult {
     window.location.assign(`mailto:${siteConfig.email}?subject=${encodeURIComponent(subject)}&body=${body}`);
     return {
         ok: true,
-        message: `Thank you — your email app has opened with your message ready to send to ${siteConfig.email}.`
+        message: `Thank you - your email app has opened with your message ready to send to ${siteConfig.email}.`
     };
 }
 
@@ -74,7 +74,7 @@ async function post(endpoint: string, body: BodyInit, contentType?: string, mail
         });
         const json = (await response.json().catch(() => ({}))) as ErrorBody;
         const message = typeof json.message === 'string' ? json.message : undefined;
-        if (response.ok) return { ok: true, message: message ?? 'Thank you — your message has been sent.' };
+        if (response.ok) return { ok: true, message: message ?? 'Thank you - your message has been sent.' };
         if (response.status === 429) {
             return {
                 ok: false,

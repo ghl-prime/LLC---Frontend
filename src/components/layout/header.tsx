@@ -67,7 +67,7 @@ const ADVISER = {
     image: { src: '/images/home/life-4.jpg', alt: 'LLC students together outside a partner university' }
 };
 
-/** White sticky header (92px, 68px once scrolled) with soft shadow — logo, Poppins 16/600 menu, rounded "Join With Us" CTA. */
+/** White sticky header (92px, 68px once scrolled) with soft shadow - logo, Poppins 16/600 menu, rounded "Join With Us" CTA. */
 export async function Header() {
     const [site, { mainNav, mobileExtraNav, headerCta, topBarCta }, courses] = await Promise.all([
         getSiteConfig(),
@@ -78,7 +78,7 @@ export async function Header() {
     return (
         <HeaderShell>
             <ChromeContainer className='flex h-[72px] items-center justify-between gap-6 transition-[height] duration-200 group-data-[scrolled=true]:h-[60px] lg:h-[92px] lg:group-data-[scrolled=true]:h-[68px]'>
-                <Link href='/' className='flex shrink-0 items-center' aria-label='London Language Club — Home'>
+                <Link href='/' className='flex shrink-0 items-center' aria-label='London Language Club - Home'>
                     <BrandLogo
                         className={
                             'h-[52px] transition-[height] duration-200 group-data-[scrolled=true]:h-[42px] lg:h-[62px] lg:group-data-[scrolled=true]:h-[48px]'
@@ -131,7 +131,7 @@ export async function Header() {
                 <div className='flex items-center gap-2'>
                     <Link
                         href={headerCta.href}
-                        className='btn-premium inline-flex h-[42px] items-center gap-2 rounded-[5px] bg-coral px-4 type-pill text-white'>
+                        className='btn-premium inline-flex h-[42px] items-center gap-2 rounded-control btn-primary px-4 type-pill'>
                         <UserPlus className='size-4' aria-hidden='true' />
                         {headerCta.label}
                     </Link>

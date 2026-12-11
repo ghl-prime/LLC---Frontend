@@ -1,84 +1,34 @@
-'use client';
+import type { ReactNode } from 'react';
 
-import { type ReactNode, useRef } from 'react';
+import type { EntranceAnimation, EntranceSpeed } from './entrance';
 
-import { m, useInView, useReducedMotion } from 'framer-motion';
-
-import {
-    ENTRANCE_DISTANCE,
-    ENTRANCE_DURATION,
-    ENTRANCE_VIEWPORT,
-    type EntranceAnimation,
-    type EntranceSpeed,
-    entranceKeyframes
-} from './entrance';
-
-const TAGS = {
-    div: m.div,
-    section: m.section,
-    header: m.header,
-    article: m.article,
-    figure: m.figure,
-    ul: m.ul,
-    ol: m.ol,
-    li: m.li,
-    dl: m.dl,
-    p: m.p,
-    span: m.span
-} as const;
-
-export type RevealTag = keyof typeof TAGS;
+export type RevealTag = 'div' | 'section' | 'header' | 'article' | 'figure' | 'ul' | 'ol' | 'li' | 'dl' | 'p' | 'span';
 
 export interface RevealProps {
     children?: ReactNode;
-    /** Entrance preset (default `fadeInUp`). */
+    /** Ignored: kept so existing callers compile. */
     animation?: EntranceAnimation;
-    /** Seconds before the animation starts once in view — use `stagger(index)` for groups. */
+    /** Ignored: kept so existing callers compile. */
     delay?: number;
-    /** Speed preset, or an explicit duration in seconds. */
+    /** Ignored: kept so existing callers compile. */
     duration?: EntranceSpeed | number;
-    /** Travel in px for the directional presets (default 32). */
+    /** Ignored: kept so existing callers compile. */
     distance?: number;
-    /** Element rendered (default `div`) — lets the wrapper *be* the existing element instead of adding DOM. */
+    /** Element rendered (default `div`). */
     as?: RevealTag;
     className?: string;
     id?: string;
 }
 
 /**
- * Entrance on scroll into view (once). Children stay server-rendered; before the reveal the element is only
- * `opacity: 0` (no transform), so layout never shifts. Reduced motion → shown immediately in its final state.
+ * Formerly a scroll-triggered entrance animation. AGENTS.md rule 4 bans scroll-reveal on sections, so this now
+ * renders its element statically (content is visible immediately, no layout or opacity change). The animation
+ * props are accepted and ignored; remove `Reveal` wrappers when a section is next redesigned.
  */
-export function Reveal({
-    children,
-    animation = 'fadeInUp',
-    delay = 0,
-    duration = 'normal',
-    distance = ENTRANCE_DISTANCE,
-    as = 'div',
-    className,
-    id
-}: RevealProps) {
-    const ref = useRef<HTMLElement | null>(null);
-    const inView = useInView(ref, { once: true, ...ENTRANCE_VIEWPORT });
-    const reduceMotion = useReducedMotion();
-    const seconds = typeof duration === 'number' ? duration : ENTRANCE_DURATION[duration];
-    const { target, transition } = entranceKeyframes(animation, seconds, delay, distance);
-    const Component = TAGS[as];
-
+export function Reveal({ children, as: Tag = 'div', className, id }: RevealProps) {
     return (
-        <Component
-            ref={(node: HTMLElement | null) => {
-                ref.current = node;
-            }}
-            id={id}
-            // Marks self-animating content so the site-wide ScrollAnimations layer leaves it alone.
-            data-reveal=''
-            className={className}
-            initial={{ opacity: 0 }}
-            animate={reduceMotion ? { opacity: 1 } : inView ? target : { opacity: 0 }}
-            transition={reduceMotion ? { duration: 0 } : transition}>
+        <Tag id={id} className={className}>
             {children}
-        </Component>
+        </Tag>
     );
 }

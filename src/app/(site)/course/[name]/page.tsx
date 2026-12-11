@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: CoursePageProps): Promise<Met
 
     const description =
         course.description ??
-        `${course.title} — ${course.category}. Free, expert guidance from ${site.name} to choose the right course and apply with confidence.`;
+        `${course.title} - ${course.category}. Free, expert guidance from ${site.name} to choose the right course and apply with confidence.`;
 
     // Image chain: dashboard SEO image (when it is not just the site default) -> course photo -> site default.
     const photo = course.image ?? course.heroImage;

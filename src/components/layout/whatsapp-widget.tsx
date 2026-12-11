@@ -10,7 +10,7 @@ export async function WhatsAppWidget() {
             href={site.whatsapp.href}
             target='_blank'
             rel='noopener noreferrer'
-            aria-label={`${label} — chat with us on WhatsApp`}
+            aria-label={`${label} - chat with us on WhatsApp`}
             className='group fixed right-[15px] bottom-[15px] z-30 flex items-center gap-2.5'>
             <span className='hidden rounded-lg bg-whatsapp px-4 py-0.5 type-body text-white shadow-raised sm:block'>
                 {label}

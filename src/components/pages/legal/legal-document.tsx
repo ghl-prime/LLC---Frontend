@@ -47,7 +47,7 @@ function gapFor(size: LegalDocumentContent['bodySize'], group: LegalBlockData[])
 }
 
 /**
- * Long-form legal text on a plain white page (live: a single boxed Elementor text widget — no banner). Cookies and
+ * Long-form legal text on a plain white page (live: a single boxed Elementor text widget - no banner). Cookies and
  * Disclaimer show a centred navy title above the text; the Privacy Policy starts straight with its first line.
  */
 export function LegalDocument({ content }: LegalDocumentProps) {

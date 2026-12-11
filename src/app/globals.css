@@ -2,7 +2,7 @@
 @import 'tw-animate-css';
 
 /* -------------------------------------------------------------------------- */
-/*  Design tokens — measured from the live site (londonlanguageclub.co.uk)     */
+/*  Design tokens - measured from the live site (londonlanguageclub.co.uk)     */
 /* -------------------------------------------------------------------------- */
 
 @theme inline {
@@ -19,6 +19,8 @@
     --color-navy-dark: #18275a;
     --color-coral: #ff6575;
     --color-crimson: #a82f2c;
+    /* Primary button hover (white on it: 8.50:1) */
+    --color-crimson-dark: #8f2623;
 
     /* Text */
     --color-ink: #1a1a1a;
@@ -26,6 +28,8 @@
     --color-ink-muted: #676767;
     --color-link: #046bd2;
     --color-footer-text: #d9d9d9;
+    /* Muted text on navy / navy-dark (8.62 / 10.07:1). Use instead of text-white/60-90. */
+    --color-on-dark-muted: #d9d9d9;
 
     /* Surfaces & lines */
     --color-surface: #ffffff;
@@ -36,7 +40,7 @@
     --color-line: #e5e5e5;
     --color-track: #e8e8e8;
 
-    /* Dashboard (admin) — built on the brand colours above */
+    /* Dashboard (admin) - built on the brand colours above */
     --color-dash-bg: #f6f7fa;
     --color-dash-line: #e4e7ee;
     --color-navy-soft: #e8ecf6;
@@ -51,6 +55,8 @@
     --color-star: #f6bb06;
     --color-whatsapp: #25d366;
     --color-on-whatsapp: #ffffff;
+    /* WhatsApp button background that passes with a white icon (4.14:1; brand green gives 1.98) */
+    --color-whatsapp-strong: #128c7e;
 
     /* Radii */
     --radius-sm: 4px;
@@ -67,7 +73,7 @@
     --shadow-header: 0 0 24px 0 rgb(0 0 0 / 0.11);
     --shadow-bubble: 0 0 10px 0 rgb(0 0 0 / 0.22);
 
-    /* Containers — 1300px boxed width with 20px gutters = 1260px of content */
+    /* Containers - 1300px boxed width with 20px gutters = 1260px of content */
     --container-wide: 1300px;
     --container-site: 1300px;
     --container-narrow: 960px;
@@ -85,6 +91,8 @@
     --animate-stride: stride 0.32s ease-in-out infinite;
     --animate-stride-reverse: stride 0.32s ease-in-out -0.16s infinite;
     --animate-rise-in: rise-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    --animate-review-in: review-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    --animate-review-ring: review-ring 7s linear both;
     --animate-type-settle: type-settle 2.6s cubic-bezier(0.22, 1, 0.36, 1) both;
     --animate-hero-settle: hero-settle 2.4s cubic-bezier(0.22, 1, 0.36, 1) both;
     --animate-progress-indeterminate: progress-indeterminate 1.1s ease-in-out infinite;
@@ -145,11 +153,11 @@
 }
 
 /* -------------------------------------------------------------------------- */
-/*  Typography System — every text style resolves to one of these roles        */
+/*  Typography System - every text style resolves to one of these roles        */
 /*  (sizes/weights/line-heights measured from the live site's computed styles) */
 /* -------------------------------------------------------------------------- */
 
-/* Page title / hero intro — SF Pro 36/50.4 600 */
+/* Page title / hero intro - SF Pro 36/50.4 600 */
 @utility type-display {
     font-family: var(--font-heading);
     font-weight: 600;
@@ -161,7 +169,7 @@
     }
 }
 
-/* Sub-page hero title — SF Pro 68/95.2 600 */
+/* Sub-page hero title - SF Pro 68/95.2 600 */
 @utility type-hero {
     font-family: var(--font-heading);
     font-weight: 600;
@@ -173,7 +181,7 @@
     }
 }
 
-/* Programme-page hero title — SF Pro 54/67.5 600 (Medical Foundation, NCUK, application pages) */
+/* Programme-page hero title - SF Pro 54/67.5 600 (Medical Foundation, NCUK, application pages) */
 @utility type-hero-sm {
     font-family: var(--font-heading);
     font-weight: 600;
@@ -189,7 +197,7 @@
     }
 }
 
-/* Hero subtitle — SF Pro 26/44.2 600 */
+/* Hero subtitle - SF Pro 26/44.2 600 */
 @utility type-subtitle {
     font-family: var(--font-heading);
     font-weight: 600;
@@ -201,7 +209,7 @@
     }
 }
 
-/* Big stat figure — Poppins 68/68 600 */
+/* Big stat figure - Poppins 68/68 600 */
 @utility type-h1 {
     font-family: var(--font-poppins);
     font-weight: 600;
@@ -213,7 +221,7 @@
     }
 }
 
-/* Section heading — SF Pro 34/44.2 600 */
+/* Section heading - SF Pro 34/44.2 600 */
 @utility type-h2 {
     font-family: var(--font-heading);
     font-weight: 600;
@@ -225,7 +233,7 @@
     }
 }
 
-/* Compact section heading — SF Pro 30/39 600 */
+/* Compact section heading - SF Pro 30/39 600 */
 @utility type-h2-sm {
     font-family: var(--font-heading);
     font-weight: 600;
@@ -237,7 +245,7 @@
     }
 }
 
-/* Centred band heading — Poppins 36/46.8 600 */
+/* Centred band heading - Poppins 36/46.8 600 */
 @utility type-h2-alt {
     font-family: var(--font-poppins);
     font-weight: 600;
@@ -256,7 +264,7 @@
     line-height: 32px;
 }
 
-/* Card title — SF Pro 20/24 600 */
+/* Card title - SF Pro 20/24 600 */
 @utility type-h4 {
     font-family: var(--font-heading);
     font-weight: 600;
@@ -264,7 +272,7 @@
     line-height: 26px;
 }
 
-/* Service card title — Poppins 20/26 600 */
+/* Service card title - Poppins 20/26 600 */
 @utility type-h4-alt {
     font-family: var(--font-poppins);
     font-weight: 600;
@@ -279,7 +287,7 @@
     line-height: 20px;
 }
 
-/* Eyebrow — SF Pro 20/33 500 */
+/* Eyebrow - SF Pro 20/33 500 */
 @utility type-eyebrow {
     font-family: var(--font-heading);
     font-weight: 500;
@@ -291,7 +299,7 @@
     }
 }
 
-/* Large lead — SF Pro 24/39.6 400 */
+/* Large lead - SF Pro 24/39.6 400 */
 @utility type-lead-lg {
     font-family: var(--font-body);
     font-weight: 400;
@@ -303,7 +311,7 @@
     }
 }
 
-/* Lead — SF Pro 20/33 400 */
+/* Lead - SF Pro 20/33 400 */
 @utility type-lead {
     font-family: var(--font-body);
     font-weight: 400;
@@ -315,7 +323,7 @@
     }
 }
 
-/* Body — SF Pro 16/26.4 400 */
+/* Body - SF Pro 16/26.4 400 */
 @utility type-body {
     font-family: var(--font-body);
     font-weight: 400;
@@ -323,7 +331,7 @@
     line-height: 26.4px;
 }
 
-/* Body (Poppins) — section intros under centred headings, 16/26.4 400 */
+/* Body (Poppins) - section intros under centred headings, 16/26.4 400 */
 @utility type-body-alt {
     font-family: var(--font-poppins);
     font-weight: 400;
@@ -331,7 +339,7 @@
     line-height: 26.4px;
 }
 
-/* Lead (fixed) — SF Pro 18/29.7 400 (copy on photo bands) */
+/* Lead (fixed) - SF Pro 18/29.7 400 (copy on photo bands) */
 @utility type-lead-md {
     font-family: var(--font-body);
     font-weight: 400;
@@ -339,7 +347,7 @@
     line-height: 29.7px;
 }
 
-/* Review widget text — Poppins 15/22 400 */
+/* Review widget text - Poppins 15/22 400 */
 @utility type-review {
     font-family: var(--font-poppins);
     font-weight: 400;
@@ -347,7 +355,7 @@
     line-height: 22px;
 }
 
-/* Small — SF Pro 14/23.1 400 */
+/* Small - SF Pro 14/23.1 400 */
 @utility type-small {
     font-family: var(--font-body);
     font-weight: 400;
@@ -355,7 +363,7 @@
     line-height: 23.1px;
 }
 
-/* Button — SF Pro 16 500 */
+/* Button - SF Pro 16 500 */
 @utility type-button {
     font-family: var(--font-heading);
     font-weight: 500;
@@ -363,7 +371,7 @@
     line-height: 16px;
 }
 
-/* Main navigation — Poppins 16/20 600 */
+/* Main navigation - Poppins 16/20 600 */
 @utility type-nav {
     font-family: var(--font-poppins);
     font-weight: 600;
@@ -371,7 +379,7 @@
     line-height: 20px;
 }
 
-/* Pill buttons in the chrome — Poppins 14 500 */
+/* Pill buttons in the chrome - Poppins 14 500 */
 @utility type-pill {
     font-family: var(--font-poppins);
     font-weight: 500;
@@ -379,7 +387,7 @@
     line-height: 14px;
 }
 
-/* Top bar labels — Poppins 12/19.8 400 */
+/* Top bar labels - Poppins 12/19.8 400 */
 @utility type-label {
     font-family: var(--font-poppins);
     font-weight: 400;
@@ -387,7 +395,7 @@
     line-height: 19.8px;
 }
 
-/* Footer column heading — Poppins 24/31.2 500 */
+/* Footer column heading - Poppins 24/31.2 500 */
 @utility type-footer-heading {
     font-family: var(--font-poppins);
     font-weight: 500;
@@ -549,89 +557,188 @@
 }
 
 /*
- * Premium primary button: a fill wipes in from the left on hover (navy by default; set --btn-fill to change it),
- * a light sheen sweeps across once, the button lifts 2px and its icon tilts. Pressing scales it down slightly.
- * The coral background stays put, so pair it with bg-coral and no hover:bg-* class.
+ * Primary button behaviour. Calm by design (AGENTS.md rule 4): hover changes background colour only (set by the
+ * button classes, e.g. hover:bg-crimson-dark), no lift, shadow, sheen or wipe. Focus shows a two-tone ring that is
+ * visible on both light and dark sections.
  */
 @utility btn-premium {
+    transition-property: background-color, color, border-color;
+    transition-duration: 250ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+
+    &:focus-visible {
+        outline: none;
+        box-shadow:
+            0 0 0 2px var(--color-surface),
+            0 0 0 4px var(--color-navy);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+}
+
+/*
+ * Primary CTA colours, shared by <Button variant='primary'> and every hand-built CTA link.
+ * Rest: coral (navbar active colour) with white text and icons, 2.85:1: below WCAG AA, set at the client's request.
+ * Hover: white with crimson text, icons and border, 6.76:1. Coral text on white (2.85:1) and white text on coral
+ * (2.85:1) both fail WCAG AA, so crimson, the darker coral of the brand, is the readable hover colour.
+ * Hover is a slide wipe (client request): a white panel sweeps in from the left and leaves to the right, the label
+ * colour follows at the same pace, and a trailing arrow nudges forward 3px. Reduced motion: instant colour swap.
+ * Pair with btn-premium for the focus ring.
+ */
+/* Modifier for btn-primary on light bands: the hover wipe fills solid navy (white text, 12.17:1) instead of white. */
+@utility btn-fill-navy {
+    &.btn-primary::before {
+        background-color: var(--color-navy);
+    }
+
+    &.btn-primary:hover:not(:disabled),
+    &.btn-primary:focus-visible {
+        border-color: var(--color-navy);
+        color: white;
+    }
+}
+
+@utility btn-primary {
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    box-shadow: 0 8px 20px -10px rgb(255 101 117 / 0.8);
+    border: 1px solid var(--color-coral);
+    background-color: var(--color-coral);
+    color: white;
     transition:
-        translate 300ms ease-out,
-        scale 200ms ease-out,
-        box-shadow 300ms ease-out,
-        color 300ms ease-out;
+        color 450ms cubic-bezier(0.65, 0, 0.35, 1),
+        border-color 450ms cubic-bezier(0.65, 0, 0.35, 1) !important;
 
     &::before {
         content: '';
         position: absolute;
         inset: 0;
         z-index: -1;
-        background: var(--btn-fill, var(--color-navy));
+        background-color: var(--color-surface);
         transform: scaleX(0);
-        transform-origin: left;
-        transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+        transform-origin: right center;
+        transition: transform 450ms cubic-bezier(0.65, 0, 0.35, 1);
     }
 
-    &::after {
-        content: '';
-        position: absolute;
-        inset-block: 0;
-        left: -50%;
-        width: 33%;
-        transform: skewX(-12deg);
-        background: linear-gradient(to right, transparent, rgb(255 255 255 / 0.35), transparent);
-        pointer-events: none;
+    & svg:last-child:not(:first-child) {
+        transition: transform 450ms cubic-bezier(0.65, 0, 0.35, 1);
     }
 
-    & svg:not(.animate-spin) {
-        transition: transform 300ms ease-out;
-    }
-
-    &:hover:not(:disabled) {
-        translate: 0 -2px;
-        box-shadow: 0 12px 26px -12px rgb(32 50 106 / 0.7);
-    }
-
-    &:hover:not(:disabled)::before {
-        transform: scaleX(1);
-    }
-
-    &:hover:not(:disabled)::after {
-        left: 130%;
-        transition: left 700ms ease-out;
-    }
-
-    &:hover:not(:disabled) svg:not(.animate-spin) {
-        transform: scale(1.1) rotate(-6deg);
-    }
-
-    &:active:not(:disabled) {
-        translate: 0 0;
-        scale: 0.97;
-    }
-
+    &:hover:not(:disabled),
     &:focus-visible {
-        outline: 2px solid var(--color-navy);
-        outline-offset: 2px;
+        border-color: var(--color-crimson);
+        color: var(--color-crimson);
+    }
+
+    &:hover:not(:disabled)::before,
+    &:focus-visible::before {
+        transform: scaleX(1);
+        transform-origin: left center;
+    }
+
+    &:hover:not(:disabled) svg:last-child:not(:first-child) {
+        transform: translateX(3px);
     }
 
     @media (prefers-reduced-motion: reduce) {
-        transition: none;
+        transition: none !important;
 
         &::before,
-        & svg:not(.animate-spin) {
+        & svg:last-child:not(:first-child) {
             transition: none;
         }
 
-        &::after {
-            display: none;
+        &:hover:not(:disabled) svg:last-child:not(:first-child) {
+            transform: none;
         }
+    }
+}
 
-        &:hover:not(:disabled) {
-            translate: none;
+/*
+ * Secondary CTA: white on navy (12.17:1). Hover: navy on white with a navy border (12.17:1).
+ * Animation: the white panel rises from the bottom edge and drops away upward on leave (primary wipes sideways).
+ */
+@utility btn-secondary {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border: 1px solid var(--color-navy);
+    background-color: var(--color-navy);
+    color: white;
+    transition: color 400ms cubic-bezier(0.65, 0, 0.35, 1) !important;
+
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background-color: var(--color-surface);
+        transform: scaleY(0);
+        transform-origin: center top;
+        transition: transform 400ms cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    &:hover:not(:disabled),
+    &:focus-visible {
+        color: var(--color-navy);
+    }
+
+    &:hover:not(:disabled)::before,
+    &:focus-visible::before {
+        transform: scaleY(1);
+        transform-origin: center bottom;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none !important;
+
+        &::before {
+            transition: none;
+        }
+    }
+}
+
+/*
+ * Navy outline CTA: navy text and border on a clear background (12.17:1 on white). Hover: white on navy (12.17:1).
+ * Animation: the navy fill opens from the centre outward and closes back to the centre on leave. Light sections only.
+ */
+@utility btn-outline-navy {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border: 1px solid var(--color-navy);
+    background-color: transparent;
+    color: var(--color-navy);
+    transition: color 400ms cubic-bezier(0.65, 0, 0.35, 1) !important;
+
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background-color: var(--color-navy);
+        transform: scaleX(0);
+        transform-origin: center;
+        transition: transform 400ms cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    &:hover:not(:disabled),
+    &:focus-visible {
+        color: white;
+    }
+
+    &:hover:not(:disabled)::before,
+    &:focus-visible::before {
+        transform: scaleX(1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none !important;
+
+        &::before {
+            transition: none;
         }
     }
 }
@@ -672,6 +779,49 @@
     to {
         opacity: 1;
         transform: none;
+    }
+}
+
+/* Review spotlight: the next review slides in from the side it came from (--review-dir: 1 or -1). */
+@keyframes review-in {
+    from {
+        opacity: 0;
+        transform: translateX(calc(var(--review-dir, 1) * 28px));
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Review spotlight: the active avatar's ring draws itself (pathLength 100) while the review is on screen. */
+@keyframes review-ring {
+    /* px units: unitless values are dropped by the CSS minifier. With pathLength=100, 100px is the full ring. */
+    from {
+        stroke-dashoffset: 100px;
+    }
+    to {
+        stroke-dashoffset: 0px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animate-review-in {
+        animation: none;
+    }
+}
+
+/*
+ * Rise each element in as it scrolls into view (CSS scroll-driven, no JS). Browsers without view timelines and
+ * visitors who prefer reduced motion simply see the element in place.
+ */
+@utility reveal-on-view {
+    @media (prefers-reduced-motion: no-preference) {
+        @supports (animation-timeline: view()) {
+            animation: rise-in linear both;
+            animation-timeline: view();
+            animation-range: entry 5% cover 30%;
+        }
     }
 }
 
@@ -745,5 +895,51 @@
 @media (prefers-reduced-motion: reduce) {
     .animate-type-settle {
         animation: none;
+    }
+}
+
+/*
+ * Outline CTA for dark sections (hero, navy bands): white text and a 50% white border on the photo veil
+ * (white on navy-dark 13.9:1). Hover: navy on white (12.17:1). Same centre-out fill as btn-outline-navy.
+ */
+@utility btn-outline-light {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, white 50%, transparent);
+    background-color: transparent;
+    color: white;
+    transition:
+        color 400ms cubic-bezier(0.65, 0, 0.35, 1),
+        border-color 400ms cubic-bezier(0.65, 0, 0.35, 1) !important;
+
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background-color: var(--color-surface);
+        transform: scaleX(0);
+        transform-origin: center;
+        transition: transform 400ms cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    &:hover:not(:disabled),
+    &:focus-visible {
+        border-color: white;
+        color: var(--color-navy);
+    }
+
+    &:hover:not(:disabled)::before,
+    &:focus-visible::before {
+        transform: scaleX(1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none !important;
+
+        &::before {
+            transition: none;
+        }
     }
 }

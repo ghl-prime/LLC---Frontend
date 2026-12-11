@@ -1,17 +1,16 @@
 import Image from 'next/image';
 
-import { Languages } from 'lucide-react';
-
 import { Container } from '@/components/layout/container';
 import { Reveal, stagger } from '@/components/motion';
-import { LanguageMarquee } from '@/components/shared/language-marquee';
-import { Eyebrow, Heading, Text } from '@/components/shared/typography';
+import { type LanguageFact, LanguageSelector } from '@/components/shared/language-selector';
+import { EyebrowPill, Heading, LlcCrest } from '@/components/shared/typography';
+import { homeStats as homeStatsFallback } from '@/content/home';
 import {
     languages as languagesFallback,
     languagesIntro as languagesIntroFallback,
     languagesTitle as languagesTitleFallback
 } from '@/content/languages';
-import { getPageSection } from '@/lib/api';
+import { getPageSection, getSiteConfig } from '@/lib/api';
 import type { Language } from '@/types';
 
 /** White pill: 36px round flag + SF Pro 20/600 name; hovering shows the greeting in a speech bubble. */
@@ -52,36 +51,53 @@ export async function LanguagePillsGrid({ items }: { items?: ReadonlyArray<Langu
     );
 }
 
-/** "We Speak Your Language" band (Home + Services): centred header over two full-bleed greeting marquees. */
+/**
+ * "We Speak Your Language" (Home + Services): eyebrow, title and intro over a two-column picker. Left: the 16
+ * language buttons (greeting tooltip on hover, click to select). Right: a navy adviser card for the selected language
+ * with real site facts, the three steps and booking / WhatsApp CTAs.
+ */
 export async function LanguagesSection() {
-    const [title, intro, languages] = await Promise.all([
+    const [title, intro, languages, homeStats, site] = await Promise.all([
         getPageSection('shared', 'languagesTitle', languagesTitleFallback),
         getPageSection('shared', 'languagesIntro', languagesIntroFallback),
-        getPageSection('shared', 'languages', languagesFallback)
+        getPageSection('shared', 'languages', languagesFallback),
+        getPageSection('home', 'homeStats', homeStatsFallback),
+        getSiteConfig()
     ]);
+    const stat = (pattern: RegExp) => homeStats.find((item) => pattern.test(item.label))?.value;
+    const facts = [
+        { key: 'free', value: '' },
+        { key: 'enrolled', value: stat(/enrol/i) },
+        { key: 'universities', value: stat(/universit/i) },
+        { key: 'rating', value: String(site.googleReviews.rating) }
+    ].filter((fact): fact is LanguageFact => fact.value !== undefined);
+
     return (
-        <section className='overflow-hidden bg-surface py-16 lg:py-24'>
-            <Container className='flex flex-col items-center text-center'>
-                <Reveal>
-                    <Eyebrow className='inline-flex w-fit items-center gap-2 rounded-[5px] bg-coral-soft px-3 py-1.5'>
-                        <Languages className='size-4' aria-hidden='true' />
-                        {intro.eyebrow}
-                    </Eyebrow>
-                </Reveal>
-                <Reveal delay={stagger(1)}>
-                    <Heading variant='h2' tone='ink' className='mt-4'>
-                        {title}
-                    </Heading>
-                </Reveal>
-                <Reveal delay={stagger(2)}>
-                    <Text variant='lead' className='mx-auto mt-3 max-w-[560px]'>
-                        {intro.text}
-                    </Text>
+        <section aria-labelledby='languages-title' className='bg-surface-soft py-16 lg:py-24'>
+            <Container size='wide'>
+                <div className='grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10'>
+                    <Reveal className='lg:col-span-7'>
+                        <EyebrowPill icon={<LlcCrest />}>{intro.eyebrow}</EyebrowPill>
+                        <Heading id='languages-title' variant='h2' className='mt-4 lg:text-[40px] lg:leading-[1.15]'>
+                            {title}
+                        </Heading>
+                    </Reveal>
+                    <Reveal delay={stagger(1)} className='lg:col-span-5'>
+                        <p className='max-w-[520px] text-[17px] leading-[1.7] text-ink-muted'>
+                            {intro.text.replace(/\s*Hover a greeting to see which one\.?/i, '')} Pick yours to see how
+                            it works.
+                        </p>
+                    </Reveal>
+                </div>
+                <Reveal delay={stagger(2)} className='mt-10 lg:mt-12'>
+                    <LanguageSelector
+                        languages={languages}
+                        facts={facts}
+                        contactHref='/contact'
+                        whatsappHref={site.whatsapp.href}
+                    />
                 </Reveal>
             </Container>
-            <div className='mt-10 lg:mt-14'>
-                <LanguageMarquee languages={languages} />
-            </div>
         </section>
     );
 }

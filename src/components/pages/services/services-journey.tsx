@@ -77,12 +77,12 @@ export async function ServicesHero() {
                         <Reveal delay={stagger(3)} className='mt-9 flex flex-wrap gap-3'>
                             <Link
                                 href={journey.primaryCta.href}
-                                className='btn-premium inline-flex h-12 items-center rounded-[5px] bg-coral px-6 text-sm font-semibold text-white [--btn-fill:var(--color-surface)] hover:text-navy'>
+                                className='btn-premium inline-flex h-12 items-center rounded-control btn-primary px-6 text-sm font-semibold'>
                                 {journey.primaryCta.label}
                             </Link>
                             <a
                                 href={journey.secondaryCta.href}
-                                className='btn-premium inline-flex h-12 items-center rounded-[5px] border border-white/40 bg-white/5 px-6 text-sm font-semibold text-white backdrop-blur-sm [--btn-fill:var(--color-surface)] hover:text-navy'>
+                                className='btn-premium btn-outline-light inline-flex h-12 items-center rounded-control px-6 text-sm font-semibold'>
                                 {journey.secondaryCta.label}
                             </a>
                         </Reveal>

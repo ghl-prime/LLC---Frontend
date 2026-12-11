@@ -1,14 +1,17 @@
 'use client';
 
-import { type ReactNode, useEffect, useRef, useState } from 'react';
+import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 
 import Image from 'next/image';
 import Link from 'next/link';
 
-import { m, useMotionValueEvent, useScroll, useSpring, useTransform } from 'framer-motion';
-import { ArrowUpRight, Clock, GraduationCap } from 'lucide-react';
+import useEmblaCarousel from 'embla-carousel-react';
+import { m, useReducedMotion } from 'framer-motion';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Clock3, GraduationCap } from 'lucide-react';
 
-import { cn } from '@/lib/utils';
+import { Container } from '@/components/layout/container';
+
+import { RiseIn } from './stats-bento-motion';
 
 export interface PopularCourse {
     slug: string;
@@ -21,163 +24,202 @@ export interface PopularCourse {
     image?: { src: string; alt: string };
 }
 
-/** Left/right inset that lines the first card up with the page container (max 1300px, 20px gutters). */
-const GUTTER = 'max(20px, calc((100vw - 1300px) / 2 + 20px))';
-
-/** Card tints cycle through the brand's soft surfaces so neighbouring cards differ. */
-const TINTS = ['bg-navy-soft', 'bg-coral-soft', 'bg-surface-strong', 'bg-[#eef4ea]'];
+/** Delay between automatic slides. */
+const AUTOPLAY_MS = 5000;
+const EASE = [0.22, 1, 0.36, 1] as const;
 
 function shortDuration(duration: string) {
     return duration.split(/\s+or\s+|\(/i)[0].trim();
 }
 
-function CourseCard({ course, tint, ctaLabel }: { course: PopularCourse; tint: string; ctaLabel: string }) {
+const pad = (value: number) => String(value).padStart(2, '0');
+
+/**
+ * Navy course card (white text): a tall inset photo with the subject chip, then the title, a two-line summary, level
+ * and duration chips, and a "View course" row pinned to the bottom. The whole card is one link. Hover (client request): the
+ * card turns coral (background and border), the coral image chip and arrow tile switch to navy, the arrow becomes an
+ * up-right "open" arrow, and the photo eases in.
+ */
+function CourseCard({ course, ctaLabel }: { course: PopularCourse; ctaLabel: string }) {
     return (
-        <article
-            className={cn(
-                'group relative flex h-full w-[300px] shrink-0 flex-col rounded-[5px] p-5 transition-[translate,box-shadow] duration-300 ease-out hover:-translate-y-1.5 hover:shadow-[0_30px_60px_-30px_rgba(32,50,106,0.45)] sm:w-[380px] sm:p-6',
-                tint
-            )}>
-            <p className='flex items-center gap-2 text-sm font-medium text-navy'>
-                <span className='h-3.5 w-1.5 rounded-r-full bg-coral' aria-hidden='true' />
-                {course.category}
-            </p>
-            <h3 className='mt-4 line-clamp-2 min-h-[3.5rem] font-poppins text-xl leading-7 font-semibold text-ink'>
-                <Link href={course.href} className='after:absolute after:inset-0 focus-visible:outline-none'>
-                    {course.title}
-                </Link>
-            </h3>
-            {course.description ? (
-                <p className='mt-2 line-clamp-2 text-sm leading-6 text-ink-muted'>{course.description}</p>
-            ) : null}
-            <div className='relative mt-5 aspect-[16/10] overflow-hidden rounded-[5px] bg-white'>
+        <article className='group relative flex h-full flex-col rounded-xl border border-navy bg-navy p-3 text-white transition-colors duration-300 hover:border-coral hover:bg-coral'>
+            <div className='relative aspect-4/3 overflow-hidden rounded-lg bg-navy-dark'>
                 {course.image ? (
                     <Image
                         src={course.image.src}
                         alt={course.image.alt}
                         fill
-                        sizes='380px'
-                        className='object-cover transition-transform duration-700 ease-out group-hover:scale-105'
+                        sizes='(min-width: 1024px) 420px, (min-width: 640px) 50vw, 88vw'
+                        className='object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05] motion-reduce:transition-none'
                     />
                 ) : null}
-            </div>
-            <div className='mt-5 flex flex-wrap gap-2'>
-                {course.level ? (
-                    <span className='inline-flex items-center gap-1.5 rounded-[5px] bg-white px-2.5 py-1 text-[13px] font-medium text-navy'>
-                        <GraduationCap className='size-3.5' aria-hidden='true' />
-                        {course.level}
-                    </span>
-                ) : null}
-                {course.duration ? (
-                    <span className='inline-flex items-center gap-1.5 rounded-[5px] bg-white px-2.5 py-1 text-[13px] font-medium text-navy'>
-                        <Clock className='size-3.5' aria-hidden='true' />
-                        {shortDuration(course.duration)}
-                    </span>
-                ) : null}
-            </div>
-            <span aria-hidden='true' className='min-h-5 flex-1' />
-            <span className='flex items-center justify-between border-t border-navy/10 pt-4 text-sm font-semibold text-navy'>
-                {ctaLabel}
-                <span className='flex size-9 items-center justify-center rounded-full border border-navy/20 transition-[background-color,border-color,color,rotate] duration-300 group-hover:rotate-45 group-hover:border-coral group-hover:bg-coral group-hover:text-white'>
-                    <ArrowUpRight className='size-4' aria-hidden='true' />
+                <span className='absolute top-3 left-3 max-w-[calc(100%-1.5rem)] truncate rounded-md bg-coral px-3 py-1.5 text-[13px] font-semibold text-white transition-colors duration-300 group-hover:bg-navy'>
+                    {course.category}
                 </span>
-            </span>
+            </div>
+
+            <div className='flex flex-1 flex-col px-3 pt-6 pb-3'>
+                <h3 className='line-clamp-2 min-h-[3.75rem] font-heading text-[22px] leading-[1.35] font-bold text-white'>
+                    <Link
+                        href={course.href}
+                        className='after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-navy'>
+                        {course.title}
+                    </Link>
+                </h3>
+                {course.description ? (
+                    <p className='mt-2 line-clamp-2 min-h-12 text-[15px] leading-6 text-on-dark-muted transition-colors duration-300 group-hover:text-white'>
+                        {course.description}
+                    </p>
+                ) : null}
+                <div className='mt-4 mb-6 flex flex-wrap gap-2 text-[13px] font-medium text-white'>
+                    {course.level ? (
+                        <span className='inline-flex items-center gap-1.5 rounded-md bg-white/10 px-2.5 py-1.5 transition-colors duration-300 group-hover:bg-white/20'>
+                            <GraduationCap className='size-4' aria-hidden='true' />
+                            {course.level}
+                        </span>
+                    ) : null}
+                    {course.duration ? (
+                        <span className='inline-flex items-center gap-1.5 rounded-md bg-white/10 px-2.5 py-1.5 transition-colors duration-300 group-hover:bg-white/20'>
+                            <Clock3 className='size-4' aria-hidden='true' />
+                            {shortDuration(course.duration)}
+                        </span>
+                    ) : null}
+                </div>
+                <span className='mt-auto flex items-center justify-between border-t border-white/15 pt-4 text-[16px] font-semibold'>
+                    {ctaLabel}
+                    <span className='flex size-10 items-center justify-center rounded-md bg-coral transition-colors duration-300 group-hover:bg-navy'>
+                        <ArrowRight className='size-4 group-hover:hidden' aria-hidden='true' />
+                        <ArrowUpRight className='hidden size-5 group-hover:block' aria-hidden='true' />
+                    </span>
+                </span>
+            </div>
         </article>
     );
 }
 
+const arrowClass =
+    'flex size-11 items-center justify-center rounded-md border border-line bg-surface text-navy transition-colors duration-200 hover:border-navy hover:bg-navy hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy disabled:pointer-events-none disabled:opacity-40';
+
 /**
- * Popular courses rail. From lg the section pins and vertical scroll drives the rail sideways (scrolling back
- * reverses it); the outer height is set to exactly the distance the rail needs. Below lg it is a swipe row.
+ * Popular courses carousel. Loops and auto-advances with Embla's eased scroll; pauses on hover, keyboard focus, when
+ * off screen and for reduced motion. Arrows, swipe/drag and the progress line also move it. The track rises in once as a whole.
  */
 export function PopularCoursesRail({
-    children,
+    heading,
+    cta,
     courses,
     ctaLabel
 }: {
-    /** Section header (rendered on the server), pinned together with the rail. */
-    children: ReactNode;
+    /** Eyebrow and heading (rendered on the server). */
+    heading: ReactNode;
+    /** Primary CTA shown top right, above the carousel arrows. */
+    cta: ReactNode;
     courses: ReadonlyArray<PopularCourse>;
     ctaLabel: string;
 }) {
-    const outerRef = useRef<HTMLDivElement>(null);
-    const viewportRef = useRef<HTMLDivElement>(null);
-    const trackRef = useRef<HTMLDivElement>(null);
-    const [distance, setDistance] = useState(0);
-    const [pinned, setPinned] = useState(false);
-    const [position, setPosition] = useState(0);
+    const [viewportRef, api] = useEmblaCarousel({ loop: true, align: 'start', slidesToScroll: 1, duration: 38 });
+    const rootRef = useRef<HTMLDivElement>(null);
+    const reducedMotion = useReducedMotion();
+    const [selected, setSelected] = useState(0);
+    const [paused, setPaused] = useState(false);
+    const [onScreen, setOnScreen] = useState(false);
+    const [canScroll, setCanScroll] = useState(false);
 
     useEffect(() => {
-        const query = window.matchMedia('(min-width: 1024px) and (prefers-reduced-motion: no-preference)');
-        const measure = () => {
-            const viewport = viewportRef.current;
-            const track = trackRef.current;
-            setPinned(query.matches);
-            if (viewport && track) setDistance(Math.max(0, track.scrollWidth - viewport.clientWidth));
-            // The swipe row (below lg) may have scrolled; the pinned rail is moved by transform only.
-            if (viewport && query.matches) viewport.scrollLeft = 0;
+        if (!api) return;
+        const sync = () => {
+            setSelected(api.selectedScrollSnap());
+            setCanScroll(api.canScrollNext() || api.canScrollPrev());
         };
-        measure();
-        const observer = new ResizeObserver(measure);
-        if (trackRef.current) observer.observe(trackRef.current);
-        if (viewportRef.current) observer.observe(viewportRef.current);
-        query.addEventListener('change', measure);
+        sync();
+        api.on('select', sync).on('reInit', sync);
         return () => {
-            observer.disconnect();
-            query.removeEventListener('change', measure);
+            api.off('select', sync).off('reInit', sync);
         };
+    }, [api]);
+
+    useEffect(() => {
+        const node = rootRef.current;
+        if (!node) return;
+        const observer = new IntersectionObserver(([entry]) => setOnScreen(Boolean(entry?.isIntersecting)), {
+            threshold: 0.3
+        });
+        observer.observe(node);
+        return () => observer.disconnect();
     }, []);
 
-    const { scrollYProgress } = useScroll({ target: outerRef, offset: ['start 68px', 'end end'] });
-    // Short holds at both ends so the first and last cards rest in place before/after the slide.
-    const held = useTransform(scrollYProgress, [0.06, 0.94], [0, 1], { clamp: true });
-    const smooth = useSpring(held, { stiffness: 160, damping: 30, mass: 0.4 });
-    const x = useTransform(smooth, (value) => (pinned ? -value * distance : 0));
-    useMotionValueEvent(smooth, 'change', (value) => setPosition(value));
+    useEffect(() => {
+        if (!api || paused || !onScreen || !canScroll || reducedMotion) return;
+        const id = window.setTimeout(() => api.scrollNext(), AUTOPLAY_MS);
+        return () => window.clearTimeout(id);
+    }, [api, paused, onScreen, canScroll, reducedMotion, selected]);
 
-    const current = Math.min(courses.length, Math.max(1, Math.round(position * (courses.length - 1)) + 1));
+    const prev = useCallback(() => api?.scrollPrev(), [api]);
+    const next = useCallback(() => api?.scrollNext(), [api]);
 
     return (
-        <div
-            ref={outerRef}
-            className='relative'
-            style={pinned ? { height: `calc(100vh + ${Math.round(distance * 1.15)}px)` } : undefined}>
-            <div className={cn('flex flex-col', pinned && 'sticky top-[68px] h-[calc(100vh-68px)] justify-center')}>
-                {children}
-                <div
-                    ref={viewportRef}
-                    style={{ scrollPaddingLeft: GUTTER }}
-                    className={cn(
-                        'mt-10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
-                        pinned ? 'overflow-hidden' : 'snap-x snap-mandatory overflow-x-auto'
-                    )}>
-                    <m.div
-                        ref={trackRef}
-                        // Inline padding lines the first card up with the page container (max 1300px, 20px gutters).
-                        style={{ x, paddingLeft: GUTTER, paddingRight: GUTTER }}
-                        className='relative flex w-max gap-5 pb-4'>
-                        {courses.map((course, index) => (
-                            <div key={course.slug} className='relative snap-start'>
-                                <CourseCard course={course} tint={TINTS[index % TINTS.length]} ctaLabel={ctaLabel} />
-                            </div>
-                        ))}
-                    </m.div>
-                </div>
-                <div className='mx-auto mt-6 flex w-full max-w-site items-center gap-4 px-5'>
-                    <span className='text-sm font-semibold text-navy tabular-nums'>
-                        {String(current).padStart(2, '0')}
-                    </span>
-                    <span className='relative h-[3px] flex-1 overflow-hidden rounded-full bg-line'>
-                        <m.span
-                            className='absolute inset-y-0 left-0 w-full origin-left rounded-full bg-coral'
-                            style={{ scaleX: pinned ? smooth : 1 }}
-                        />
-                    </span>
-                    <span className='text-sm text-ink-muted tabular-nums'>
-                        {String(courses.length).padStart(2, '0')}
-                    </span>
-                </div>
-            </div>
+        <div ref={rootRef}>
+            <Container size='wide' className='grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10'>
+                <RiseIn className='lg:col-span-8'>{heading}</RiseIn>
+                <RiseIn
+                    delay={0.1}
+                    className='flex flex-wrap items-center gap-4 lg:col-span-4 lg:flex-col lg:items-end'>
+                    {cta}
+                    <div className='flex items-center gap-3'>
+                        <span className='font-heading text-[15px] font-bold text-navy tabular-nums' aria-live='polite'>
+                            {pad(selected + 1)}
+                            <span className='font-medium text-ink-muted'> / {pad(courses.length)}</span>
+                        </span>
+                        <button
+                            type='button'
+                            onClick={prev}
+                            disabled={!canScroll}
+                            aria-label='Previous courses'
+                            className={arrowClass}>
+                            <ArrowLeft className='size-4' aria-hidden='true' />
+                        </button>
+                        <button
+                            type='button'
+                            onClick={next}
+                            disabled={!canScroll}
+                            aria-label='Next courses'
+                            className={arrowClass}>
+                            <ArrowRight className='size-4' aria-hidden='true' />
+                        </button>
+                    </div>
+                </RiseIn>
+            </Container>
+            <Container
+                size='wide'
+                className='mt-10 lg:mt-12'
+                role='region'
+                aria-roledescription='carousel'
+                aria-label='Popular courses'
+                onMouseEnter={() => setPaused(true)}
+                onMouseLeave={() => setPaused(false)}
+                onFocusCapture={() => setPaused(true)}
+                onBlurCapture={() => setPaused(false)}>
+                <m.div
+                    initial={reducedMotion ? false : { opacity: 0, y: 32 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    transition={{ duration: 0.7, ease: EASE }}>
+                    <div ref={viewportRef} className='-my-3 overflow-hidden py-3'>
+                        <div className='-ml-6 flex touch-pan-y'>
+                            {courses.map((course, index) => (
+                                <div
+                                    key={course.slug}
+                                    role='group'
+                                    aria-roledescription='slide'
+                                    aria-label={`${index + 1} of ${courses.length}`}
+                                    className='min-w-0 shrink-0 grow-0 basis-[88%] pl-6 sm:basis-1/2 lg:basis-1/3'>
+                                    <CourseCard course={course} ctaLabel={ctaLabel} />
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </m.div>
+            </Container>
         </div>
     );
 }

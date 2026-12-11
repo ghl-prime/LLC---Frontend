@@ -1,9 +1,11 @@
+import Image from 'next/image';
 import Link from 'next/link';
 
 import { UserPlus } from 'lucide-react';
 
 import { Container } from '@/components/layout/container';
 import { Reveal, stagger } from '@/components/motion';
+import { EyebrowPill } from '@/components/shared/typography';
 import { Button } from '@/components/ui/button';
 import { lifeAtLlc as lifeAtLlcFallback } from '@/content/home';
 import { getLifeAtLlcPhotos, getNavigation, getPageSection } from '@/lib/api';
@@ -17,18 +19,36 @@ export async function LifeAtLlcSection() {
         getLifeAtLlcPhotos(),
         getNavigation()
     ]);
+    /** The CMS title currently repeats the eyebrow ("Life at LLC"); show the real heading in that case. */
+    const title =
+        !lifeAtLlc.title || String(lifeAtLlc.title) === String(lifeAtLlcFallback.eyebrow)
+            ? lifeAtLlcFallback.title
+            : lifeAtLlc.title;
     return (
         <section className='bg-surface-alt py-16 lg:py-24'>
             <Container>
                 <Reveal className='flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-8'>
                     <div>
-                        <h2 className='font-poppins text-3xl leading-tight font-semibold text-ink lg:text-[40px]'>
-                            {lifeAtLlc.title}
+                        <EyebrowPill
+                            icon={
+                                <Image
+                                    src='/images/brand/llc-union-jack-crest.png'
+                                    alt=''
+                                    width={16}
+                                    height={24}
+                                    sizes='16px'
+                                    className='h-6 w-4 rounded-xs object-cover'
+                                />
+                            }>
+                            {lifeAtLlcFallback.eyebrow}
+                        </EyebrowPill>
+                        <h2 className='mt-4 font-poppins text-3xl leading-tight font-semibold text-ink lg:text-[40px]'>
+                            {title}
                         </h2>
                         <p className='mt-2 text-base text-ink-muted lg:text-lg'>{lifeAtLlc.description}</p>
                     </div>
                     <div className='flex shrink-0 flex-col gap-3 sm:items-end'>
-                        <Button asChild size='cta'>
+                        <Button asChild variant='primary' size='cta'>
                             <Link href={headerCta.href}>
                                 <UserPlus className='size-4' aria-hidden='true' />
                                 {headerCta.label}

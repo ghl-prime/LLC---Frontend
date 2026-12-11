@@ -45,7 +45,7 @@ export interface SiteConfig {
 export const siteConfig: SiteConfig = {
     name: 'London Language Club',
     shortName: 'LLC',
-    title: 'London Language Club — Free Expert UK University Guidance',
+    title: 'London Language Club - Free Expert UK University Guidance',
     description:
         'London Language Club (LLC) provides free, personalised guidance to help you choose the right course, apply with confidence, and succeed at top UK universities.',
     url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://londonlanguageclub.co.uk',

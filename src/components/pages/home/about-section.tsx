@@ -1,118 +1,155 @@
-import Image from 'next/image';
 import Link from 'next/link';
 
-import { ArrowRight, Award, CalendarDays, GraduationCap, type LucideIcon, SquareCheckBig, Users } from 'lucide-react';
+import { ArrowRight, CalendarCheck, CalendarDays, Languages, type LucideIcon, Route, Trophy } from 'lucide-react';
 
 import { Container } from '@/components/layout/container';
 import { CountUp } from '@/components/motion';
-import { Eyebrow, Heading, Text } from '@/components/shared/typography';
+import { EyebrowPill, Heading, LlcCrest } from '@/components/shared/typography';
 import { Button } from '@/components/ui/button';
-import { homeAbout as homeAboutFallback } from '@/content/home';
-import { getPageSection } from '@/lib/api';
+import { homeAbout as homeAboutFallback, homeStats as homeStatsFallback } from '@/content/home';
+import { getPageSection, getSiteConfig } from '@/lib/api';
+import { cn } from '@/lib/utils';
+
+import { AboutCollage } from './about-collage';
+import { GrowBar, RiseIn } from './stats-bento-motion';
 
 /** One glyph per reason, in content order (guidance, team, success, founding year). */
-const REASON_ICONS: ReadonlyArray<LucideIcon> = [SquareCheckBig, Users, Award, CalendarDays];
+const REASON_ICONS: ReadonlyArray<LucideIcon> = [Route, Languages, Trophy, CalendarDays];
 
 /**
- * Why students choose LLC. Left: the team photo with an "Established in 2017" badge, and a bordered strip of the
- * three headline percentages. Right: eyebrow, title and lead, the four reasons as divided rows, and two CTAs.
+ * About LLC as an asymmetric bento. Header: eyebrow (founding year badge) and title left, lead and two CTAs right.
+ * Body: a staggered four-photo collage with a lightbox (5 cols) beside a navy outcomes bar with count-up figures and
+ * growing bars, over four reason cards tagged with real facts (7 cols). Both columns end at the same height.
  */
 export async function AboutSection() {
-    const homeAbout = await getPageSection('home', 'homeAbout', homeAboutFallback);
+    const [homeAbout, homeStats, site] = await Promise.all([
+        getPageSection('home', 'homeAbout', homeAboutFallback),
+        getPageSection('home', 'homeStats', homeStatsFallback),
+        getSiteConfig()
+    ]);
     const reasons = [...homeAbout.cardsTop, ...homeAbout.cardsBottom];
-    const badge = homeAbout.badge ?? homeAboutFallback.badge;
     const secondaryCta = homeAbout.secondaryCta ?? homeAboutFallback.secondaryCta;
+    const collage = homeAbout.collage ?? homeAboutFallback.collage;
+    const founded = site.founded ?? 2017;
+    const enrolled = homeStats.find((stat) => /enrol/i.test(stat.label))?.value;
+    const languages = homeStats.find((stat) => /language/i.test(stat.label))?.value;
+    /** Real facts per reason card, in the same order as `reasons`. */
+    const tags = [
+        'Free guidance',
+        languages ? `${languages} languages` : undefined,
+        enrolled ? `${enrolled} enrolled` : undefined,
+        `Since ${founded}`
+    ];
 
     return (
-        <section id='about' className='bg-surface py-16 lg:py-24'>
-            <Container size='wide' className='grid items-start gap-12 lg:grid-cols-2 lg:gap-16'>
-                {/* Photo + stats */}
-                <div className='flex min-w-0 flex-col gap-5'>
-                    <div className='relative h-[380px] overflow-hidden rounded-[16px] bg-surface-strong sm:h-[460px] lg:h-[520px]'>
-                        <Image
-                            src={homeAbout.teamImage.src}
-                            alt={homeAbout.teamImage.alt}
-                            fill
-                            sizes='(min-width: 1024px) 600px, 100vw'
-                            className='object-cover object-top'
-                        />
-                        <div className='absolute bottom-5 left-5 flex items-center gap-3 rounded-[12px] bg-white px-4 py-3 shadow-[0_8px_24px_rgba(17,26,62,0.12)]'>
-                            <span className='flex size-10 items-center justify-center rounded-[10px] bg-navy text-white'>
-                                <GraduationCap className='size-5' aria-hidden='true' />
-                            </span>
-                            <span className='flex flex-col gap-0.5'>
-                                <span className='text-[15px] font-semibold text-navy'>{badge.title}</span>
-                                <span className='text-[13px] text-ink-muted'>{badge.subtitle}</span>
-                            </span>
-                        </div>
-                    </div>
-
-                    <dl className='grid grid-cols-1 divide-y divide-line rounded-[16px] border border-line bg-white sm:grid-cols-3 sm:divide-x sm:divide-y-0'>
-                        {homeAbout.progress.map((stat) => (
-                            <div key={stat.label} className='flex flex-col gap-2 px-6 py-5'>
-                                <dd className='order-1 font-poppins text-[32px] leading-none font-semibold text-navy tabular-nums'>
-                                    <CountUp value={`${stat.value}%`} />
-                                </dd>
-                                <dt className='order-2 text-sm leading-snug text-ink-muted'>{stat.label}</dt>
-                            </div>
-                        ))}
-                    </dl>
-                </div>
-
-                {/* Copy, reasons, CTAs */}
-                <div className='flex min-w-0 flex-col gap-8'>
-                    <div className='flex flex-col gap-4'>
-                        <Eyebrow className='w-fit rounded-[5px] bg-coral-soft px-3 py-1.5'>
-                            <Link
-                                href={homeAbout.eyebrowHref}
-                                className='inline-flex items-center gap-2 hover:underline'>
-                                <Users className='size-4' aria-hidden='true' />
-                                {homeAbout.eyebrow}
-                            </Link>
-                        </Eyebrow>
-                        <Heading as='h2' variant='h2' balance className='lg:text-[40px] lg:leading-[1.2]'>
+        <section id='about' aria-labelledby='about-title' className='bg-surface py-16 lg:py-24'>
+            <Container size='wide'>
+                <div className='grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10'>
+                    <RiseIn className='lg:col-span-7'>
+                        <EyebrowPill icon={<LlcCrest />} badge={`Est. ${founded}`}>
+                            {homeAbout.eyebrow}
+                        </EyebrowPill>
+                        <Heading
+                            id='about-title'
+                            as='h2'
+                            variant='h2'
+                            balance
+                            className='mt-4 lg:text-[40px] lg:leading-[1.15]'>
                             {homeAbout.title}
                         </Heading>
-                        <Text variant='lead' pretty className='text-[17px] leading-[1.7]'>
+                    </RiseIn>
+                    <RiseIn delay={0.1} className='flex flex-col items-start gap-5 lg:col-span-5'>
+                        <p className='max-w-[520px] text-[17px] leading-[1.7] text-pretty text-ink-muted'>
                             {homeAbout.lead.before}
                             <Link
                                 href={homeAbout.lead.link.href}
-                                className='font-semibold text-navy underline underline-offset-4 transition-colors duration-150 hover:text-coral'>
+                                className='font-semibold text-navy underline decoration-line underline-offset-4 transition-colors duration-150 hover:decoration-navy'>
                                 {homeAbout.lead.link.label}
                             </Link>
                             {homeAbout.lead.after}
-                        </Text>
+                        </p>
+                        <div className='flex flex-wrap gap-3'>
+                            <Button asChild variant='primary' size='cta'>
+                                <Link href={homeAbout.cta.href}>
+                                    {homeAbout.cta.label}
+                                    <ArrowRight className='size-4' aria-hidden='true' />
+                                </Link>
+                            </Button>
+                            <Button asChild variant='outlineNavy' size='cta'>
+                                <Link href={secondaryCta.href}>
+                                    <CalendarCheck className='size-4' aria-hidden='true' />
+                                    {secondaryCta.label}
+                                </Link>
+                            </Button>
+                        </div>
+                    </RiseIn>
+                </div>
+
+                <div className='mt-10 grid gap-4 lg:mt-12 lg:grid-cols-12 lg:items-stretch lg:gap-6'>
+                    <div className='flex flex-col lg:col-span-5 lg:min-h-[540px]'>
+                        <AboutCollage photos={collage} />
                     </div>
 
-                    <ul className='flex flex-col divide-y divide-line'>
-                        {reasons.map((reason, index) => {
-                            const Icon = REASON_ICONS[index % REASON_ICONS.length];
-                            return (
-                                <li key={reason.title} className='flex items-start gap-[18px] py-5 first:pt-0'>
-                                    <span className='flex size-12 shrink-0 items-center justify-center rounded-[12px] bg-surface-soft text-navy'>
-                                        <Icon className='size-[22px]' strokeWidth={1.8} aria-hidden='true' />
-                                    </span>
-                                    <span className='flex flex-col gap-1'>
-                                        <h3 className='font-poppins text-lg font-semibold text-navy'>{reason.title}</h3>
-                                        <span className='text-[15px] leading-relaxed text-ink-muted'>
-                                            {reason.description}
+                    <div className='flex flex-col gap-4 lg:col-span-7 lg:gap-5'>
+                        <RiseIn delay={0.15}>
+                            <dl className='grid gap-6 rounded-xl bg-navy p-6 text-white sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-white/15 sm:p-8'>
+                                {homeAbout.progress.map((stat, index) => (
+                                    <div
+                                        key={stat.label}
+                                        className='flex flex-col gap-3 sm:px-6 sm:first:pl-0 sm:last:pr-0'>
+                                        <dd className='order-1 font-heading text-[40px] leading-none font-bold tabular-nums'>
+                                            <CountUp value={`${stat.value}%`} delay={index * 150} />
+                                        </dd>
+                                        <dt className='order-2 min-h-10 text-[15px] leading-5 text-on-dark-muted'>
+                                            {stat.label}
+                                        </dt>
+                                        <span className='order-3'>
+                                            <GrowBar
+                                                percent={stat.value}
+                                                delay={0.3 + index * 0.15}
+                                                barClassName='bg-coral'
+                                                trackClassName='bg-white'
+                                            />
                                         </span>
-                                    </span>
-                                </li>
-                            );
-                        })}
-                    </ul>
+                                    </div>
+                                ))}
+                            </dl>
+                        </RiseIn>
 
-                    <div className='flex flex-wrap gap-3'>
-                        <Button asChild size='lg' className='h-12 rounded-[8px] px-6'>
-                            <Link href={homeAbout.cta.href}>
-                                {homeAbout.cta.label}
-                                <ArrowRight className='size-4' aria-hidden='true' />
-                            </Link>
-                        </Button>
-                        <Button asChild variant='outline' size='lg' className='h-12 rounded-[8px] px-[22px]'>
-                            <Link href={secondaryCta.href}>{secondaryCta.label}</Link>
-                        </Button>
+                        <div className='grid flex-1 gap-4 sm:grid-cols-2 lg:gap-5'>
+                            {reasons.map((reason, index) => {
+                                const Icon = REASON_ICONS[index % REASON_ICONS.length];
+                                const tag = tags[index];
+                                return (
+                                    <RiseIn key={reason.title} delay={0.2 + index * 0.08} className='h-full'>
+                                        <div
+                                            className={cn(
+                                                'group flex h-full flex-col justify-between gap-8 rounded-xl p-6 transition-colors duration-300 hover:bg-coral',
+                                                index === 0 ? 'bg-navy-soft' : 'bg-surface-soft'
+                                            )}>
+                                            <div className='flex items-center justify-between gap-3'>
+                                                <span className='flex size-11 items-center justify-center rounded-md bg-navy text-white'>
+                                                    <Icon className='size-5' aria-hidden='true' />
+                                                </span>
+                                                {tag ? (
+                                                    <span className='rounded-sm bg-surface px-2.5 py-1 text-[13px] font-semibold text-navy tabular-nums'>
+                                                        {tag}
+                                                    </span>
+                                                ) : null}
+                                            </div>
+                                            <div>
+                                                <h3 className='font-heading text-[20px] leading-7 font-bold text-navy transition-colors duration-300 group-hover:text-white'>
+                                                    {reason.title}
+                                                </h3>
+                                                <p className='mt-1.5 text-[16px] leading-6 text-ink-muted transition-colors duration-300 group-hover:text-white'>
+                                                    {reason.description}
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </RiseIn>
+                                );
+                            })}
+                        </div>
                     </div>
                 </div>
             </Container>

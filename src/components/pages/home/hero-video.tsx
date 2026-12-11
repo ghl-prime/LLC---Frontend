@@ -23,23 +23,38 @@ export function HeroVideo({ src, poster }: HeroVideoProps) {
     useEffect(() => {
         const video = videoRef.current;
         if (!video) return;
+        // Muted autoplay is allowed everywhere, but React does not always reflect `muted` before the first play()
+        // call, so set it on the element itself first.
+        video.defaultMuted = true;
+        video.muted = true;
         const play = () => {
             video.play().catch(() => {
-                /* Autoplay can be blocked (e.g. data-saver); the poster stays visible until the next attempt. */
+                /* Autoplay can be blocked (power or data saver); the retries below start it on the next chance. */
             });
         };
         const resume = () => {
             if (document.visibilityState === 'visible' && video.paused) play();
         };
+        if (video.readyState === 0) video.load();
         play();
         // Keep it playing: restart whenever the browser pauses it (tab switch, power saving, stalled stream).
         video.addEventListener('pause', resume);
         video.addEventListener('canplay', resume);
+        video.addEventListener('loadeddata', resume);
         document.addEventListener('visibilitychange', resume);
+        // Browsers that block autoplay allow it after any user gesture, so retry on the first one.
+        const gestures = ['pointerdown', 'touchstart', 'keydown', 'scroll'] as const;
+        gestures.forEach((type) => window.addEventListener(type, resume, { passive: true }));
+        // And whenever the video scrolls back into view.
+        const observer = new IntersectionObserver(([entry]) => entry?.isIntersecting && resume(), { threshold: 0.25 });
+        observer.observe(video);
         return () => {
             video.removeEventListener('pause', resume);
             video.removeEventListener('canplay', resume);
+            video.removeEventListener('loadeddata', resume);
             document.removeEventListener('visibilitychange', resume);
+            gestures.forEach((type) => window.removeEventListener(type, resume));
+            observer.disconnect();
         };
     }, []);
 
@@ -111,7 +126,7 @@ export function HeroVideo({ src, poster }: HeroVideoProps) {
                     <DialogPrimitive.Overlay className='fixed inset-0 z-50 bg-black data-[state=open]:animate-in data-[state=open]:fade-in-0' />
                     <DialogPrimitive.Content
                         aria-describedby={undefined}
-                        className='fixed inset-0 z-50 flex items-center justify-center outline-none data-[state=open]:animate-in data-[state=open]:zoom-in-95 data-[state=open]:fade-in-0'>
+                        className='fixed inset-0 z-50 flex items-center justify-center outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95'>
                         <DialogPrimitive.Title className='sr-only'>London Language Club video</DialogPrimitive.Title>
                         <video
                             ref={popupRef}

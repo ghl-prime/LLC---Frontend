@@ -6,7 +6,7 @@ import Image from 'next/image';
 
 import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { AnimatePresence, type PanInfo, m } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Expand, Images, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Images, X, ZoomIn } from 'lucide-react';
 
 import { cn } from '@/lib/utils';
 import type { ImageAsset } from '@/types';
@@ -27,12 +27,15 @@ const SLOTS = [
 
 const SWIPE_PX = 60;
 
-function Lightbox({
+/** Full-screen photo viewer. `fit='contain'` shows each photo whole (any aspect ratio) instead of a 3:4 crop. */
+export function Lightbox({
     photos,
     index,
     onIndex,
-    onClose
+    onClose,
+    fit = 'cover'
 }: {
+    fit?: 'cover' | 'contain';
     photos: ReadonlyArray<ImageAsset>;
     index: number | null;
     onIndex: (index: number) => void;
@@ -116,14 +119,22 @@ function Lightbox({
                                     dragConstraints={{ left: 0, right: 0 }}
                                     dragElastic={0.6}
                                     onDragEnd={onDragEnd}
-                                    className='relative aspect-[3/4] h-full max-h-[calc(100dvh-220px)] w-auto max-w-full cursor-grab overflow-hidden rounded-[5px] shadow-[0_40px_100px_-30px_rgba(0,0,0,0.8)] active:cursor-grabbing'>
+                                    className={cn(
+                                        'relative max-h-[calc(100dvh-220px)] max-w-full cursor-grab overflow-hidden rounded-[5px] active:cursor-grabbing',
+                                        fit === 'contain'
+                                            ? 'h-[calc(100dvh-220px)] w-full'
+                                            : 'aspect-[3/4] h-full w-auto shadow-[0_40px_100px_-30px_rgba(0,0,0,0.8)]'
+                                    )}>
                                     <Image
                                         src={photo.src}
                                         alt={photo.alt}
                                         fill
                                         sizes='(min-width: 640px) 60vh, 90vw'
                                         draggable={false}
-                                        className='object-cover select-none'
+                                        className={cn(
+                                            'select-none',
+                                            fit === 'contain' ? 'object-contain' : 'object-cover'
+                                        )}
                                     />
                                 </m.div>
                             ) : null}
@@ -198,7 +209,7 @@ export function LifeGallery({ photos }: { photos: ReadonlyArray<ImageAsset> }) {
                                 alt={photo.alt}
                                 fill
                                 sizes='(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw'
-                                className='object-cover transition-transform duration-700 ease-card group-hover:scale-[1.04]'
+                                className='object-cover'
                             />
                             {isMore ? (
                                 <span className='absolute inset-0 flex flex-col items-center justify-center gap-2 bg-navy/75 text-white transition-colors duration-300 group-hover:bg-navy/85'>
@@ -207,8 +218,12 @@ export function LifeGallery({ photos }: { photos: ReadonlyArray<ImageAsset> }) {
                                     <span className='text-sm text-white/80'>View all photos</span>
                                 </span>
                             ) : (
-                                <span className='absolute right-3 bottom-3 flex size-9 translate-y-1 items-center justify-center rounded-[5px] bg-white/90 text-navy opacity-0 transition-[opacity,transform] duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:opacity-100'>
-                                    <Expand className='size-4' strokeWidth={2.2} aria-hidden='true' />
+                                <span
+                                    aria-hidden='true'
+                                    className='absolute inset-0 flex items-center justify-center bg-navy-dark/40 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none'>
+                                    <span className='flex size-12 items-center justify-center rounded-full bg-white text-navy'>
+                                        <ZoomIn className='size-5' strokeWidth={2.2} />
+                                    </span>
                                 </span>
                             )}
                         </button>

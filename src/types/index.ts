@@ -136,9 +136,9 @@ export interface Course {
     image?: ImageAsset;
     description?: string;
     duration?: string;
-    /** Not present in the design export — supply from the university prospectus. */
+    /** Not present in the design export - supply from the university prospectus. */
     highlights: ReadonlyArray<string>;
-    /** Not present in the design export — supply from the university prospectus. */
+    /** Not present in the design export - supply from the university prospectus. */
     curriculum: ReadonlyArray<CurriculumModule>;
     /** Position in the Courses directory list; `undefined` = not listed in the directory. */
     directoryOrder?: number;

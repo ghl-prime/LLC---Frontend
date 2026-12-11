@@ -1,23 +1,29 @@
+import Image from 'next/image';
 import Link from 'next/link';
 
-import { ArrowRight, Route } from 'lucide-react';
+import { Star, UserPlus } from 'lucide-react';
 
-import { BrandLogo } from '@/components/layout/brand-logo';
 import { Container } from '@/components/layout/container';
-import { CountUp } from '@/components/motion';
-import { Eyebrow, Heading } from '@/components/shared/typography';
+import { EyebrowPill, Heading, LlcCrest } from '@/components/shared/typography';
+import { Button } from '@/components/ui/button';
 import {
     homeStats as homeStatsFallback,
     whyChooseJourney as journeyFallback,
     whyChooseSteps as stepsFallback,
     whyChooseBanner as whyChooseBannerFallback
 } from '@/content/home';
-import { getCourseCards, getPageSection } from '@/lib/api';
+import { headerCta } from '@/content/navigation';
+import {
+    applicationSubmission as applicationFallback,
+    documentVerification as documentsFallback,
+    mockInterviews as interviewsFallback
+} from '@/content/services';
+import { getCourseCards, getPageSection, getSiteConfig } from '@/lib/api';
 import { coursePath } from '@/lib/courses';
 
-import { type PlannerCourse, WhyChoosePlanner } from './why-choose-planner';
+import { WhyChooseTabs, type WhyStage, type WhySubject } from './why-choose-tabs';
 
-/** Most common first, so the default degree is the one with the most courses. */
+/** Most common first. */
 function byFrequency(values: ReadonlyArray<string>) {
     const counts = new Map<string, number>();
     for (const value of values) counts.set(value, (counts.get(value) ?? 0) + 1);
@@ -25,114 +31,134 @@ function byFrequency(values: ReadonlyArray<string>) {
 }
 
 /**
- * Why Choose LLC: header and the interactive journey planner (pick a level and a career, then step through the four
- * support stations to the goal) beside the LLC logo, a 2 × 2 board of headline figures and a consultation CTA.
+ * Why Choose LLC: editorial header with an adviser trust chip, then the stage runway (four tabs) over a spotlight
+ * bento. Every figure is real: stage times and checklists from the CMS, the languages count and Google rating from
+ * site data, and stage one's subject picker names live courses from the catalogue.
  */
 export async function WhyChooseBanner() {
-    const [banner, steps, journey, stats, courseCards] = await Promise.all([
+    const [banner, steps, journey, stats, site, courseCards, application, documents, interviews] = await Promise.all([
         getPageSection('home', 'whyChooseBanner', whyChooseBannerFallback),
         getPageSection('home', 'whyChooseSteps', stepsFallback),
         getPageSection('home', 'whyChooseJourney', journeyFallback),
         getPageSection('home', 'homeStats', homeStatsFallback),
-        getCourseCards()
+        getSiteConfig(),
+        getCourseCards(),
+        getPageSection('services', 'applicationSubmission', applicationFallback),
+        getPageSection('services', 'documentVerification', documentsFallback),
+        getPageSection('services', 'mockInterviews', interviewsFallback)
     ]);
 
-    const courses: PlannerCourse[] = courseCards
-        .filter((course) => course.level)
-        .map((course) => ({
-            title: course.directoryTitle ?? course.title,
-            href: coursePath(course),
-            level: course.level ?? '',
-            category: course.category
-        }));
-    const degrees = byFrequency(courses.map((course) => course.level));
-    const careers = byFrequency(courses.map((course) => course.category)).map((category) => ({
-        category,
-        career: journey.careers[category] ?? `${category} graduate`
-    }));
-    const fallbackJourney = journeyFallback;
-    const stepItems = journey.stepItems ?? fallbackJourney.stepItems;
-    const goal = journey.goal ?? fallbackJourney.goal;
-    const consultCta = journey.consultCta ?? fallbackJourney.consultCta;
-    const plannerSteps = steps.steps.map((title, index) => ({
+    // Stage detail taken from the Services page copy (what LLC already says it does), with a link to that part of it.
+    const details: ReadonlyArray<Pick<WhyStage, 'highlights' | 'more'>> = [
+        { highlights: [], more: { label: 'How personal guidance works', href: '/services#guidance' } },
+        {
+            highlights: application.items.slice(1).map((item) => ({ title: item })),
+            more: { label: 'How we submit your application', href: '/services#application' }
+        },
+        {
+            highlights: documents.items.map((item) => ({ title: item.title, text: item.description })),
+            more: { label: 'About document verification', href: '/services#documents' }
+        },
+        {
+            highlights: interviews.items.map((item) => ({ title: item.title, text: item.description })),
+            more: { label: 'About interview preparation', href: '/services#interviews' }
+        }
+    ];
+
+    const tabs = steps.tabs ?? stepsFallback.tabs;
+    const photos = steps.photos ?? stepsFallback.photos;
+    const stepItems = journey.stepItems ?? journeyFallback.stepItems;
+    const times = journey.stepTimes.default ?? journeyFallback.stepTimes.default ?? [];
+    const consultCta = journey.consultCta ?? journeyFallback.consultCta;
+
+    const stages: WhyStage[] = steps.steps.map((title, index) => ({
         title,
+        label: tabs[index]?.label ?? title,
+        caption: tabs[index]?.caption ?? '',
         text: journey.stepDetails[index] ?? '',
-        items: stepItems[index] ?? []
+        time: times[index] ?? '',
+        items: stepItems[index] ?? [],
+        photo: photos[index] ?? photos[0] ?? steps.image,
+        ...details[index]
     }));
+
+    // Stage one picker: the four subjects with the most courses, each with its most common-level course.
+    const withLevel = courseCards.filter((course) => course.level);
+    const subjects: WhySubject[] = byFrequency(withLevel.map((course) => course.category))
+        .slice(0, 4)
+        .map((category) => {
+            const course = withLevel.find((item) => item.category === category);
+            return {
+                category,
+                career: journey.careers[category] ?? `${category} graduate`,
+                course: course
+                    ? {
+                          title: course.directoryTitle ?? course.title,
+                          level: course.level ?? '',
+                          href: coursePath(course)
+                      }
+                    : undefined
+            };
+        });
+
+    const languages = stats.find((stat) => /language/i.test(stat.label))?.value;
+    const google = site.googleReviews;
 
     return (
-        <div data-pin-track=''>
-            <section id='why-choose' className='bg-[#F6F7FB] py-16 lg:py-24'>
-                <Container
-                    size='wide'
-                    className='grid gap-10 lg:grid-cols-[minmax(0,1fr)_340px] xl:grid-cols-[minmax(0,1fr)_360px]'>
-                    <div className='flex min-w-0 flex-col gap-10'>
-                        <div className='flex flex-col gap-4'>
-                            <Eyebrow className='inline-flex w-fit items-center gap-2 rounded-[5px] bg-coral-soft px-3 py-1.5'>
-                                <Route className='size-4' aria-hidden='true' />
-                                {journey.eyebrow ?? fallbackJourney.eyebrow}
-                            </Eyebrow>
-                            <Heading as='h2' variant='h2' balance className='lg:text-[40px] lg:leading-[1.2]'>
-                                {banner.title}
-                            </Heading>
-                            <p className='max-w-[680px] text-[17px] leading-[1.7] text-pretty text-ink-muted'>
-                                {banner.textBefore}
-                                <Link
-                                    href={banner.link.href}
-                                    className='font-semibold text-navy underline underline-offset-4 transition-colors duration-150 hover:text-coral'>
-                                    {banner.link.label}
-                                </Link>
-                                {banner.textAfter}
-                            </p>
-                        </div>
-
-                        <WhyChoosePlanner
-                            steps={plannerSteps}
-                            stepTimes={journey.stepTimes}
-                            degrees={degrees}
-                            careers={careers}
-                            courses={courses}
-                            goal={goal}
-                            labels={{
-                                degree: journey.degreeLabel,
-                                career: journey.careerLabel,
-                                courseCta: journey.destinationCta.label,
-                                fallbackHref: journey.destinationCta.fallbackHref
-                            }}
-                        />
+        <section id='why-choose' aria-labelledby='why-choose-title' className='bg-surface py-16 lg:py-24'>
+            <Container size='wide'>
+                <div className='mb-8 flex flex-col justify-between gap-6 lg:mb-10 lg:flex-row lg:items-end'>
+                    <div className='max-w-[680px]'>
+                        <EyebrowPill icon={<LlcCrest />}>{journey.eyebrow ?? journeyFallback.eyebrow}</EyebrowPill>
+                        <Heading
+                            as='h2'
+                            id='why-choose-title'
+                            variant='h2'
+                            balance
+                            className='mt-4 lg:text-[40px] lg:leading-[1.15]'>
+                            {banner.title}
+                        </Heading>
+                        <p className='mt-4 text-[17px] leading-[1.7] text-pretty text-ink-muted'>
+                            {banner.textBefore}
+                            <Link
+                                href={banner.link.href}
+                                className='font-semibold text-navy underline underline-offset-4 transition-colors duration-150 hover:text-crimson'>
+                                {banner.link.label}
+                            </Link>
+                            {banner.textAfter.replace(/\s*[–—]\s*/g, ', ')}
+                        </p>
                     </div>
 
-                    <aside className='flex min-w-0 flex-col gap-4'>
-                        <div className='flex min-h-[200px] flex-1 items-center justify-center rounded-[16px] border border-line bg-white p-8'>
-                            <BrandLogo className='h-auto max-h-full w-auto max-w-[260px]' sizes='260px' />
-                        </div>
-                        <dl className='grid grid-cols-2 gap-4'>
-                            {stats.map((stat) => (
-                                <div
-                                    key={stat.label}
-                                    className='flex flex-col gap-1.5 rounded-[16px] border border-line bg-white px-5 py-6'>
-                                    <dd className='order-1 font-poppins text-[32px] leading-[1.1] font-semibold text-coral tabular-nums'>
-                                        <CountUp value={stat.value} />
-                                    </dd>
-                                    <dt className='order-2 mt-1 text-[15px] leading-snug font-semibold text-navy'>
-                                        {stat.label}
-                                    </dt>
-                                    <dd className='order-3 text-[13px] leading-snug text-ink-muted'>{stat.caption}</dd>
-                                </div>
-                            ))}
-                        </dl>
-                        <Link
-                            href={consultCta.href}
-                            className='group flex min-h-14 items-center justify-between gap-3 rounded-[12px] bg-navy px-5 text-[15px] font-semibold text-white transition-colors duration-200 hover:bg-navy-dark focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2 focus-visible:outline-none'>
-                            {consultCta.label}
-                            <ArrowRight
-                                className='size-[18px] transition-transform duration-200 group-hover:translate-x-1'
-                                aria-hidden='true'
+                    <div className='flex shrink-0 flex-col items-start gap-3 lg:items-end'>
+                        <Button asChild variant='primary' size='cta'>
+                            <Link href={headerCta.href}>
+                                <UserPlus className='size-4' aria-hidden='true' />
+                                {headerCta.label}
+                            </Link>
+                        </Button>
+                        <div className='flex w-fit items-center gap-3 rounded-lg border border-line bg-surface-soft py-2.5 pr-5 pl-2.5'>
+                            <Image
+                                src='/images/home/advisors.webp'
+                                alt=''
+                                width={44}
+                                height={44}
+                                className='size-11 rounded-md object-cover'
                             />
-                        </Link>
-                    </aside>
-                </Container>
-            </section>
-        </div>
+                            <div>
+                                <p className='inline-flex items-center gap-1 text-[14px] font-bold text-navy tabular-nums'>
+                                    {languages ? `${languages} languages · ` : null}
+                                    {google.rating}
+                                    <Star className='size-3.5 fill-star text-star' aria-hidden='true' />
+                                    Google
+                                </p>
+                                <p className='text-[13px] text-ink-muted'>Free one-to-one admissions guidance</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <WhyChooseTabs stages={stages} subjects={subjects} cta={consultCta} coursesHref='/courses' />
+            </Container>
+        </section>
     );
 }

@@ -73,7 +73,7 @@ export async function ReviewsPageSections() {
                                     href={copy.writeCta.href || google.url}
                                     target='_blank'
                                     rel='noopener noreferrer'
-                                    className='btn-premium inline-flex h-[52px] items-center gap-2 rounded-[8px] bg-coral px-7 text-[15px] font-semibold text-white [--btn-fill:var(--color-navy)]'>
+                                    className='btn-premium inline-flex h-[52px] items-center gap-2 rounded-control btn-primary px-7 text-[15px] font-semibold'>
                                     {copy.writeCta.label}
                                     <ArrowUpRight className='size-4' aria-hidden='true' />
                                 </a>

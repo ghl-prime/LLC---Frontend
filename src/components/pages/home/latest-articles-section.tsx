@@ -1,11 +1,11 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
-import { ArrowRight, ArrowUpRight, BookOpen, MessageCircle, Newspaper } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, BookOpen, MessageCircle } from 'lucide-react';
 
 import { Container } from '@/components/layout/container';
 import { Reveal, stagger } from '@/components/motion';
-import { Eyebrow, Heading, Text } from '@/components/shared/typography';
+import { EyebrowPill, Heading, LlcCrest, Text } from '@/components/shared/typography';
 import { Button } from '@/components/ui/button';
 import { latestArticles as latestArticlesFallback } from '@/content/home';
 import { getPageSection } from '@/lib/api';
@@ -72,7 +72,7 @@ function ArticleRow({ post }: { post: BlogCardData }) {
         <Link
             href={post.href}
             {...linkProps(post.href)}
-            className='group grid grid-cols-[112px_minmax(0,1fr)] h-full items-center gap-5 py-5 focus-visible:outline-none sm:grid-cols-[180px_minmax(0,1fr)] lg:py-0'>
+            className='group grid h-full grid-cols-[112px_minmax(0,1fr)] items-center gap-5 py-5 focus-visible:outline-none sm:grid-cols-[180px_minmax(0,1fr)] lg:py-0'>
             <span className='relative block aspect-[4/3] overflow-hidden rounded-[5px] bg-surface-strong ring-coral ring-offset-2 group-focus-visible:ring-2'>
                 {post.image ? (
                     <Image
@@ -113,10 +113,7 @@ export async function LatestArticlesSection() {
                 <div className='grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-16'>
                     <div>
                         <Reveal>
-                            <Eyebrow className='inline-flex w-fit items-center gap-2 rounded-[5px] bg-coral-soft px-3 py-1.5'>
-                                <Newspaper className='size-4' aria-hidden='true' />
-                                {copy.eyebrow}
-                            </Eyebrow>
+                            <EyebrowPill icon={<LlcCrest />}>{copy.eyebrow}</EyebrowPill>
                         </Reveal>
                         <Reveal delay={stagger(1)}>
                             <Heading variant='h2' tone='ink' className='mt-4'>
@@ -130,13 +127,13 @@ export async function LatestArticlesSection() {
                         </Reveal>
                     </div>
                     <Reveal delay={stagger(3)} className='flex flex-wrap gap-2.5 max-sm:[&_a]:px-4'>
-                        <Button asChild size='cta'>
+                        <Button asChild variant='primary' size='cta'>
                             <Link href={copy.cta.href}>
                                 <BookOpen className='size-4' aria-hidden='true' />
                                 {copy.cta.label}
                             </Link>
                         </Button>
-                        <Button asChild size='cta' variant='outline'>
+                        <Button asChild size='cta' variant='outlineNavy'>
                             <Link href={copy.secondaryCta.href}>
                                 <MessageCircle className='size-4' aria-hidden='true' />
                                 {copy.secondaryCta.label}
