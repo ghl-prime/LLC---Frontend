@@ -114,13 +114,13 @@ export async function MedicalHero() {
                         <Reveal delay={stagger(3)} className='mt-9 flex flex-wrap gap-3'>
                             <Link
                                 href={hero.cta.href}
-                                className='btn-premium inline-flex h-12 items-center gap-2 rounded-[5px] bg-coral px-6 text-sm font-semibold text-white [--btn-fill:var(--color-surface)] hover:text-navy'>
+                                className='btn-primary inline-flex h-12 items-center gap-2 rounded-control px-6 text-sm font-semibold btn-premium'>
                                 {hero.cta.label}
                                 <ArrowRight className='size-4' aria-hidden='true' />
                             </Link>
                             <a
                                 href='#modules'
-                                className='btn-premium inline-flex h-12 items-center rounded-[5px] border border-white/40 bg-white/5 px-6 text-sm font-semibold text-white backdrop-blur-sm [--btn-fill:var(--color-surface)] hover:text-navy'>
+                                className='btn-outline-light inline-flex h-12 items-center rounded-control px-6 text-sm font-semibold btn-premium'>
                                 View the modules
                             </a>
                         </Reveal>
@@ -436,7 +436,7 @@ export async function MedicalJourney() {
                 <Reveal className='mt-12 flex justify-center'>
                     <Link
                         href={journey.cta.href}
-                        className='btn-premium inline-flex h-12 items-center gap-2 rounded-[5px] bg-coral px-7 text-sm font-semibold text-white [--btn-fill:var(--color-navy)]'>
+                        className='btn-primary inline-flex h-12 items-center gap-2 rounded-control px-7 text-sm font-semibold btn-premium'>
                         {journey.cta.label}
                         <ArrowRight className='size-4' aria-hidden='true' />
                     </Link>
@@ -516,12 +516,12 @@ export async function MedicalReady() {
                     <div className='mt-9 flex flex-wrap justify-center gap-3'>
                         <Link
                             href={ready.primary.href}
-                            className='btn-premium inline-flex h-12 items-center rounded-[5px] bg-coral px-7 text-sm font-semibold text-white [--btn-fill:var(--color-surface)] hover:text-navy'>
+                            className='btn-primary inline-flex h-12 items-center rounded-control px-7 text-sm font-semibold btn-premium'>
                             {ready.primary.label}
                         </Link>
                         <a
                             href={ready.phone.href}
-                            className='btn-premium inline-flex h-12 items-center gap-2 rounded-[5px] border border-white/40 px-7 text-sm font-semibold text-white [--btn-fill:var(--color-surface)] hover:text-navy'>
+                            className='btn-outline-light inline-flex h-12 items-center gap-2 rounded-control px-7 text-sm font-semibold btn-premium'>
                             <Phone className='size-4' aria-hidden='true' />
                             {ready.phone.label}
                         </a>

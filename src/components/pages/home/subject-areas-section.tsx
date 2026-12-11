@@ -63,7 +63,7 @@ export async function SubjectAreasSection() {
                         courses={courses}
                         ctaLabel={subjectAreas.cardCta}
                         footer={
-                            <Button asChild size='cta'>
+                            <Button asChild variant='primary' size='cta'>
                                 <Link href={subjectAreas.cta.href}>
                                     <BookOpen className='size-4' aria-hidden='true' />
                                     {subjectAreas.cta.label}

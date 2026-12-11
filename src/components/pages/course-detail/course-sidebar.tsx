@@ -103,7 +103,7 @@ export async function CourseSidebar({ course, facts, copy }: CourseSidebarProps)
                 <div className='flex flex-col gap-2.5 p-6 pt-3'>
                     <Link
                         href={copy.apply.href}
-                        className='btn-premium inline-flex h-12 items-center justify-center gap-2 rounded-[5px] bg-coral text-sm font-semibold text-white [--btn-fill:var(--color-surface)] hover:text-navy'>
+                        className='btn-premium inline-flex h-12 items-center justify-center gap-2 rounded-control btn-primary text-sm font-semibold'>
                         {copy.apply.label}
                         <ArrowRight className='size-4' aria-hidden='true' />
                     </Link>

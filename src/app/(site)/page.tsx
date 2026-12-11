@@ -10,7 +10,6 @@ import {
     LifeAtLlcSection,
     PopularCoursesSection,
     StatsBanner,
-    StudentJourneySection,
     SubjectAreasSection,
     TestimonialsSection,
     VideoShortsSection,
@@ -40,7 +39,6 @@ export default async function HomePage() {
             <AboutSection />
             <KeyServicesSection />
             <SubjectAreasSection />
-            <StudentJourneySection />
             <LanguagesSection />
             <ComparisonSection />
             <WhyChooseBanner />

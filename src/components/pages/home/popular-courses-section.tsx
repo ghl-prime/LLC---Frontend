@@ -1,9 +1,8 @@
 import Link from 'next/link';
 
-import { Flame } from 'lucide-react';
+import { ArrowRight, Flame } from 'lucide-react';
 
-import { Container } from '@/components/layout/container';
-import { Eyebrow, Heading, Text } from '@/components/shared/typography';
+import { EyebrowPill, Heading } from '@/components/shared/typography';
 import { Button } from '@/components/ui/button';
 import { popularCourses as popularCoursesFallback } from '@/content/home';
 import { getCourseCards, getPageSection } from '@/lib/api';
@@ -25,7 +24,10 @@ function toPopular(course: Course): PopularCourse {
     };
 }
 
-/** Pinned, scroll-driven rail of popular courses (featured first, then others with a photo). */
+/**
+ * Popular courses on a light band: eyebrow pill and heading on the left, the primary CTA with the carousel arrows
+ * below it on the right, then an endless auto-sliding rail of navy course cards (white text).
+ */
 export async function PopularCoursesSection() {
     const [copy, cards] = await Promise.all([
         getPageSection('home', 'popularCourses', popularCoursesFallback),
@@ -38,29 +40,31 @@ export async function PopularCoursesSection() {
     const courses = [...featured, ...fill].slice(0, copy.count).map(toPopular);
 
     return (
-        <section className='bg-surface py-16 lg:py-0'>
-            <PopularCoursesRail courses={courses} ctaLabel={copy.cardCta}>
-                <Container className='flex w-full flex-col gap-6 sm:flex-row sm:items-end sm:justify-between'>
-                    <div>
-                        <Eyebrow className='inline-flex w-fit items-center gap-2 rounded-[5px] bg-coral-soft px-3 py-1.5'>
-                            <Flame className='size-4' aria-hidden='true' />
-                            {copy.eyebrow}
-                        </Eyebrow>
-                        <Heading variant='h2' tone='ink' className='mt-4'>
+        <section aria-labelledby='popular-courses-title' className='bg-surface-soft py-16 lg:py-24'>
+            <PopularCoursesRail
+                courses={courses}
+                ctaLabel={copy.cardCta}
+                heading={
+                    <>
+                        <EyebrowPill icon={<Flame />}>{copy.eyebrow}</EyebrowPill>
+                        <Heading
+                            id='popular-courses-title'
+                            variant='h2'
+                            balance
+                            className='mt-4 lg:text-[40px] lg:leading-[1.15]'>
                             {copy.title}
                         </Heading>
-                        <Text variant='lead' className='mt-3 max-w-[520px]'>
-                            {copy.intro}
-                        </Text>
-                    </div>
-                    <Button asChild size='cta' className='shrink-0'>
+                    </>
+                }
+                cta={
+                    <Button asChild variant='primary' size='cta' className='btn-fill-navy'>
                         <Link href={copy.cta.href}>
-                            <Flame className='size-4' aria-hidden='true' />
                             {copy.cta.label}
+                            <ArrowRight className='size-4' aria-hidden='true' />
                         </Link>
                     </Button>
-                </Container>
-            </PopularCoursesRail>
+                }
+            />
         </section>
     );
 }

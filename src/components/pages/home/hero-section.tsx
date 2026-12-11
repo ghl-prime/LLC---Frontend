@@ -13,14 +13,18 @@ import {
     Star
 } from 'lucide-react';
 
-import { Container } from '@/components/layout/container';
+import { CountUp } from '@/components/motion';
+import { GoogleG } from '@/components/shared/google-g';
+import { EyebrowPill } from '@/components/shared/typography';
+import { Button } from '@/components/ui/button';
 import { homeHeroContent as contentFallback, homeHero as homeHeroFallback } from '@/content/home';
-import { getPageSection } from '@/lib/api';
+import { getPageSection, getSiteConfig } from '@/lib/api';
+import { cn } from '@/lib/utils';
 
 import { HeroVideo } from './hero-video';
+import { RiseIn } from './stats-bento-motion';
 
 const ICONS: Record<string, LucideIcon> = {
-    star: Star,
     graduation: GraduationCap,
     university: Landmark,
     languages: Languages,
@@ -28,112 +32,121 @@ const ICONS: Record<string, LucideIcon> = {
     location: MapPin
 };
 
-/** Icon tile colour per tone. */
-const TONES: Record<string, string> = {
-    amber: 'bg-[#f6bb06] text-[#3a2c00]',
-    blue: 'bg-[#1f6fb2] text-white',
-    crimson: 'bg-crimson text-white',
-    navy: 'bg-white text-navy',
-    orange: 'bg-[#e0601f] text-white',
-    teal: 'bg-[#14826f] text-white'
-};
-
-const GOOGLE_LOGO = '/images/icons/google-g.svg';
-
 /**
- * Full-width hero over a campus photo under a navy tint. Left: H1, lead, two calls to action and the KPI tiles.
- * Right: the intro video at 16:9, vertically centred and bleeding to the viewport's right edge. Stacks (copy first, video below) under `lg`.
+ * Home hero: full-bleed campus photo under a navy veil, content centred in a 1500px frame.
+ * Left: split eyebrow pill, H1, lead, primary + outline CTAs and the Google trust line. Right: the autoplaying intro
+ * video card. Bottom: separate frosted KPI cards with the real headline figures counting up.
  */
 export async function HeroSection() {
-    const [homeHero, content] = await Promise.all([
+    const [homeHero, content, site] = await Promise.all([
         getPageSection('home', 'homeHero', homeHeroFallback),
-        getPageSection('home', 'homeHeroContent', contentFallback)
+        getPageSection('home', 'homeHeroContent', contentFallback),
+        getSiteConfig()
     ]);
     const backdrop = homeHero.backdrop ?? homeHeroFallback.backdrop;
+    const eyebrow = 'eyebrow' in content && content.eyebrow ? content.eyebrow : contentFallback.eyebrow;
+    const google = site.googleReviews;
+    const kpis = content.highlights.filter((item) => item.icon !== 'google');
 
     return (
         <section aria-labelledby='home-hero-title' className='relative isolate overflow-hidden bg-navy-dark'>
             <Image src={backdrop.src} alt={backdrop.alt} fill priority sizes='100vw' className='-z-20 object-cover' />
-            <div aria-hidden='true' className='absolute inset-0 -z-10 bg-navy-dark/80' />
+            {/* Solid veil: white text on navy-dark 85% stays above 10:1 over the lightest photo pixel. */}
+            <div aria-hidden='true' className='absolute inset-0 -z-10 bg-navy-dark/85' />
 
-            <Container
-                size='wide'
-                className='grid items-center gap-12 py-14 lg:min-h-[680px] lg:grid-cols-[minmax(0,520px)_minmax(0,1fr)] lg:gap-14 lg:py-16 xl:grid-cols-[minmax(0,600px)_minmax(0,1fr)] 2xl:min-h-[720px]'>
-                <div className='min-w-0'>
-                    <h1
-                        id='home-hero-title'
-                        className='max-w-[600px] font-heading text-[36px] leading-[1.12] font-semibold tracking-[-0.02em] text-balance text-white sm:text-[44px] xl:text-[52px]'>
-                        {content.title}
-                    </h1>
-                    <p className='mt-5 max-w-[540px] text-base leading-relaxed text-white/80 lg:text-lg'>
-                        {content.lead}
-                    </p>
-                    <div className='mt-8 flex flex-wrap gap-3'>
-                        <Link
-                            href={content.primaryCta.href}
-                            className='btn-premium inline-flex h-12 items-center gap-2 rounded-[5px] bg-coral px-6 type-button text-white [--btn-fill:var(--color-surface)] hover:text-navy'>
-                            <CalendarCheck className='size-[18px]' aria-hidden='true' />
-                            {content.primaryCta.label}
-                        </Link>
-                        <Link
-                            href={content.secondaryCta.href}
-                            className='inline-flex h-12 items-center gap-2 rounded-xl border border-white/50 px-6 type-button text-white transition-colors duration-150 hover:border-white hover:bg-white/10'>
-                            <BookOpen className='size-[18px]' aria-hidden='true' />
-                            {content.secondaryCta.label}
-                        </Link>
-                    </div>
+            <div className='mx-auto flex w-full max-w-[1500px] flex-col justify-center px-5 py-16 md:px-8 lg:min-h-[860px] lg:py-24 2xl:min-h-[920px]'>
+                <div className='grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12 xl:gap-14'>
+                    {/* Copy */}
+                    <RiseIn className='min-w-0 lg:col-span-5'>
+                        <EyebrowPill badge={eyebrow.badge}>{eyebrow.label}</EyebrowPill>
 
-                    <ul className='mt-10 grid max-w-[600px] grid-cols-2 gap-3 sm:grid-cols-3'>
-                        {content.highlights.map((item) => {
+                        <h1
+                            id='home-hero-title'
+                            className='mt-6 max-w-[640px] font-heading text-[36px] leading-[1.08] font-bold tracking-[-0.02em] text-balance text-white sm:text-[46px] xl:text-[56px]'>
+                            {content.title}
+                        </h1>
+                        <p className='mt-5 max-w-[560px] text-[16px] leading-relaxed text-on-dark-muted lg:text-[17px]'>
+                            {content.lead}
+                        </p>
+
+                        <div className='mt-8 flex flex-wrap items-center gap-3'>
+                            <Button asChild variant='primary' size='cta' className='h-12 px-6'>
+                                <Link href={content.primaryCta.href}>
+                                    <CalendarCheck className='size-[18px]' aria-hidden='true' />
+                                    {content.primaryCta.label}
+                                </Link>
+                            </Button>
+                            <Button asChild variant='outlineOnDark' size='cta' className='h-12 px-6'>
+                                <Link href={content.secondaryCta.href}>
+                                    <BookOpen className='size-[18px]' aria-hidden='true' />
+                                    {content.secondaryCta.label}
+                                </Link>
+                            </Button>
+                        </div>
+
+                        <a
+                            href={google.url}
+                            target='_blank'
+                            rel='noopener noreferrer'
+                            className='mt-7 inline-flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-on-dark-muted underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white'>
+                            <span className='flex size-6 items-center justify-center rounded-full bg-white'>
+                                <GoogleG className='size-4' />
+                            </span>
+                            <span className='inline-flex items-center gap-1 font-bold text-white tabular-nums'>
+                                {google.rating}
+                                <Star className='size-3.5 fill-star text-star' aria-hidden='true' />
+                            </span>
+                            <span className='tabular-nums'>from {google.count}</span>
+                        </a>
+                    </RiseIn>
+
+                    {/* Video card */}
+                    <RiseIn delay={0.15} className='min-w-0 lg:col-span-7'>
+                        <div className='overflow-hidden rounded-xl border border-white/20 bg-navy'>
+                            <div className='relative aspect-video'>
+                                <HeroVideo src={homeHero.videoSrc} poster={homeHero.poster.src} />
+                            </div>
+                        </div>
+                    </RiseIn>
+                </div>
+
+                {/* KPI dock */}
+                <RiseIn delay={0.3}>
+                    <ul
+                        className={cn(
+                            'mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:mt-24 lg:gap-5 xl:mt-28',
+                            kpis.length >= 5 ? 'lg:grid-cols-5' : 'lg:grid-cols-4'
+                        )}>
+                        {kpis.map((item, index) => {
                             const Icon = ICONS[item.icon] ?? BadgeCheck;
                             return (
                                 <li
                                     key={item.label}
-                                    className='flex items-center gap-3 rounded-[5px] border border-white/15 bg-white/[0.07] px-3.5 py-3 backdrop-blur-md transition-colors duration-200 hover:border-white/35 hover:bg-white/[0.18]'>
+                                    className={cn(
+                                        'flex items-center gap-3.5 rounded-xl border border-white/20 bg-white/10 p-4 backdrop-blur-xl transition-colors duration-300 hover:bg-white/15 lg:p-5',
+                                        index === kpis.length - 1 && kpis.length % 2 === 1 && 'col-span-2 lg:col-span-1'
+                                    )}>
                                     <span
-                                        className={`flex size-8 shrink-0 items-center justify-center rounded-[5px] ${TONES[item.tone] ?? TONES.navy}`}>
-                                        {item.icon === 'google' ? (
-                                            <Image
-                                                src={GOOGLE_LOGO}
-                                                alt=''
-                                                aria-hidden='true'
-                                                width={18}
-                                                height={18}
-                                                unoptimized
-                                                className='size-[18px]'
-                                            />
-                                        ) : (
-                                            <Icon className='size-4' aria-hidden='true' />
-                                        )}
+                                        className={cn(
+                                            'flex size-10 shrink-0 items-center justify-center rounded-md text-white',
+                                            index === 0 ? 'bg-crimson' : 'bg-white/15'
+                                        )}>
+                                        <Icon className='size-5' aria-hidden='true' />
                                     </span>
                                     <span className='min-w-0'>
-                                        <span className='flex items-center gap-2 font-poppins text-lg leading-tight font-semibold text-white tabular-nums'>
-                                            {item.value}
-                                            {item.icon === 'google' ? (
-                                                <span className='flex gap-px' aria-hidden='true'>
-                                                    {[0, 1, 2, 3, 4].map((star) => (
-                                                        <Star key={star} className='size-3 fill-star text-star' />
-                                                    ))}
-                                                </span>
-                                            ) : null}
+                                        <span className='block font-heading text-[22px] leading-none font-bold text-white tabular-nums'>
+                                            <CountUp value={item.value} delay={400 + index * 120} />
                                         </span>
-                                        <span className='block text-xs leading-tight text-white/65'>{item.label}</span>
+                                        <span className='mt-1 block text-[13px] leading-tight text-on-dark-muted'>
+                                            {item.label}
+                                        </span>
                                     </span>
                                 </li>
                             );
                         })}
                     </ul>
-                </div>
-
-                {/*
-                  Video card: full 16:9 (the video has text burned in, so it is never cropped), bleeding from the
-                  column start to the viewport's right edge. The negative margin is the gap between the container's
-                  content edge and the viewport: half the space outside the 1300px container plus its 20px padding.
-                */}
-                <div className='relative -mr-5 aspect-video overflow-hidden rounded-l-[16px] bg-navy shadow-[0_40px_80px_-30px_rgba(0,0,0,0.75)] ring-1 ring-white/20 lg:mr-[calc(-1*(max(0px,(100vw-1300px)/2)+1.25rem))]'>
-                    <HeroVideo src={homeHero.videoSrc} poster={homeHero.poster.src} />
-                </div>
-            </Container>
+                </RiseIn>
+            </div>
         </section>
     );
 }

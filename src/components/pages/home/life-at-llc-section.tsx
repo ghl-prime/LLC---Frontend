@@ -28,7 +28,7 @@ export async function LifeAtLlcSection() {
                         <p className='mt-2 text-base text-ink-muted lg:text-lg'>{lifeAtLlc.description}</p>
                     </div>
                     <div className='flex shrink-0 flex-col gap-3 sm:items-end'>
-                        <Button asChild size='cta'>
+                        <Button asChild variant='primary' size='cta'>
                             <Link href={headerCta.href}>
                                 <UserPlus className='size-4' aria-hidden='true' />
                                 {headerCta.label}

@@ -59,7 +59,7 @@ export async function CoursesPromo() {
                         </Text>
                         <Link
                             href={`/courses?${new URLSearchParams({ category: subject })}#directory`}
-                            className='btn-premium mt-8 inline-flex h-12 items-center gap-2 rounded-[5px] bg-coral px-6 text-sm font-semibold text-white [--btn-fill:var(--color-surface)] hover:text-navy'>
+                            className='btn-premium mt-8 inline-flex h-12 items-center gap-2 rounded-control btn-primary px-6 text-sm font-semibold'>
                             {copy.promo.cta.replace('{subject}', subject)}
                             <ArrowRight className='size-4' aria-hidden='true' />
                         </Link>
@@ -161,7 +161,7 @@ export async function CoursesHelp() {
                     <Reveal delay={stagger(3)} className='mt-8 flex flex-wrap gap-3'>
                         <Link
                             href={helpSection.primary.href}
-                            className='btn-premium inline-flex h-12 items-center gap-2 rounded-[5px] bg-coral px-6 text-sm font-semibold text-white [--btn-fill:var(--color-surface)] hover:text-navy'>
+                            className='btn-premium inline-flex h-12 items-center gap-2 rounded-control btn-primary px-6 text-sm font-semibold'>
                             <Sparkles className='size-4' aria-hidden='true' />
                             {helpSection.primary.label}
                         </Link>

@@ -26,7 +26,8 @@ const headingVariants = cva('', {
             navy: 'text-navy',
             ink: 'text-ink',
             white: 'text-white',
-            coral: 'text-coral'
+            /* Kept for callers; renders crimson because coral text fails on light backgrounds (2.85:1). */
+            coral: 'text-crimson'
         },
         balance: {
             true: 'text-balance',

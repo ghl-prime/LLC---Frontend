@@ -22,6 +22,7 @@ export const mobileExtraNav: ReadonlyArray<NavItem> = [
 /** Dropdown links under a top-level item (keyed by its href); plain links, not a mega menu. */
 export const navDropdowns: Readonly<Record<string, ReadonlyArray<NavItem & { description: string }>>> = {
     '/about-us': [
+        { label: 'About Us', href: '/about-us', description: 'Our story and mission' },
         { label: 'Student Reviews', href: '/reviews', description: 'What our students say' },
         { label: 'Gallery', href: '/gallery', description: 'Photos from campus life' },
         { label: 'Contact Us', href: '/contact', description: 'Talk to an adviser' }

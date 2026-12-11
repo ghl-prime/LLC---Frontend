@@ -186,7 +186,7 @@ export function ContactForm({ copy }: { copy: ContactFormCopy }) {
                 <button
                     type='submit'
                     disabled={isSubmitting}
-                    className='btn-premium inline-flex h-12 w-full items-center justify-center gap-2 rounded-[5px] bg-coral px-7 text-[15px] font-medium text-white disabled:cursor-wait disabled:opacity-80 sm:w-auto sm:self-start'>
+                    className='btn-premium inline-flex h-12 w-full items-center justify-center gap-2 rounded-control btn-primary px-7 text-[15px] font-medium disabled:cursor-wait disabled:opacity-80 sm:w-auto sm:self-start'>
                     {isSubmitting ? (
                         <Loader2 className='size-[18px] animate-spin' aria-hidden='true' />
                     ) : (

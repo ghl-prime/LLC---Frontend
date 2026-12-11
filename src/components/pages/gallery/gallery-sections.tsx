@@ -80,7 +80,7 @@ export async function GalleryHero() {
                         </p>
                         <a
                             href='#photos'
-                            className='btn-premium inline-flex h-12 w-fit items-center gap-2 rounded-[5px] bg-navy px-6 text-sm font-semibold text-white [--btn-fill:var(--color-coral)]'>
+                            className='btn-secondary inline-flex h-12 w-fit items-center gap-2 rounded-control px-6 text-sm font-semibold btn-premium'>
                             Browse all {gallery.photos.length} photos
                             <ArrowDown className='size-4' aria-hidden='true' />
                         </a>
@@ -152,12 +152,12 @@ export async function GalleryCta() {
                     <div className='flex flex-wrap gap-3'>
                         <Link
                             href={cta.primary.href}
-                            className='btn-premium inline-flex h-12 items-center rounded-[5px] bg-coral px-6 text-sm font-semibold text-white [--btn-fill:var(--color-surface)] hover:text-navy'>
+                            className='btn-primary inline-flex h-12 items-center rounded-control px-6 text-sm font-semibold btn-premium'>
                             {cta.primary.label}
                         </Link>
                         <Link
                             href={cta.secondary.href}
-                            className='btn-premium inline-flex h-12 items-center rounded-[5px] border border-white/40 px-6 text-sm font-semibold text-white [--btn-fill:var(--color-surface)] hover:text-navy'>
+                            className='btn-outline-light inline-flex h-12 items-center rounded-control px-6 text-sm font-semibold btn-premium'>
                             {cta.secondary.label}
                         </Link>
                     </div>

@@ -27,12 +27,15 @@ const SLOTS = [
 
 const SWIPE_PX = 60;
 
-function Lightbox({
+/** Full-screen photo viewer. `fit='contain'` shows each photo whole (any aspect ratio) instead of a 3:4 crop. */
+export function Lightbox({
     photos,
     index,
     onIndex,
-    onClose
+    onClose,
+    fit = 'cover'
 }: {
+    fit?: 'cover' | 'contain';
     photos: ReadonlyArray<ImageAsset>;
     index: number | null;
     onIndex: (index: number) => void;
@@ -116,14 +119,22 @@ function Lightbox({
                                     dragConstraints={{ left: 0, right: 0 }}
                                     dragElastic={0.6}
                                     onDragEnd={onDragEnd}
-                                    className='relative aspect-[3/4] h-full max-h-[calc(100dvh-220px)] w-auto max-w-full cursor-grab overflow-hidden rounded-[5px] shadow-[0_40px_100px_-30px_rgba(0,0,0,0.8)] active:cursor-grabbing'>
+                                    className={cn(
+                                        'relative max-h-[calc(100dvh-220px)] max-w-full cursor-grab overflow-hidden rounded-[5px] active:cursor-grabbing',
+                                        fit === 'contain'
+                                            ? 'h-[calc(100dvh-220px)] w-full'
+                                            : 'aspect-[3/4] h-full w-auto shadow-[0_40px_100px_-30px_rgba(0,0,0,0.8)]'
+                                    )}>
                                     <Image
                                         src={photo.src}
                                         alt={photo.alt}
                                         fill
                                         sizes='(min-width: 640px) 60vh, 90vw'
                                         draggable={false}
-                                        className='object-cover select-none'
+                                        className={cn(
+                                            'select-none',
+                                            fit === 'contain' ? 'object-contain' : 'object-cover'
+                                        )}
                                     />
                                 </m.div>
                             ) : null}

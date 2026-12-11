@@ -131,7 +131,7 @@ export async function Header() {
                 <div className='flex items-center gap-2'>
                     <Link
                         href={headerCta.href}
-                        className='btn-premium inline-flex h-[42px] items-center gap-2 rounded-[5px] bg-coral px-4 type-pill text-white'>
+                        className='btn-premium inline-flex h-[42px] items-center gap-2 rounded-control btn-primary px-4 type-pill'>
                         <UserPlus className='size-4' aria-hidden='true' />
                         {headerCta.label}
                     </Link>

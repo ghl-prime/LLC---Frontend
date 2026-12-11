@@ -88,13 +88,13 @@ export async function AboutIntroSection() {
                         <Reveal delay={stagger(4)} className='mt-10 flex flex-wrap gap-3'>
                             <Link
                                 href={intro.primaryCta.href}
-                                className='btn-premium inline-flex h-[52px] items-center gap-2 rounded-[8px] bg-coral px-7 text-[15px] font-semibold text-white [--btn-fill:var(--color-surface)] hover:text-navy'>
+                                className='btn-primary inline-flex h-[52px] items-center gap-2 rounded-control px-7 text-[15px] font-semibold btn-premium'>
                                 {intro.primaryCta.label}
                                 <ArrowRight className='size-4' aria-hidden='true' />
                             </Link>
                             <Link
                                 href={intro.secondaryCta.href}
-                                className='btn-premium inline-flex h-[52px] items-center rounded-[8px] border border-white/40 px-7 text-[15px] font-semibold text-white [--btn-fill:var(--color-surface)] hover:text-navy'>
+                                className='btn-outline-light inline-flex h-[52px] items-center rounded-control px-7 text-[15px] font-semibold btn-premium'>
                                 {intro.secondaryCta.label}
                             </Link>
                         </Reveal>

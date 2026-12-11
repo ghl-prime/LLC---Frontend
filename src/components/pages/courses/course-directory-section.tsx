@@ -162,7 +162,7 @@ export async function CourseDirectorySection({ params }: { params: CourseListing
                             <p className='mt-2 max-w-[360px] text-sm text-ink-muted'>{copy.emptyText}</p>
                             <Link
                                 href='/courses#directory'
-                                className='btn-premium mt-6 inline-flex h-11 items-center rounded-[5px] bg-coral px-5 text-sm font-semibold text-white'>
+                                className='btn-premium mt-6 inline-flex h-11 items-center rounded-control btn-primary px-5 text-sm font-semibold'>
                                 {copy.filters.clear}
                             </Link>
                         </div>

@@ -5,7 +5,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
-import { ChevronDown, Images, MessageCircle, Star } from 'lucide-react';
+import { ChevronDown, Images, Info, MessageCircle, Star } from 'lucide-react';
 
 import { isActivePath } from '@/components/layout/nav-link';
 import { cn } from '@/lib/utils';
@@ -17,7 +17,9 @@ interface NavDropdownProps {
     className: string;
 }
 
-const ICONS: Record<string, typeof Images> = { '/reviews': Star, '/gallery': Images, '/contact': MessageCircle };
+const ICONS: Record<string, typeof Images> = {
+    '/about-us': Info,
+    '/reviews': Star, '/gallery': Images, '/contact': MessageCircle };
 const CLOSE_DELAY = 140;
 
 /**
@@ -105,7 +107,7 @@ export function NavDropdown({ label, href, items, className }: NavDropdownProps)
                 aria-hidden={!open}
                 inert={!open}
                 className={cn(
-                    'absolute top-full left-1/2 z-50 w-64 -translate-x-1/2 pt-2 transition-[opacity,translate,visibility] duration-200 ease-[cubic-bezier(0.2,0,0,1)] motion-reduce:transition-none',
+                    'absolute top-full left-1/2 z-50 w-64 -translate-x-1/2 transition-[opacity,translate,visibility] duration-200 ease-[cubic-bezier(0.2,0,0,1)] motion-reduce:transition-none',
                     open ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-1.5 opacity-0'
                 )}>
                 <ul className='rounded-[5px] border border-line bg-surface p-1.5 shadow-[0_20px_44px_-20px_rgba(32,50,106,0.4)]'>
@@ -122,7 +124,7 @@ export function NavDropdown({ label, href, items, className }: NavDropdownProps)
                                         'group flex items-center gap-3 rounded-[5px] px-3 py-2.5 transition-colors duration-150 hover:bg-surface-soft focus-visible:ring-2 focus-visible:ring-coral focus-visible:outline-none',
                                         current && 'bg-surface-soft'
                                     )}>
-                                    <span className='flex size-9 shrink-0 items-center justify-center rounded-[5px] bg-coral-soft text-coral transition-colors duration-150 group-hover:bg-coral group-hover:text-white'>
+                                    <span className='flex size-9 shrink-0 items-center justify-center rounded-[5px] bg-navy-soft text-navy transition-colors duration-150 group-hover:bg-navy group-hover:text-white'>
                                         <Glyph className='size-4' aria-hidden='true' />
                                     </span>
                                     <span className='min-w-0'>

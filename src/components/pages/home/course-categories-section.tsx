@@ -1,56 +1,83 @@
-import Image from 'next/image';
 import Link from 'next/link';
 
-import {
-    ArrowUpRight,
-    Brain,
-    Briefcase,
-    ConciergeBell,
-    Cpu,
-    GraduationCap,
-    HardHat,
-    HeartPulse,
-    LayoutGrid,
-    type LucideIcon,
-    Music,
-    Palette,
-    Scale
-} from 'lucide-react';
+import { ArrowUpRight, LayoutGrid } from 'lucide-react';
 
 import { Container } from '@/components/layout/container';
-import { Reveal, stagger } from '@/components/motion';
-import { Eyebrow, Heading, Text } from '@/components/shared/typography';
+import { RefImage } from '@/components/shared/ref-image';
+import { EyebrowPill, Heading } from '@/components/shared/typography';
 import { courseCategories as courseCategoriesFallback } from '@/content/home';
+import { referenceImages } from '@/content/reference-images';
 import { getCourseCards, getPageSection } from '@/lib/api';
-
-const ICONS: Record<string, LucideIcon> = {
-    'Business & Management': Briefcase,
-    'Computing & Technology': Cpu,
-    'Health & Social Care': HeartPulse,
-    'Hospitality & Tourism': ConciergeBell,
-    'Fashion & Creative Arts': Palette,
-    Psychology: Brain,
-    'Music and Performing Arts': Music,
-    Law: Scale,
-    'Construction & Built Environment': HardHat,
-    'Foundation & Pathways': GraduationCap
-};
-
-/** Photos for subjects whose courses have none yet. */
-const FALLBACK_IMAGES: Record<string, { src: string; alt: string }> = {
-    'Music and Performing Arts': { src: '/images/home/subjects/music.webp', alt: 'Microphone on a lit stage' }
-};
+import { cn } from '@/lib/utils';
 
 interface Category {
     name: string;
     count: number;
-    image?: { src: string; alt: string };
+    image?: { src: string; alt: string; fallback?: string; position?: string };
 }
 
 /**
- * Subject tiles built from live course data (largest first). On hover a photo from one of the subject's courses
- * fades in behind the tile under a navy wash, the text turns white and the arrow turns coral. The last tile links
- * to the full course list.
+ * Bento placement at lg (12 columns). The "All courses" tile takes cols 1-4 over two rows; the subjects fill
+ * 5 + 3, then 4 + 4 beside it, then a full row of 4 + 4 + 4.
+ */
+const SPANS = [
+    'lg:col-span-5',
+    'lg:col-span-3',
+    'lg:col-span-4',
+    'lg:col-span-4',
+    'lg:col-span-4',
+    'lg:col-span-4',
+    'lg:col-span-4'
+];
+
+/** Every tile is a link; focus uses the site's navy outline. */
+const tileBase =
+    'group relative isolate flex h-full flex-col justify-between overflow-hidden rounded-lg p-5 text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy';
+
+/**
+ * Photo layer + legibility scrim (as in the reference). The scrim is darkest where the text sits: navy-dark 95% at
+ * the bottom edge, 70% at mid height, so white text keeps at least 5.9:1 over the lightest pixel of any photo while
+ * the top of the photo stays visible. `position` keeps faces in frame (e.g. object-top for portrait-heavy photos).
+ */
+function TilePhoto({ image, scrim }: { image?: { src: string; fallback?: string; position?: string }; scrim: string }) {
+    return (
+        <>
+            {image ? (
+                <RefImage
+                    src={image.src}
+                    fallback={image.fallback}
+                    alt=''
+                    fill
+                    className={cn(
+                        '-z-20 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover:scale-100',
+                        image.position
+                    )}
+                />
+            ) : null}
+            <span aria-hidden='true' className={cn('absolute inset-0 -z-10', scrim)} />
+        </>
+    );
+}
+
+/**
+ * Arrow circle in the tile corner (it marks the tile as a link). Hover fills it white with a navy arrow: one visual
+ * change, colours only (navy on white 12.17:1; white outline on the scrim above 3:1).
+ */
+function TileArrow() {
+    return (
+        <span
+            aria-hidden='true'
+            className='absolute top-5 right-5 flex size-9 items-center justify-center rounded-full border border-white text-white transition-colors duration-150 group-hover:bg-white group-hover:text-navy motion-reduce:transition-none'>
+            <ArrowUpRight className='size-4' />
+        </span>
+    );
+}
+
+const plural = (count: number) => `${count} ${count === 1 ? 'course' : 'courses'}`;
+
+/**
+ * Asymmetric bento of subjects built from live course data (largest first). One tall "All courses" tile anchors the
+ * grid; each subject tile shows its photo under a navy scrim with the name and real course count.
  */
 export async function CourseCategoriesSection() {
     const [copy, courses] = await Promise.all([
@@ -66,130 +93,98 @@ export async function CourseCategoriesSection() {
         if (!entry.image && course.image) entry.image = { src: course.image.src, alt: course.image.alt };
         byName.set(course.category, entry);
     }
-    for (const entry of byName.values()) entry.image ??= FALLBACK_IMAGES[entry.name];
+    for (const entry of byName.values()) {
+        const reference = referenceImages.categories[entry.name];
+        if (reference) entry.image = { ...reference, fallback: entry.image?.src ?? reference.fallback };
+    }
     const all = [...byName.values()].toSorted((a, b) => b.count - a.count);
-    const shown = all.slice(0, copy.max);
-    // The "All courses" tile shows a photo plus a stack of subject thumbnails, starting with subjects not shown above.
-    const withImages = [...all.slice(copy.max), ...shown].filter((category) => category.image);
-    const allImage = withImages[0]?.image;
-    const thumbs = withImages.slice(1, 5);
+    const shown = all.slice(0, Math.min(copy.max, SPANS.length));
     const hidden = Math.max(all.length - shown.length, 0);
-    const intro = copy.intro.replace('{total}', String(courses.length)).replace('{subjects}', String(all.length));
+    const thumbs = shown.filter((category) => category.image).slice(0, 4);
 
     return (
-        <section className='bg-surface-soft py-16 lg:py-24'>
-            <Container>
-                <div className='grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] lg:items-end lg:gap-16'>
+        <section aria-labelledby='course-categories-title' className='bg-surface-soft py-16 lg:py-24'>
+            <Container size='wide'>
+                <div className='flex flex-col gap-6 md:flex-row md:items-end md:justify-between'>
                     <div>
-                        <Reveal>
-                            <Eyebrow className='inline-flex w-fit items-center gap-2 rounded-[5px] bg-white px-3 py-1.5 shadow-sm'>
-                                <LayoutGrid className='size-4' aria-hidden='true' />
-                                {copy.eyebrow}
-                            </Eyebrow>
-                        </Reveal>
-                        <Reveal delay={stagger(1)}>
-                            <Heading variant='h2' tone='ink' className='mt-4'>
-                                {copy.title}
-                            </Heading>
-                        </Reveal>
+                        <EyebrowPill icon={<LayoutGrid />}>{copy.eyebrow}</EyebrowPill>
+                        <Heading id='course-categories-title' variant='h2' tone='navy' className='mt-3'>
+                            {copy.title}
+                        </Heading>
                     </div>
-                    <Reveal delay={stagger(2)}>
-                        <Text variant='lead' className='max-w-[440px] lg:ml-auto'>
-                            {intro}
-                        </Text>
-                    </Reveal>
+                    <p className='max-w-[400px] type-body text-ink-muted'>
+                        {copy.intro.split(/(\{total\}|\{subjects\})/).map((part, index) =>
+                            part === '{total}' || part === '{subjects}' ? (
+                                <span key={index} className='font-semibold text-ink tabular-nums'>
+                                    {part === '{total}' ? courses.length : all.length}
+                                </span>
+                            ) : (
+                                part
+                            )
+                        )}
+                    </p>
                 </div>
 
-                <ul className='mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4'>
-                    {shown.map((category, index) => {
-                        const Icon = ICONS[category.name] ?? GraduationCap;
-                        return (
-                            <Reveal key={category.name} as='li' delay={stagger(index, 3)}>
-                                <Link
-                                    href={`/courses?${new URLSearchParams({ category: category.name })}`}
-                                    className='group relative isolate flex h-full min-h-[220px] flex-col overflow-hidden rounded-[5px] bg-navy-dark p-6 transition-[box-shadow,translate] duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_24px_48px_-24px_rgba(32,50,106,0.55)] focus-visible:ring-2 focus-visible:ring-coral focus-visible:outline-none motion-reduce:hover:translate-y-0'>
-                                    {category.image ? (
-                                        <Image
-                                            src={category.image.src}
+                <ul className='mt-9 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12'>
+                    <li className='reveal-on-view sm:col-span-2 lg:col-span-4 lg:row-span-2'>
+                        <Link href={copy.allHref} className={cn(tileBase, 'min-h-[320px] p-6 lg:min-h-[496px]')}>
+                            <TilePhoto
+                                image={referenceImages.categories.all}
+                                scrim='bg-linear-to-br from-crimson/90 to-navy-dark/90'
+                            />
+                            <TileArrow />
+                            <span className='flex -space-x-2.5' aria-hidden='true'>
+                                {thumbs.map((category) => (
+                                    <span
+                                        key={category.name}
+                                        className='relative size-9 overflow-hidden rounded-full border-2 border-white bg-navy-dark'>
+                                        <RefImage
+                                            src={category.image!.src}
+                                            fallback={category.image!.fallback}
                                             alt=''
                                             fill
-                                            sizes='(min-width: 1024px) 300px, 50vw'
-                                            className='-z-20 object-cover transition-[scale] duration-700 ease-out group-hover:scale-110 motion-reduce:group-hover:scale-100'
                                         />
-                                    ) : null}
-                                    <span
-                                        aria-hidden='true'
-                                        className='absolute inset-0 -z-10 bg-linear-to-t from-navy-dark via-navy-dark/70 to-navy-dark/25 transition-colors duration-500 group-hover:via-navy/60'
-                                    />
-
-                                    <span className='flex items-start justify-between'>
-                                        <span className='flex size-12 items-center justify-center rounded-[5px] bg-white/15 text-white backdrop-blur-md transition-colors duration-300 group-hover:bg-coral'>
-                                            <Icon className='size-[22px]' aria-hidden='true' />
-                                        </span>
-                                        <span className='flex size-9 items-center justify-center rounded-full border border-white/40 text-white transition-[background-color,border-color,color,rotate] duration-300 group-hover:rotate-45 group-hover:border-white group-hover:bg-white group-hover:text-navy'>
-                                            <ArrowUpRight className='size-4' aria-hidden='true' />
-                                        </span>
                                     </span>
-                                    <span aria-hidden='true' className='min-h-6 flex-1' />
-                                    <span className='font-poppins text-lg leading-snug font-semibold text-white'>
-                                        {category.name}
+                                ))}
+                                {hidden > 0 ? (
+                                    <span className='relative flex size-9 items-center justify-center rounded-full border-2 border-white bg-navy-dark text-[13px] font-semibold tabular-nums'>
+                                        +{hidden}
                                     </span>
-                                    <span className='mt-1 text-sm text-white/75'>
-                                        {category.count} {category.count === 1 ? 'course' : 'courses'}
-                                    </span>
-                                </Link>
-                            </Reveal>
-                        );
-                    })}
-
-                    <Reveal as='li' delay={stagger(shown.length, 3)}>
-                        <Link
-                            href={copy.allHref}
-                            className='group relative isolate flex h-full min-h-[220px] flex-col justify-between overflow-hidden rounded-[5px] bg-coral p-6 text-white transition-[box-shadow,translate] duration-300 hover:-translate-y-1 hover:shadow-[0_24px_48px_-24px_rgba(255,101,117,0.7)] focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2 focus-visible:outline-none motion-reduce:hover:translate-y-0'>
-                            {allImage ? (
-                                <Image
-                                    src={allImage.src}
-                                    alt=''
-                                    fill
-                                    sizes='(min-width: 1024px) 300px, 50vw'
-                                    className='-z-20 object-cover transition-[scale] duration-700 ease-out group-hover:scale-110 motion-reduce:group-hover:scale-100'
-                                />
-                            ) : null}
-                            <span
-                                aria-hidden='true'
-                                className='absolute inset-0 -z-10 bg-linear-to-br from-coral/95 via-coral/85 to-navy/80'
-                            />
-                            <span className='flex items-start justify-between'>
-                                <span className='flex -space-x-3'>
-                                    {thumbs.map((category) => (
-                                        <span
-                                            key={category.name}
-                                            className='relative size-10 overflow-hidden rounded-full border-2 border-white bg-navy transition-[translate] duration-300 group-hover:-translate-y-1'>
-                                            <Image
-                                                src={category.image!.src}
-                                                alt=''
-                                                fill
-                                                sizes='40px'
-                                                className='object-cover'
-                                            />
-                                        </span>
-                                    ))}
-                                    {hidden > 0 ? (
-                                        <span className='relative flex size-10 items-center justify-center rounded-full border-2 border-white bg-navy text-xs font-semibold'>
-                                            +{hidden}
-                                        </span>
-                                    ) : null}
-                                </span>
-                                <span className='flex size-9 items-center justify-center rounded-full border border-white/60 transition-[background-color,color,rotate] duration-300 group-hover:rotate-45 group-hover:bg-white group-hover:text-coral'>
-                                    <ArrowUpRight className='size-4' aria-hidden='true' />
-                                </span>
+                                ) : null}
                             </span>
-                            <span aria-hidden='true' className='min-h-6 flex-1' />
-                            <span className='font-poppins text-4xl font-semibold tabular-nums'>{courses.length}</span>
-                            <span className='mt-1 block font-poppins text-lg font-semibold'>{copy.allLabel}</span>
-                            <span className='mt-0.5 block text-sm text-white/85'>Across {all.length} subjects</span>
+                            <span className='mt-10 block'>
+                                <span className='block font-heading text-5xl leading-none font-semibold tabular-nums'>
+                                    {courses.length}
+                                </span>
+                                <span className='mt-3 block type-h4'>{copy.allLabel}</span>
+                                <span className='mt-1 block text-[15px]'>
+                                    Across {all.length} UK university subjects
+                                </span>
+                                <span className='mt-5 block text-[15px] font-semibold'>View full directory</span>
+                            </span>
                         </Link>
-                    </Reveal>
+                    </li>
+
+                    {shown.map((category, index) => (
+                        <li key={category.name} className={cn('reveal-on-view', SPANS[index])}>
+                            <Link
+                                href={`/courses?${new URLSearchParams({ category: category.name })}`}
+                                className={cn(tileBase, 'min-h-[220px] justify-end lg:min-h-[240px]')}>
+                                <TilePhoto
+                                    image={category.image}
+                                    scrim='bg-linear-to-t from-navy-dark/95 via-navy-dark/70 via-50% to-navy-dark/15'
+                                />
+                                {index === 0 ? (
+                                    <span className='absolute top-5 left-5 rounded-sm bg-surface px-2 py-0.5 text-[13px] font-semibold text-navy'>
+                                        Most courses
+                                    </span>
+                                ) : null}
+                                <TileArrow />
+                                <span className='type-h4'>{category.name}</span>
+                                <span className='mt-1 text-[15px] tabular-nums'>{plural(category.count)}</span>
+                            </Link>
+                        </li>
+                    ))}
                 </ul>
             </Container>
         </section>

@@ -103,7 +103,7 @@ export function CourseDetailHero({ course, image, applyCta, exploreHref, explore
                     <Reveal delay={stagger(3)} className='mt-8 flex flex-wrap gap-3'>
                         <Link
                             href={applyCta.href}
-                            className='btn-premium inline-flex h-12 items-center gap-2 rounded-[5px] bg-coral px-6 text-sm font-semibold text-white [--btn-fill:var(--color-surface)] hover:text-navy'>
+                            className='btn-premium inline-flex h-12 items-center gap-2 rounded-control btn-primary px-6 text-sm font-semibold'>
                             {applyCta.label}
                             <ArrowRight className='size-4' aria-hidden='true' />
                         </Link>
