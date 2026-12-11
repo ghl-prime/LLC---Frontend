@@ -103,7 +103,7 @@ export async function CourseSidebar({ course, facts, copy }: CourseSidebarProps)
                 <div className='flex flex-col gap-2.5 p-6 pt-3'>
                     <Link
                         href={copy.apply.href}
-                        className='btn-premium inline-flex h-12 items-center justify-center gap-2 rounded-control btn-primary text-sm font-semibold'>
+                        className='btn-primary inline-flex h-12 items-center justify-center gap-2 rounded-control text-sm font-semibold btn-premium'>
                         {copy.apply.label}
                         <ArrowRight className='size-4' aria-hidden='true' />
                     </Link>
@@ -124,7 +124,7 @@ export async function CourseSidebar({ course, facts, copy }: CourseSidebarProps)
                         <a
                             href={phone.href}
                             className='group inline-flex items-center gap-3 text-sm font-semibold text-navy transition-colors hover:text-coral'>
-                            <span className='flex size-9 items-center justify-center rounded-full bg-coral-soft text-coral transition-[rotate] group-hover:-rotate-12'>
+                            <span className='flex size-9 items-center justify-center rounded-full bg-navy-soft text-navy transition-[rotate] group-hover:-rotate-12'>
                                 <Phone className='size-4' aria-hidden='true' />
                             </span>
                             <span className='tabular-nums'>{phone.display}</span>
@@ -154,7 +154,7 @@ export async function CourseSidebar({ course, facts, copy }: CourseSidebarProps)
                                     className={cn(
                                         'group flex items-center gap-3 rounded-[5px] px-3 py-2.5 text-sm transition-[background-color,color,padding] duration-200',
                                         current
-                                            ? 'bg-coral-soft font-semibold text-navy'
+                                            ? 'bg-navy-soft font-semibold text-navy'
                                             : 'text-ink hover:bg-surface-soft hover:pl-4 hover:text-navy'
                                     )}>
                                     <SubjectIcon
@@ -163,9 +163,7 @@ export async function CourseSidebar({ course, facts, copy }: CourseSidebarProps)
                                     />
                                     <span className='min-w-0 flex-1 truncate'>{name}</span>
                                     {current ? (
-                                        <span className='rounded-full bg-coral px-2 py-0.5 text-[10px] font-semibold text-white'>
-                                            {copy.currentLabel}
-                                        </span>
+                                        <span className='badge'>{copy.currentLabel}</span>
                                     ) : (
                                         <span className='text-xs text-ink-muted tabular-nums'>{count}</span>
                                     )}

@@ -25,7 +25,7 @@ export interface PopularCourse {
 }
 
 /** Delay between automatic slides. */
-const AUTOPLAY_MS = 5000;
+const AUTOPLAY_MS = 1000;
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 function shortDuration(duration: string) {
@@ -36,13 +36,11 @@ const pad = (value: number) => String(value).padStart(2, '0');
 
 /**
  * Navy course card (white text): a tall inset photo with the subject chip, then the title, a two-line summary, level
- * and duration chips, and a "View course" row pinned to the bottom. The whole card is one link. Hover (client request): the
- * card turns coral (background and border), the coral image chip and arrow tile switch to navy, the arrow becomes an
- * up-right "open" arrow, and the photo eases in.
+ * and duration chips, and a "View course" row pinned to the bottom. The whole card is one link. Hover: the photo zooms in slightly and the arrow tile turns white with an up-right arrow.
  */
 function CourseCard({ course, ctaLabel }: { course: PopularCourse; ctaLabel: string }) {
     return (
-        <article className='group relative flex h-full flex-col rounded-xl border border-navy bg-navy p-3 text-white transition-colors duration-300 hover:border-coral hover:bg-coral'>
+        <article className='group relative flex h-full flex-col rounded-xl border border-navy bg-navy p-3 text-white'>
             <div className='relative aspect-4/3 overflow-hidden rounded-lg bg-navy-dark'>
                 {course.image ? (
                     <Image
@@ -50,10 +48,10 @@ function CourseCard({ course, ctaLabel }: { course: PopularCourse; ctaLabel: str
                         alt={course.image.alt}
                         fill
                         sizes='(min-width: 1024px) 420px, (min-width: 640px) 50vw, 88vw'
-                        className='object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05] motion-reduce:transition-none'
+                        className='object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06] motion-reduce:transition-none'
                     />
                 ) : null}
-                <span className='absolute top-3 left-3 max-w-[calc(100%-1.5rem)] truncate rounded-md bg-coral px-3 py-1.5 text-[13px] font-semibold text-white transition-colors duration-300 group-hover:bg-navy'>
+                <span className='absolute top-3 left-3 badge max-w-[calc(100%-1.5rem)] truncate'>
                     {course.category}
                 </span>
             </div>
@@ -67,19 +65,19 @@ function CourseCard({ course, ctaLabel }: { course: PopularCourse; ctaLabel: str
                     </Link>
                 </h3>
                 {course.description ? (
-                    <p className='mt-2 line-clamp-2 min-h-12 text-[15px] leading-6 text-on-dark-muted transition-colors duration-300 group-hover:text-white'>
+                    <p className='mt-2 line-clamp-2 min-h-12 text-[15px] leading-6 text-on-dark-muted'>
                         {course.description}
                     </p>
                 ) : null}
                 <div className='mt-4 mb-6 flex flex-wrap gap-2 text-[13px] font-medium text-white'>
                     {course.level ? (
-                        <span className='inline-flex items-center gap-1.5 rounded-md bg-white/10 px-2.5 py-1.5 transition-colors duration-300 group-hover:bg-white/20'>
+                        <span className='inline-flex items-center gap-1.5 rounded-md bg-white/10 px-2.5 py-1.5'>
                             <GraduationCap className='size-4' aria-hidden='true' />
                             {course.level}
                         </span>
                     ) : null}
                     {course.duration ? (
-                        <span className='inline-flex items-center gap-1.5 rounded-md bg-white/10 px-2.5 py-1.5 transition-colors duration-300 group-hover:bg-white/20'>
+                        <span className='inline-flex items-center gap-1.5 rounded-md bg-white/10 px-2.5 py-1.5'>
                             <Clock3 className='size-4' aria-hidden='true' />
                             {shortDuration(course.duration)}
                         </span>
@@ -87,7 +85,7 @@ function CourseCard({ course, ctaLabel }: { course: PopularCourse; ctaLabel: str
                 </div>
                 <span className='mt-auto flex items-center justify-between border-t border-white/15 pt-4 text-[16px] font-semibold'>
                     {ctaLabel}
-                    <span className='flex size-10 items-center justify-center rounded-md bg-coral transition-colors duration-300 group-hover:bg-navy'>
+                    <span className='flex size-10 items-center justify-center rounded-md bg-coral transition-colors duration-200 group-hover:bg-surface group-hover:text-navy'>
                         <ArrowRight className='size-4 group-hover:hidden' aria-hidden='true' />
                         <ArrowUpRight className='hidden size-5 group-hover:block' aria-hidden='true' />
                     </span>

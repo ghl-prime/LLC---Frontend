@@ -1,10 +1,10 @@
 import Link from 'next/link';
 
-import { ChevronLeft, ChevronRight, LayoutGrid, SearchX } from 'lucide-react';
+import { ChevronLeft, ChevronRight, SearchX } from 'lucide-react';
 
 import { Container } from '@/components/layout/container';
 import { Reveal, stagger } from '@/components/motion';
-import { Eyebrow, Heading, Text } from '@/components/shared/typography';
+import { EyebrowPill, Heading, LlcCrest, Text } from '@/components/shared/typography';
 import { coursesPage as coursesPageFallback, coursesExplorer as explorerFallback } from '@/content/courses';
 import { type CourseListingParams, getCourseCards, getCourseListing, getPageSection } from '@/lib/api';
 import { SUBJECT_FALLBACK_IMAGES } from '@/lib/subject-icons';
@@ -112,10 +112,7 @@ export async function CourseDirectorySection({ params }: { params: CourseListing
             <Container>
                 <div className='mb-8'>
                     <Reveal>
-                        <Eyebrow className='inline-flex w-fit items-center gap-2 rounded-[5px] bg-white px-3 py-1.5 shadow-sm'>
-                            <LayoutGrid className='size-4' aria-hidden='true' />
-                            {copy.directoryEyebrow}
-                        </Eyebrow>
+                        <EyebrowPill icon={<LlcCrest />}>{copy.directoryEyebrow}</EyebrowPill>
                     </Reveal>
                     <Reveal delay={stagger(1)}>
                         <Heading variant='h2' tone='ink' className='mt-4'>
@@ -155,14 +152,14 @@ export async function CourseDirectorySection({ params }: { params: CourseListing
                         </ul>
                     ) : (
                         <div className='flex animate-rise-in flex-col items-center rounded-[5px] border border-dashed border-line bg-white px-6 py-16 text-center'>
-                            <span className='flex size-14 items-center justify-center rounded-full bg-coral-soft text-coral'>
+                            <span className='flex size-14 items-center justify-center rounded-full bg-navy-soft text-navy'>
                                 <SearchX className='size-6' aria-hidden='true' />
                             </span>
                             <p className='mt-5 font-poppins text-lg font-semibold text-navy'>{copy.emptyTitle}</p>
                             <p className='mt-2 max-w-[360px] text-sm text-ink-muted'>{copy.emptyText}</p>
                             <Link
                                 href='/courses#directory'
-                                className='btn-premium mt-6 inline-flex h-11 items-center rounded-control btn-primary px-5 text-sm font-semibold'>
+                                className='btn-primary mt-6 inline-flex h-11 items-center rounded-control px-5 text-sm font-semibold btn-premium'>
                                 {copy.filters.clear}
                             </Link>
                         </div>

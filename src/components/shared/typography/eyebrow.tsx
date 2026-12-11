@@ -80,11 +80,7 @@ export function EyebrowPill({ icon, badge, children, className }: EyebrowPillPro
                     {icon}
                 </span>
             ) : null}
-            {badge ? (
-                <span className='inline-flex shrink-0 items-center gap-1 rounded-sm bg-crimson px-2 py-0.5 text-[13px] leading-5 text-white tabular-nums'>
-                    {badge}
-                </span>
-            ) : null}
+            {badge ? <span className='badge shrink-0'>{badge}</span> : null}
             {children}
         </p>
     );

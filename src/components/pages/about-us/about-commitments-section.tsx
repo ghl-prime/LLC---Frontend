@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { ArrowUpRight, Compass, Eye, FileCheck2, type LucideIcon, Scale, ShieldCheck, University } from 'lucide-react';
 
 import { Container } from '@/components/layout/container';
-import { Eyebrow, Heading } from '@/components/shared/typography';
+import { EyebrowPill, Heading, LlcCrest } from '@/components/shared/typography';
 import {
     aboutHelp as helpFallback,
     missionVision as missionVisionFallback,
@@ -40,9 +40,9 @@ export async function AboutCommitmentsSection() {
             icon: Eye,
             title: missionVision.vision.title,
             text: missionVision.vision.text,
-            box: 'bg-coral-soft text-navy',
-            tile: 'bg-coral text-white',
-            muted: 'text-navy/80'
+            box: 'bg-surface text-navy',
+            tile: 'bg-navy text-white',
+            muted: 'text-ink-muted'
         },
         {
             icon: ShieldCheck,
@@ -77,7 +77,9 @@ export async function AboutCommitmentsSection() {
 
                 <div className='mt-16 mb-8 flex flex-wrap items-end justify-between gap-4 lg:mt-20'>
                     <div>
-                        <Eyebrow className='mb-2'>{help.eyebrow}</Eyebrow>
+                        <EyebrowPill className='mb-4' icon={<LlcCrest />}>
+                            {help.eyebrow}
+                        </EyebrowPill>
                         <Heading as='h2' variant='h2'>
                             {help.title}
                         </Heading>

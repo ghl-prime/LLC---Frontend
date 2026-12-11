@@ -13,8 +13,30 @@ import type { Course } from '@/types';
 import { RiseIn } from './stats-bento-motion';
 import { type IndexCourse, SubjectIndex } from './subject-index';
 
+/** Courses with a local subject-card photo in `public/images/subjects/<slug>.webp`. */
+const SUBJECT_IMAGES = new Set([
+    'ba-hons-criminology-and-psychology',
+    'ba-hons-graphic-design',
+    'bsc-hons-accounting-and-finance',
+    'bsc-hons-computing',
+    'bsc-hons-digital-marketing-and-management',
+    'bsc-hons-project-management',
+    'bsc-hons-psychology',
+    'bsc-hons-supply-chain-management',
+    'foundation-degree-business-and-innovation-fda',
+    'foundation-degree-computing-and-digital-futures-fdsc',
+    'foundation-degree-health-and-care-management-fdsc',
+    'foundation-degree-hospitality-and-event-management-fda',
+    'hnd-construction-management',
+    'hnd-digital-technologies-cyber-security',
+    'llb-hons-law',
+    'tourism-and-events-management-fda'
+]);
+
 function toIndexCourse(course: Course): IndexCourse {
-    const photo = course.image ?? course.heroImage;
+    const photo = SUBJECT_IMAGES.has(course.slug)
+        ? { src: `/images/subjects/${course.slug}.webp`, alt: course.title }
+        : (course.image ?? course.heroImage);
     return {
         slug: course.slug,
         title: course.title,

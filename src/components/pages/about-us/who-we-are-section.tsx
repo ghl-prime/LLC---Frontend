@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { ArrowUpRight, MapPin, Target } from 'lucide-react';
 
 import { Container } from '@/components/layout/container';
-import { Eyebrow, Heading, Text } from '@/components/shared/typography';
+import { EyebrowPill, Heading, LlcCrest, Text } from '@/components/shared/typography';
 import { missionVision as missionVisionFallback, aboutWhoWeAre as whoFallback } from '@/content/about-us';
 import { getPageSection } from '@/lib/api';
 import { siteConfig } from '@/lib/site-config';
@@ -19,7 +19,9 @@ export async function WhoWeAreSection() {
         <section className='border-y border-line bg-surface-soft py-16 lg:py-24'>
             <Container size='wide' className='grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-16'>
                 <div className='lg:col-span-7'>
-                    <Eyebrow className='mb-2'>{who.eyebrow}</Eyebrow>
+                    <EyebrowPill className='mb-4' icon={<LlcCrest />}>
+                        {who.eyebrow}
+                    </EyebrowPill>
                     <Heading as='h2' variant='h2' balance className='max-w-[34rem]'>
                         {who.title}
                     </Heading>

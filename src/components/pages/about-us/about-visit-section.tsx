@@ -1,9 +1,9 @@
 import Link from 'next/link';
 
-import { Building2, Check, Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowRight, Check, Mail, MapPin, Phone } from 'lucide-react';
 
 import { Container } from '@/components/layout/container';
-import { Eyebrow, Heading } from '@/components/shared/typography';
+import { EyebrowPill, Heading, LlcCrest } from '@/components/shared/typography';
 import { Button } from '@/components/ui/button';
 import { aboutVisit as visitFallback } from '@/content/about-us';
 import { getPageSection } from '@/lib/api';
@@ -18,10 +18,9 @@ export async function AboutVisitSection() {
         <section className='bg-navy-dark py-16 text-white lg:py-24'>
             <Container size='wide' className='grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-16'>
                 <div className='lg:col-span-7'>
-                    <Eyebrow className='mb-4 inline-flex w-fit items-center gap-2 rounded-[5px] bg-white px-3 py-1.5 text-navy'>
-                        <Building2 className='size-4' aria-hidden='true' />
+                    <EyebrowPill className='mb-4' icon={<LlcCrest />}>
                         {visit.eyebrow}
-                    </Eyebrow>
+                    </EyebrowPill>
                     <Heading as='h2' variant='h2' tone='white' balance className='lg:text-[40px] lg:leading-[1.15]'>
                         {visit.title}
                     </Heading>
@@ -29,13 +28,13 @@ export async function AboutVisitSection() {
                         {visit.description}
                     </p>
                     <div className='mt-8 flex flex-wrap gap-3'>
-                        <Button asChild variant='primaryOnDark'>
-                            <Link href={visit.primaryCta.href}>{visit.primaryCta.label}</Link>
+                        <Button asChild variant='primary' size='cta'>
+                            <Link href={visit.primaryCta.href}>
+                                {visit.primaryCta.label}
+                                <ArrowRight className='size-4' aria-hidden='true' />
+                            </Link>
                         </Button>
-                        <Button
-                            asChild
-                            variant='outline'
-                            className='border-white/30 bg-transparent text-white hover:bg-white hover:text-navy'>
+                        <Button asChild variant='outlineOnDark' size='cta'>
                             <Link href={visit.secondaryCta.href}>{visit.secondaryCta.label}</Link>
                         </Button>
                     </div>

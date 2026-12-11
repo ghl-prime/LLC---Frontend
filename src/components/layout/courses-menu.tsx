@@ -1,14 +1,12 @@
 'use client';
 
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
-import { ArrowRight, ArrowUpRight, ChevronDown, Clock3 } from 'lucide-react';
+import { ArrowRight, ChevronDown, ChevronRight } from 'lucide-react';
 
-import { Container } from '@/components/layout/container';
 import { isActivePath } from '@/components/layout/nav-link';
 import { SubjectIcon } from '@/lib/subject-icons';
 import { cn } from '@/lib/utils';
@@ -27,6 +25,8 @@ export interface MenuSubject {
     href: string;
     /** Study levels with their course counts, most common first. */
     levels: ReadonlyArray<{ name: string; count: number }>;
+    /** Photo of one of the subject's courses, shown behind the course list. */
+    image?: { src: string; alt: string };
     /** A few courses per level (the menu shows up to `ROWS`; "View all" covers the rest). */
     courses: ReadonlyArray<MenuCourse>;
 }
@@ -40,14 +40,24 @@ interface CoursesMenuProps {
     className: string;
 }
 
-const ROWS = 6;
+const ROWS = 5;
+
+/** `Level 4 Diploma` → `L4`; other level names keep a short form. */
+function levelBadge(level: string) {
+    const number = /level\s*(\d)/i.exec(level)?.[1];
+    if (number) return `L${number}`;
+    if (/^undergraduate/i.test(level)) return 'UG';
+    if (/^postgraduate/i.test(level)) return 'PG';
+    if (/apprenticeship/i.test(level)) return 'DA';
+    return level;
+}
 const OPEN_DELAY = 90;
 const CLOSE_DELAY = 160;
 
 /**
  * Desktop "Courses" mega menu. The label stays a link to /courses; hovering (or the chevron button, for keyboard
- * and touch) opens a panel under the header: subjects on the left, the active subject's courses with study-level
- * filters in the middle, and an adviser card on the right. Escape, an outside click or navigating closes it.
+ * and touch) opens a navy panel under the header: subjects on the left, and on the right the active subject's
+ * courses over a veiled photo of that subject. Escape, an outside click or navigating closes it.
  */
 export function CoursesMenu({ label, href, subjects, total, adviser, className }: CoursesMenuProps) {
     const pathname = usePathname();
@@ -57,22 +67,13 @@ export function CoursesMenu({ label, href, subjects, total, adviser, className }
     const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
     const [open, setOpen] = useState(false);
     const [active, setActive] = useState(0);
-    const [level, setLevel] = useState<string | null>(null);
 
     const subject = subjects[active] ?? subjects[0];
-    const rows = (level ? subject.courses.filter((course) => course.level === level) : subject.courses).slice(0, ROWS);
-    const levelCount = level ? (subject.levels.find((item) => item.name === level)?.count ?? 0) : subject.count;
-    const viewAllHref = level
-        ? `/courses?${new URLSearchParams({ category: subject.name, level })}#directory`
-        : subject.href;
+    const rows = subject?.courses.slice(0, ROWS) ?? [];
 
     const schedule = (next: boolean) => {
         if (timer.current) clearTimeout(timer.current);
         timer.current = setTimeout(() => setOpen(next), next ? OPEN_DELAY : CLOSE_DELAY);
-    };
-    const pick = (index: number) => {
-        setActive(index);
-        setLevel(null);
     };
 
     // Close on navigation (reset during render when the path changes, rather than in an effect).
@@ -101,6 +102,25 @@ export function CoursesMenu({ label, href, subjects, total, adviser, className }
         };
     }, [open]);
 
+    // Span the panel from the first to the last main nav link.
+    const panelRef = useRef<HTMLDivElement | null>(null);
+    useLayoutEffect(() => {
+        if (!open) return;
+        const place = () => {
+            const panel = panelRef.current;
+            const nav = wrapRef.current?.closest('nav');
+            const parent = panel?.offsetParent;
+            if (!panel || !nav || !parent) return;
+            const navBox = nav.getBoundingClientRect();
+            const parentBox = parent.getBoundingClientRect();
+            panel.style.left = `${navBox.left - parentBox.left}px`;
+            panel.style.width = `${navBox.width}px`;
+        };
+        place();
+        window.addEventListener('resize', place);
+        return () => window.removeEventListener('resize', place);
+    }, [open]);
+
     useEffect(
         () => () => {
             if (timer.current) clearTimeout(timer.current);
@@ -120,7 +140,7 @@ export function CoursesMenu({ label, href, subjects, total, adviser, className }
             <Link
                 href={href}
                 aria-current={isActive ? 'page' : undefined}
-                className={cn(className, isActive || open ? 'text-coral' : 'text-text hover:text-coral')}>
+                className={cn(className, isActive || open ? 'text-primary' : 'text-text hover:text-primary')}>
                 {label}
             </Link>
             <button
@@ -130,15 +150,16 @@ export function CoursesMenu({ label, href, subjects, total, adviser, className }
                 aria-controls={panelId}
                 aria-label={`${open ? 'Close' : 'Open'} ${label} menu`}
                 onClick={() => setOpen((value) => !value)}
-                className='ml-0.5 flex size-6 items-center justify-center rounded-[4px] text-ink-muted transition-colors duration-150 hover:text-coral focus-visible:ring-2 focus-visible:ring-coral focus-visible:outline-none'>
+                className='ml-0.5 flex size-6 items-center justify-center rounded-[4px] text-ink-muted transition-colors duration-150 hover:text-primary focus-visible:ring-2 focus-visible:ring-coral focus-visible:outline-none'>
                 <ChevronDown
-                    className={cn('size-4 transition-transform duration-200', open && 'rotate-180 text-coral')}
+                    className={cn('size-4 transition-transform duration-200', open && 'rotate-180 text-primary')}
                     aria-hidden='true'
                 />
             </button>
 
             <div
                 id={panelId}
+                ref={panelRef}
                 aria-hidden={!open}
                 inert={!open}
                 onClick={(event) => {
@@ -146,38 +167,53 @@ export function CoursesMenu({ label, href, subjects, total, adviser, className }
                     if ((event.target as HTMLElement).closest('a')) setOpen(false);
                 }}
                 className={cn(
-                    'pointer-events-none absolute inset-x-0 top-full transition-[opacity,translate,visibility] duration-200 ease-[cubic-bezier(0.2,0,0,1)] motion-reduce:transition-none',
+                    'pointer-events-none absolute top-full transition-[opacity,translate,visibility] duration-200 ease-[cubic-bezier(0.2,0,0,1)] motion-reduce:transition-none',
                     open ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-2 opacity-0'
                 )}>
-                <Container size='wide'>
+                <div>
                     {/* Flush with the header's bottom edge, so there is no gap for the pointer to fall through. */}
                     <div className='pointer-events-auto'>
-                        <div className='overflow-hidden rounded-b-[5px] border border-t-0 border-line bg-surface shadow-[0_24px_60px_-24px_rgba(32,50,106,0.35)]'>
-                            <div className='grid grid-cols-[288px_minmax(0,1fr)_232px]'>
-                                {/* Subjects: white on solid coral (client request); the active / hovered row is solid navy (white on navy 12.17:1). */}
-                                <ul className='grid content-start gap-0.5 bg-coral p-3'>
+                        <div className='rounded-b-lg border border-t-0 border-line bg-surface p-6 text-navy shadow-float'>
+                            <div className='flex items-center justify-between gap-6'>
+                                <div>
+                                    <p className='font-heading text-[17px] font-semibold'>Explore courses</p>
+                                    <p className='mt-0.5 text-[13px] text-ink-muted tabular-nums'>
+                                        {total} qualifications across {subjects.length} subject areas
+                                    </p>
+                                </div>
+                                <Link
+                                    href='/courses'
+                                    className='inline-flex h-11 items-center gap-2 rounded-control border border-line px-5 text-[15px] font-semibold text-navy transition-colors duration-150 hover:bg-navy hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy'>
+                                    View all courses
+                                    <ArrowRight className='size-4' aria-hidden='true' />
+                                </Link>
+                            </div>
+
+                            <div className='mt-5 grid grid-cols-[minmax(0,300px)_minmax(0,1fr)] gap-5'>
+                                {/* Subjects */}
+                                <ul className='grid content-start gap-1'>
                                     {subjects.map((item, index) => {
                                         const current = index === active;
                                         return (
                                             <li key={item.name}>
                                                 <Link
                                                     href={item.href}
-                                                    onPointerEnter={() => pick(index)}
-                                                    onFocus={() => pick(index)}
+                                                    onPointerEnter={() => setActive(index)}
+                                                    onFocus={() => setActive(index)}
                                                     aria-current={current ? 'true' : undefined}
                                                     className={cn(
-                                                        'flex items-center gap-3 rounded-[5px] py-2.5 pr-4 pl-3 text-sm text-white transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none focus-visible:ring-inset',
-                                                        current ? 'bg-navy font-semibold' : 'hover:bg-navy'
+                                                        'flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-navy',
+                                                        current
+                                                            ? 'bg-navy text-white'
+                                                            : 'text-navy hover:bg-navy hover:text-white'
                                                     )}>
                                                     <SubjectIcon
                                                         subject={item.name}
-                                                        className={cn('size-[18px] shrink-0 text-white')}
+                                                        className='size-[18px] shrink-0'
                                                         aria-hidden='true'
                                                     />
                                                     <span className='min-w-0 flex-1 truncate'>{item.name}</span>
-                                                    <span className={cn('text-xs font-normal text-white tabular-nums')}>
-                                                        {item.count}
-                                                    </span>
+                                                    <ChevronRight className='size-4 shrink-0' aria-hidden='true' />
                                                 </Link>
                                             </li>
                                         );
@@ -185,148 +221,63 @@ export function CoursesMenu({ label, href, subjects, total, adviser, className }
                                 </ul>
 
                                 {/* Active subject */}
-                                <div className='flex min-w-0 flex-col px-8 pt-6 pb-5'>
-                                    <div className='flex items-end justify-between gap-6 border-b border-line'>
-                                        <div className='min-w-0 pb-3'>
-                                            <p className='font-heading text-xl leading-tight font-semibold text-navy'>
+                                <div className='flex min-h-[380px] min-w-0 flex-col rounded-lg bg-surface-soft p-6'>
+                                    <div className='flex items-start gap-3'>
+                                        <SubjectIcon
+                                            subject={subject.name}
+                                            className='mt-0.5 size-5 shrink-0'
+                                            aria-hidden='true'
+                                        />
+                                        <div>
+                                            <p className='font-heading text-[17px] leading-6 font-semibold'>
                                                 {subject.name}
                                             </p>
-                                            {subject.levels.length > 1 ? (
-                                                <div
-                                                    role='group'
-                                                    aria-label='Filter by study level'
-                                                    className='mt-3 -mb-3 flex [scrollbar-width:none] gap-x-5 overflow-x-auto [mask-image:linear-gradient(to_right,black_calc(100%-3rem),transparent)] pr-8'>
-                                                    {[
-                                                        { name: null, label: 'All levels', count: subject.count },
-                                                        ...subject.levels.map((item) => ({
-                                                            name: item.name,
-                                                            label: item.name,
-                                                            count: item.count
-                                                        }))
-                                                    ].map((chip) => {
-                                                        const selected = level === chip.name;
-                                                        return (
-                                                            <button
-                                                                key={chip.label}
-                                                                type='button'
-                                                                aria-pressed={selected}
-                                                                onClick={() => setLevel(chip.name)}
-                                                                className={cn(
-                                                                    'relative shrink-0 pb-3 text-[13px] whitespace-nowrap transition-colors duration-150 focus-visible:text-coral focus-visible:outline-none',
-                                                                    selected
-                                                                        ? 'font-semibold text-navy'
-                                                                        : 'text-ink-muted hover:text-navy'
-                                                                )}>
-                                                                {chip.label}{' '}
-                                                                <span className='text-ink-muted/80 tabular-nums'>
-                                                                    {chip.count}
-                                                                </span>
-                                                                <span
-                                                                    aria-hidden='true'
-                                                                    className={cn(
-                                                                        'absolute inset-x-0 bottom-0 h-0.5 origin-left bg-coral transition-transform duration-200',
-                                                                        selected ? 'scale-x-100' : 'scale-x-0'
-                                                                    )}
-                                                                />
-                                                            </button>
-                                                        );
-                                                    })}
-                                                </div>
-                                            ) : (
-                                                <p className='mt-1 text-sm text-ink-muted tabular-nums'>
-                                                    {subject.count} {subject.count === 1 ? 'course' : 'courses'}
-                                                </p>
-                                            )}
+                                            <p className='mt-0.5 text-[13px] text-ink-muted tabular-nums'>
+                                                {subject.count}{' '}
+                                                {subject.count === 1 ? 'qualification' : 'qualifications'}
+                                                {', '}
+                                                {subject.levels.map((item) => item.name).join(', ')}
+                                            </p>
                                         </div>
                                     </div>
 
                                     <ul
-                                        key={`${subject.name}-${level ?? 'all'}`}
-                                        className='mt-2 grid grid-cols-2 gap-x-4 motion-safe:animate-in motion-safe:duration-200 motion-safe:fade-in-0'>
+                                        key={subject.name}
+                                        className='mt-5 grid grid-cols-1 gap-2 motion-safe:animate-in motion-safe:duration-200 motion-safe:fade-in-0'>
                                         {rows.map((course) => (
                                             <li key={course.href}>
                                                 <Link
                                                     href={course.href}
-                                                    className='group/item -mx-3 flex items-center gap-3 rounded-[5px] px-3 py-2.5 transition-colors duration-150 hover:bg-surface-soft focus-visible:ring-2 focus-visible:ring-coral focus-visible:outline-none'>
-                                                    <span className='min-w-0 flex-1'>
-                                                        <span className='block truncate text-sm font-medium text-navy'>
-                                                            {course.title}
-                                                        </span>
-                                                        <span className='mt-0.5 flex items-center gap-1.5 overflow-hidden text-xs whitespace-nowrap text-ink-muted'>
-                                                            {course.level}
-                                                            {course.duration ? (
-                                                                <>
-                                                                    <span
-                                                                        aria-hidden='true'
-                                                                        className='size-[3px] rounded-full bg-line'
-                                                                    />
-                                                                    <Clock3 className='size-3' aria-hidden='true' />
-                                                                    {course.duration}
-                                                                </>
-                                                            ) : null}
-                                                        </span>
+                                                    className='group flex items-center gap-3 rounded-md bg-surface px-3 py-2.5 text-sm font-semibold text-navy transition-colors duration-150 hover:bg-navy hover:text-white focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-navy'>
+                                                    <span className='shrink-0 rounded-sm bg-navy-soft px-1.5 py-0.5 text-[12px] leading-4 text-navy tabular-nums'>
+                                                        {levelBadge(course.level)}
                                                     </span>
-                                                    <ArrowUpRight
-                                                        className='size-4 shrink-0 text-coral opacity-0 transition-[opacity,translate] duration-150 group-hover/item:translate-x-0.5 group-hover/item:-translate-y-0.5 group-hover/item:opacity-100'
-                                                        aria-hidden='true'
-                                                    />
+                                                    <span className='min-w-0 flex-1 truncate'>{course.title}</span>
                                                 </Link>
                                             </li>
                                         ))}
                                     </ul>
 
                                     <Link
-                                        href={viewAllHref}
-                                        className='group/item mt-auto inline-flex w-fit items-center gap-1.5 pt-4 text-sm font-semibold text-coral focus-visible:ring-2 focus-visible:ring-coral focus-visible:outline-none'>
-                                        View all {levelCount} {level ? `${level} ` : ''}
-                                        {levelCount === 1 ? 'course' : 'courses'}
-                                        <ArrowRight
-                                            className='size-4 transition-transform duration-150 group-hover/item:translate-x-0.5'
-                                            aria-hidden='true'
-                                        />
+                                        href={subject.href}
+                                        className='mt-5 inline-flex w-fit items-center gap-1.5 text-[15px] font-semibold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy'>
+                                        Explore {subject.name}
+                                        <ArrowRight className='size-4' aria-hidden='true' />
                                     </Link>
-                                </div>
 
-                                {/* Adviser */}
-                                <aside className='flex flex-col border-l border-line p-4'>
-                                    <div className='relative min-h-40 flex-1 overflow-hidden rounded-[5px]'>
-                                        <Image
-                                            src={adviser.image.src}
-                                            alt={adviser.image.alt}
-                                            fill
-                                            sizes='200px'
-                                            className='object-cover object-[center_35%]'
-                                        />
-                                    </div>
-                                    <p className='mt-4 font-heading text-base font-semibold text-navy'>
-                                        {adviser.title}
+                                    <p className='mt-auto pt-5 text-[13px] text-ink-muted'>
+                                        {adviser.title}{' '}
+                                        <Link
+                                            href={adviser.cta.href}
+                                            className='font-semibold text-navy underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy'>
+                                            {adviser.cta.label}
+                                        </Link>
                                     </p>
-                                    <p className='mt-1 text-[13px] leading-relaxed text-ink-muted'>{adviser.text}</p>
-                                    <Link
-                                        href={adviser.cta.href}
-                                        className='btn-secondary mt-4 inline-flex h-10 w-full items-center justify-center rounded-control text-sm font-semibold btn-premium'>
-                                        {adviser.cta.label}
-                                    </Link>
-                                </aside>
-                            </div>
-
-                            <div className='flex items-center justify-between border-t border-line bg-surface-soft px-6 py-3 text-sm'>
-                                <span className='text-ink-muted tabular-nums'>
-                                    {total} courses across {subjects.length} subject areas
-                                </span>
-                                <Link
-                                    href='/courses'
-                                    className='group/item inline-flex items-center gap-1.5 font-semibold text-navy hover:text-coral focus-visible:ring-2 focus-visible:ring-coral focus-visible:outline-none'>
-                                    Browse all courses
-                                    <ArrowRight
-                                        className='size-4 transition-transform duration-150 group-hover/item:translate-x-0.5'
-                                        aria-hidden='true'
-                                    />
-                                </Link>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </Container>
+                </div>
             </div>
         </div>
     );

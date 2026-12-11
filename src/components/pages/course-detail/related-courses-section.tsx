@@ -1,11 +1,11 @@
 import Link from 'next/link';
 
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 import { Container } from '@/components/layout/container';
 import { Reveal, stagger } from '@/components/motion';
 import { CourseCard } from '@/components/pages/courses/course-card';
-import { Eyebrow, Heading } from '@/components/shared/typography';
+import { EyebrowPill, Heading, LlcCrest } from '@/components/shared/typography';
 import { getRelatedCourses } from '@/lib/api';
 
 /** "You may also like": related courses (same subject first) as course-finder cards. Hidden when empty. */
@@ -18,10 +18,7 @@ export async function RelatedCoursesSection({ slug, title = 'Related courses' }:
                 <div className='mb-10 flex flex-wrap items-end justify-between gap-4'>
                     <div>
                         <Reveal>
-                            <Eyebrow className='inline-flex w-fit items-center gap-2 rounded-[5px] bg-coral-soft px-3 py-1.5'>
-                                <Sparkles className='size-4' aria-hidden='true' />
-                                Related courses
-                            </Eyebrow>
+                            <EyebrowPill icon={<LlcCrest />}>Related courses</EyebrowPill>
                         </Reveal>
                         <Reveal delay={stagger(1)}>
                             <Heading as='h2' variant='h2' tone='ink' id='related-courses-title' className='mt-4'>

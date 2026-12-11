@@ -1,10 +1,13 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
-import { ArrowRight, Check, ChevronRight, Mail, MessageCircle, Phone } from 'lucide-react';
+import { ArrowRight, Check, ChevronRight, Mail, Phone } from 'lucide-react';
 
 import { Container } from '@/components/layout/container';
+import { BrandGlyph } from '@/components/layout/social-icon';
 import { Reveal, stagger } from '@/components/motion';
+import { EyebrowPill, LlcCrest } from '@/components/shared/typography';
+import { Button } from '@/components/ui/button';
 import {
     applicationSubmission as applicationFallback,
     documentVerification as documentsFallback,
@@ -17,8 +20,6 @@ import { getPageSection, getSiteConfig } from '@/lib/api';
 
 import { JourneyRail } from './journey-rail';
 
-const eyebrowClass =
-    'inline-flex w-fit items-center gap-2 rounded-[5px] bg-coral-soft px-3 py-1.5 text-sm font-semibold text-coral';
 const stageTitle = 'mt-4 font-poppins text-[28px] leading-tight font-semibold text-balance text-navy sm:text-[36px]';
 
 /** Photo hero under a navy overlay; a glass card previews the four stages and links into them. */
@@ -60,9 +61,7 @@ export async function ServicesHero() {
                 <div className='mt-10 grid items-center gap-12 lg:mt-14 lg:grid-cols-12 lg:gap-10'>
                     <div className='lg:col-span-7'>
                         <Reveal>
-                            <p className='inline-flex w-fit rounded-[5px] border border-white/20 bg-white/10 px-3 py-1.5 text-sm font-semibold backdrop-blur-sm'>
-                                {hero.title}
-                            </p>
+                            <EyebrowPill icon={<LlcCrest />}>{hero.title}</EyebrowPill>
                         </Reveal>
                         <Reveal delay={stagger(1)}>
                             <h1 className='mt-6 max-w-[22ch] font-poppins text-[32px] leading-[1.1] font-semibold text-balance sm:text-[44px] lg:text-[50px]'>
@@ -75,16 +74,15 @@ export async function ServicesHero() {
                             </p>
                         </Reveal>
                         <Reveal delay={stagger(3)} className='mt-9 flex flex-wrap gap-3'>
-                            <Link
-                                href={journey.primaryCta.href}
-                                className='btn-premium inline-flex h-12 items-center rounded-control btn-primary px-6 text-sm font-semibold'>
-                                {journey.primaryCta.label}
-                            </Link>
-                            <a
-                                href={journey.secondaryCta.href}
-                                className='btn-premium btn-outline-light inline-flex h-12 items-center rounded-control px-6 text-sm font-semibold'>
-                                {journey.secondaryCta.label}
-                            </a>
+                            <Button asChild variant='primary' size='cta'>
+                                <Link href={journey.primaryCta.href}>
+                                    {journey.primaryCta.label}
+                                    <ArrowRight className='size-4' aria-hidden='true' />
+                                </Link>
+                            </Button>
+                            <Button asChild variant='outlineOnDark' size='cta'>
+                                <a href={journey.secondaryCta.href}>{journey.secondaryCta.label}</a>
+                            </Button>
                         </Reveal>
                     </div>
                     <Reveal
@@ -146,7 +144,7 @@ export async function ServicesJourney() {
                     <article id={guidance?.id} className='scroll-mt-[110px]'>
                         <div className='grid items-center gap-10 md:grid-cols-2'>
                             <Reveal>
-                                <p className={eyebrowClass}>{intro.eyebrow}</p>
+                                <EyebrowPill icon={<LlcCrest />}>{intro.eyebrow}</EyebrowPill>
                                 <h2 className={stageTitle}>{intro.subtitle}</h2>
                                 <p className='mt-4 text-lg leading-relaxed text-ink-muted'>{intro.text}</p>
                             </Reveal>
@@ -188,7 +186,7 @@ export async function ServicesJourney() {
                     {/* 2. Documents */}
                     <article id={docs?.id} className='scroll-mt-[110px]'>
                         <Reveal className='max-w-2xl'>
-                            <p className={eyebrowClass}>{documents.eyebrow}</p>
+                            <EyebrowPill icon={<LlcCrest />}>{documents.eyebrow}</EyebrowPill>
                             <h2 className={stageTitle}>{documents.title}</h2>
                             <p className='mt-4 text-lg leading-relaxed text-ink-muted'>{documents.description}</p>
                         </Reveal>
@@ -228,9 +226,7 @@ export async function ServicesJourney() {
                         <div className='grid lg:grid-cols-2'>
                             <div className='p-8 sm:p-10'>
                                 <Reveal>
-                                    <p className='inline-flex w-fit rounded-[5px] bg-white/10 px-3 py-1.5 text-sm font-semibold text-white'>
-                                        {application.eyebrow}
-                                    </p>
+                                    <EyebrowPill icon={<LlcCrest />}>{application.eyebrow}</EyebrowPill>
                                     <h2 className='mt-4 font-poppins text-[28px] leading-tight font-semibold text-balance sm:text-[34px]'>
                                         {application.title}
                                     </h2>
@@ -265,7 +261,7 @@ export async function ServicesJourney() {
                     {/* 4. Interviews and tests */}
                     <article id={prep?.id} className='scroll-mt-[110px]'>
                         <Reveal className='max-w-2xl'>
-                            <p className={eyebrowClass}>{interviews.eyebrow}</p>
+                            <EyebrowPill icon={<LlcCrest />}>{interviews.eyebrow}</EyebrowPill>
                             <h2 className={stageTitle}>{interviews.title}</h2>
                             <p className='mt-4 text-lg leading-relaxed text-ink-muted'>{interviews.description}</p>
                         </Reveal>
@@ -307,46 +303,45 @@ export async function ServicesContact() {
         getPageSection('services', 'servicesJourney', journeyFallback),
         getSiteConfig()
     ]);
-    const rows = [
-        { icon: Phone, label: 'Call us', value: site.phone.display, href: site.phone.href, external: false },
-        {
-            icon: MessageCircle,
-            label: 'WhatsApp',
-            value: site.whatsapp.display,
-            href: site.whatsapp.href,
-            external: true
-        },
-        { icon: Mail, label: 'Email', value: site.email, href: `mailto:${site.email}`, external: false }
-    ];
     return (
-        <section className='bg-surface-soft py-14'>
-            <Container size='wide' className='grid items-center gap-8 lg:grid-cols-[1fr_auto]'>
-                <div>
-                    <h2 className='font-poppins text-2xl font-semibold text-navy sm:text-[28px]'>
-                        {journey.contactTitle}
-                    </h2>
-                    <p className='mt-1.5 text-ink-muted'>{journey.contactText}</p>
-                </div>
-                <ul className='grid gap-3 sm:grid-cols-3'>
-                    {rows.map(({ icon: Glyph, label, value, href, external }) => (
-                        <li key={label}>
+        <section className='bg-surface py-12 lg:py-16'>
+            <Container size='wide'>
+                <div className='grid items-center gap-8 rounded-xl bg-navy px-6 py-10 sm:px-12 sm:py-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-12'>
+                    <div>
+                        <h2 className='font-heading text-[28px] leading-[1.2] font-bold text-white sm:text-[36px]'>
+                            {journey.contactTitle}
+                        </h2>
+                        <p className='mt-3 text-[16px] leading-[1.65] text-on-dark-muted'>{journey.contactText}</p>
+                        <p className='mt-5 flex flex-wrap gap-x-6 gap-y-2 text-[15px] font-semibold text-white'>
                             <a
-                                href={href}
-                                {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                                className='group flex items-center gap-3 rounded-[5px] border border-line bg-surface p-4 transition-colors duration-200 hover:border-navy focus-visible:ring-2 focus-visible:ring-coral focus-visible:outline-none'>
-                                <span className='flex size-10 shrink-0 items-center justify-center rounded-[5px] bg-coral-soft text-coral transition-colors duration-200 group-hover:bg-coral group-hover:text-white'>
-                                    <Glyph className='size-[18px]' aria-hidden='true' />
-                                </span>
-                                <span className='min-w-0'>
-                                    <span className='block text-xs text-ink-muted'>{label}</span>
-                                    <span className='block truncate text-sm font-semibold text-navy tabular-nums'>
-                                        {value}
-                                    </span>
-                                </span>
+                                href={site.phone.href}
+                                className='inline-flex min-h-11 items-center gap-2 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white'>
+                                <Phone className='size-4' aria-hidden='true' />
+                                {site.phone.display}
                             </a>
-                        </li>
-                    ))}
-                </ul>
+                            <a
+                                href={`mailto:${site.email}`}
+                                className='inline-flex min-h-11 items-center gap-2 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white'>
+                                <Mail className='size-4' aria-hidden='true' />
+                                {site.email}
+                            </a>
+                        </p>
+                    </div>
+                    <div className='flex flex-wrap gap-3'>
+                        <Button asChild variant='primary' size='cta'>
+                            <Link href='/contact'>
+                                Book an appointment
+                                <ArrowRight className='size-4' aria-hidden='true' />
+                            </Link>
+                        </Button>
+                        <Button asChild variant='outlineOnDark' size='cta'>
+                            <a href={site.whatsapp.href} target='_blank' rel='noopener noreferrer'>
+                                <BrandGlyph glyph='whatsapp' className='size-[18px]' />
+                                WhatsApp us
+                            </a>
+                        </Button>
+                    </div>
+                </div>
             </Container>
         </section>
     );

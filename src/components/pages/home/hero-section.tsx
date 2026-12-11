@@ -33,12 +33,12 @@ const KPI_CARDS: Record<string, { from: string; to: string; photo: { src: string
     blue: {
         from: 'rgba(13,68,148,0.32)',
         to: 'rgba(13,68,148,0.92)',
-        photo: { src: '/images/shared/students-corridor.webp', position: '50% 30%' }
+        photo: { src: '/images/stock/students-group.webp', position: '50% 40%' }
     },
     crimson: {
         from: 'rgba(114,42,57,0.32)',
         to: 'rgba(114,42,57,0.92)',
-        photo: { src: '/images/blog/russell-group-universities.jpg', position: '50% 35%' }
+        photo: { src: '/images/stock/library-celebration.webp', position: '50% 40%' }
     },
     navy: {
         from: 'rgba(15,39,96,0.32)',
@@ -48,12 +48,12 @@ const KPI_CARDS: Record<string, { from: string; to: string; photo: { src: string
     orange: {
         from: 'rgba(168,36,36,0.32)',
         to: 'rgba(143,15,21,0.92)',
-        photo: { src: '/images/services/hero-advice.webp', position: '50% 0%' }
+        photo: { src: '/images/stock/study-pair.webp', position: '50% 30%' }
     },
     teal: {
         from: 'rgba(28,93,76,0.32)',
         to: 'rgba(22,74,60,0.92)',
-        photo: { src: '/images/home/life-1.jpg', position: '50% 14%' }
+        photo: { src: '/images/stock/student-portrait.webp', position: '50% 25%' }
     }
 };
 

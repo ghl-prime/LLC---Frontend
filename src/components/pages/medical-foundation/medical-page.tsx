@@ -9,12 +9,12 @@ import {
     GraduationCap,
     Languages,
     type LucideIcon,
-    Phone,
-    Stethoscope
+    Phone
 } from 'lucide-react';
 
 import { Container } from '@/components/layout/container';
 import { CountUp, Marquee, Reveal, stagger } from '@/components/motion';
+import { EyebrowPill, LlcCrest } from '@/components/shared/typography';
 import {
     programmeAudience as audienceFallback,
     studentExperience as experienceFallback,
@@ -30,13 +30,12 @@ import {
     whyChooseMedical as whyFallback
 } from '@/content/medical-foundation';
 import { getPageSection } from '@/lib/api';
+import { cn } from '@/lib/utils';
 
 import { JourneyTimeline } from './journey-timeline';
 
 const SLUG = 'medical-foundation';
 
-const pill =
-    'inline-flex w-fit items-center gap-2 rounded-[5px] bg-coral-soft px-3 py-1.5 text-sm font-semibold text-coral';
 const h2 = 'mt-5 font-poppins text-[30px] leading-[1.15] font-semibold text-balance text-navy sm:text-[40px]';
 const lead = 'mt-4 text-lg leading-relaxed text-pretty text-ink-muted';
 
@@ -93,16 +92,13 @@ export async function MedicalHero() {
                         </li>
                     </ol>
                 </nav>
-                <div className='mt-10 grid items-center gap-12 lg:mt-14 lg:grid-cols-12 lg:gap-10'>
-                    <div className='lg:col-span-7'>
+                <div className='mt-10 lg:mt-14'>
+                    <div className='max-w-[880px]'>
                         <Reveal>
-                            <p className='inline-flex w-fit items-center gap-2 rounded-[5px] border border-white/20 bg-white/10 px-3 py-1.5 text-sm font-semibold backdrop-blur-sm'>
-                                <Stethoscope className='size-4 text-coral' aria-hidden='true' />
-                                {hero.eyebrow}
-                            </p>
+                            <EyebrowPill icon={<LlcCrest />}>{hero.eyebrow}</EyebrowPill>
                         </Reveal>
                         <Reveal delay={stagger(1)}>
-                            <h1 className='mt-6 max-w-[14ch] font-poppins text-[38px] leading-[1.05] font-semibold text-balance sm:text-[52px] lg:text-[64px]'>
+                            <h1 className='mt-6 max-w-[22ch] font-poppins text-[38px] leading-[1.05] font-semibold text-balance sm:text-[52px] lg:text-[64px]'>
                                 {hero.title}
                             </h1>
                         </Reveal>
@@ -125,81 +121,116 @@ export async function MedicalHero() {
                             </a>
                         </Reveal>
                     </div>
-                    <Reveal
-                        delay={stagger(2)}
-                        className='mx-auto w-full max-w-[440px] rounded-[5px] border border-white/20 bg-white/10 p-6 shadow-2xl shadow-navy-dark/40 backdrop-blur-md lg:col-span-5 lg:mr-0'>
-                        <dl className='grid gap-4'>
-                            {facts.items.map((fact) => (
-                                <div key={fact.label} className='flex items-center gap-4'>
-                                    <span className='flex size-11 shrink-0 items-center justify-center rounded-[5px] bg-white/15'>
-                                        <SvgIcon src={fact.iconSrc} className='size-5' />
-                                    </span>
-                                    <div>
-                                        <dt className='text-xs text-white/60'>{fact.label}</dt>
-                                        <dd className='font-semibold'>{fact.value}</dd>
-                                    </div>
-                                </div>
-                            ))}
-                        </dl>
-                        <dl className='mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-[5px] bg-white/15'>
-                            {stats.map((stat) => (
-                                <div key={stat.label} className='bg-navy/70 p-4'>
-                                    <dd className='font-poppins text-[28px] leading-none font-semibold tabular-nums'>
-                                        <CountUp value={stat.value} />
-                                    </dd>
-                                    <dt className='mt-2 text-xs text-white/65'>{stat.label}</dt>
-                                </div>
-                            ))}
-                        </dl>
-                    </Reveal>
                 </div>
+
+                {/* Floating facts badge: programme facts and headline numbers in one white bar. */}
+                <Reveal
+                    delay={stagger(4)}
+                    className='mt-12 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:grid-cols-3 lg:mt-16 lg:grid-cols-[repeat(3,minmax(0,1.35fr))_repeat(4,minmax(0,1fr))]'>
+                    {facts.items.map((fact) => (
+                        <div
+                            key={fact.label}
+                            className='flex items-center gap-3 rounded-lg bg-surface p-4 text-navy shadow-card'>
+                            <SvgIcon src={fact.iconSrc} className='size-5 shrink-0 brightness-0' />
+                            <dl>
+                                <dt className='text-[13px] text-ink-muted'>{fact.label}</dt>
+                                <dd className='text-[15px] leading-5 font-semibold'>{fact.value}</dd>
+                            </dl>
+                        </div>
+                    ))}
+                    {stats.map((stat) => (
+                        <dl key={stat.label} className='rounded-lg bg-surface p-4 text-navy shadow-card'>
+                            <dd className='font-poppins text-[26px] leading-none font-semibold tabular-nums'>
+                                <CountUp value={stat.value} />
+                            </dd>
+                            <dt className='mt-1.5 text-[13px] text-ink-muted'>{stat.label}</dt>
+                        </dl>
+                    ))}
+                </Reveal>
             </Container>
         </section>
     );
 }
 
-/** Who it is for: a tall photo beside the five audience rows. */
+/** Who it is for: heading row, then the photo beside a bento of the five audience cards (first one featured). */
 export async function MedicalAudience() {
     const audience = await getPageSection(SLUG, 'programmeAudience', audienceFallback);
+    const ease = 'transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]';
     return (
         <section className='bg-surface py-16 lg:py-24'>
-            <Container size='wide' className='grid gap-12 lg:grid-cols-12 lg:gap-16'>
-                <Reveal
-                    animation='fadeIn'
-                    className='relative min-h-[380px] overflow-hidden rounded-[5px] lg:col-span-5'>
-                    <Image
-                        src={audience.image.src}
-                        alt={audience.image.alt}
-                        fill
-                        sizes='(min-width: 1024px) 480px, 100vw'
-                        className='object-cover'
-                    />
-                </Reveal>
-                <div className='lg:col-span-7'>
-                    <Reveal>
-                        <p className={pill}>{audience.eyebrow}</p>
+            <Container size='wide'>
+                <Reveal className='grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10'>
+                    <div className='lg:col-span-7'>
+                        <EyebrowPill icon={<LlcCrest />}>{audience.eyebrow}</EyebrowPill>
                         <h2 className={h2}>{audience.title}</h2>
-                        <p className={lead}>{audience.description}</p>
+                    </div>
+                    <p className='text-lg leading-relaxed text-pretty text-ink-muted lg:col-span-5'>
+                        {audience.description}
+                    </p>
+                </Reveal>
+
+                <div className='mt-10 grid gap-5 lg:mt-14 lg:grid-cols-12'>
+                    <Reveal
+                        animation='fadeIn'
+                        className='relative min-h-[320px] overflow-hidden rounded-lg lg:col-span-4'>
+                        <Image
+                            src='/images/medical-foundation/audience-team.webp'
+                            alt='Medical team in theatre looking down at the camera'
+                            fill
+                            sizes='(min-width: 1024px) 420px, 100vw'
+                            className='object-cover'
+                        />
                     </Reveal>
-                    <ul className='mt-8 border-t border-line'>
-                        {audience.items.map((item, index) => (
-                            <Reveal
-                                as='li'
-                                key={item.title}
-                                delay={stagger(index)}
-                                className='group flex items-start gap-5 border-b border-line py-5'>
-                                <span className='flex size-12 shrink-0 items-center justify-center rounded-[5px] bg-coral-soft transition-colors duration-300 group-hover:bg-navy'>
-                                    <SvgIcon
-                                        src={item.iconSrc}
-                                        className='size-6 transition-[filter] duration-300 group-hover:brightness-0 group-hover:invert'
-                                    />
-                                </span>
-                                <div>
-                                    <h3 className='font-poppins text-lg font-semibold text-navy'>{item.title}</h3>
-                                    <p className='mt-1 leading-relaxed text-ink-muted'>{item.description}</p>
-                                </div>
-                            </Reveal>
-                        ))}
+
+                    <ul className='grid gap-5 sm:grid-cols-2 lg:col-span-8'>
+                        {audience.items.map((item, index) => {
+                            const featured = index === 0;
+                            return (
+                                <Reveal
+                                    as='li'
+                                    key={item.title}
+                                    delay={stagger(index)}
+                                    className={cn(
+                                        'group flex h-full flex-col rounded-lg p-6 hover:bg-primary',
+                                        ease,
+                                        featured ? 'bg-navy sm:col-span-2' : 'bg-surface-soft'
+                                    )}>
+                                    <div className='flex items-start justify-between gap-4'>
+                                        <SvgIcon
+                                            src={item.iconSrc}
+                                            className={cn(
+                                                'size-8 transition-[filter] duration-500 group-hover:brightness-0 group-hover:invert',
+                                                featured && 'brightness-0 invert'
+                                            )}
+                                        />
+                                        <span
+                                            className={cn(
+                                                'text-[13px] font-semibold tabular-nums group-hover:text-white',
+                                                ease,
+                                                featured ? 'text-on-dark-muted' : 'text-ink-muted'
+                                            )}>
+                                            {String(index + 1).padStart(2, '0')}
+                                        </span>
+                                    </div>
+                                    <h3
+                                        className={cn(
+                                            'mt-8 font-poppins text-lg font-semibold group-hover:text-white',
+                                            ease,
+                                            featured ? 'text-white sm:text-[22px]' : 'text-navy'
+                                        )}>
+                                        {item.title}
+                                    </h3>
+                                    <p
+                                        className={cn(
+                                            'mt-1.5 text-[15px] leading-relaxed group-hover:text-white',
+                                            ease,
+                                            featured ? 'max-w-[56ch] text-on-dark-muted' : 'text-ink-muted'
+                                        )}>
+                                        {item.description}
+                                    </p>
+                                </Reveal>
+                            );
+                        })}
                     </ul>
                 </div>
             </Container>
@@ -207,85 +238,115 @@ export async function MedicalAudience() {
     );
 }
 
-/** Why LLC: navy band, four reasons as glass tiles and the free-guidance highlight in coral. */
+/** Why LLC: light band; sticky intro with the free-guidance panel on the left, the four reasons as a numbered list on the right. */
 export async function MedicalWhy() {
     const why = await getPageSection(SLUG, 'whyChooseMedical', whyFallback);
     return (
-        <section className='relative isolate overflow-hidden bg-navy py-16 text-white lg:py-24'>
-            <span
-                aria-hidden='true'
-                className='absolute -top-40 -right-40 -z-10 size-[520px] rounded-full bg-coral/15 blur-3xl'
-            />
-            <Container size='wide'>
-                <div className='grid gap-6 lg:grid-cols-2 lg:items-end lg:gap-16'>
+        <section className='bg-surface-soft py-16 lg:py-24'>
+            <Container size='wide' className='grid gap-10 lg:grid-cols-12 lg:gap-16'>
+                <div className='lg:sticky lg:top-32 lg:col-span-5 lg:self-start'>
                     <Reveal>
-                        <p className='inline-flex w-fit rounded-[5px] bg-white/10 px-3 py-1.5 text-sm font-semibold'>
-                            {why.eyebrow}
-                        </p>
-                        <h2 className='mt-5 font-poppins text-[30px] leading-[1.15] font-semibold text-balance sm:text-[40px]'>
-                            {why.title}
-                        </h2>
+                        <EyebrowPill icon={<LlcCrest />}>{why.eyebrow}</EyebrowPill>
+                        <h2 className={h2}>{why.title}</h2>
+                        <p className='mt-5 text-lg leading-relaxed text-pretty text-ink-muted'>{why.description}</p>
                     </Reveal>
-                    <Reveal delay={stagger(1)}>
-                        <p className='text-lg leading-relaxed text-white/75'>{why.description}</p>
+                    <Reveal delay={stagger(1)} className='mt-8 rounded-lg bg-primary p-6 text-white sm:p-7'>
+                        <p className='text-[13px] font-semibold tracking-[0.12em] uppercase'>
+                            Included for every student
+                        </p>
+                        <h3 className='mt-3 font-poppins text-[22px] leading-tight font-semibold'>
+                            {why.highlight.title}
+                        </h3>
+                        <p className='mt-2 text-[15px] leading-relaxed'>{why.highlight.description}</p>
                     </Reveal>
                 </div>
-                <ul className='mt-12 grid gap-4 sm:grid-cols-2'>
+
+                <ol className='divide-y divide-line overflow-hidden rounded-lg bg-surface lg:col-span-7'>
                     {why.items.map((item, index) => (
                         <Reveal
                             as='li'
                             key={item.title}
                             delay={stagger(index)}
-                            className='rounded-[5px] border border-white/15 bg-white/[0.06] p-7 transition-colors duration-300 hover:border-white/30 hover:bg-white/10'>
-                            <span className='flex size-12 items-center justify-center rounded-[5px] bg-white'>
-                                <SvgIcon src={item.iconSrc} />
+                            className='group grid grid-cols-[auto_1fr] gap-x-5 p-6 transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-navy-soft sm:gap-x-7 sm:p-8'>
+                            <span className='w-12 font-poppins text-[32px] leading-none font-semibold text-navy tabular-nums sm:w-14 sm:text-[40px]'>
+                                {String(index + 1).padStart(2, '0')}
                             </span>
-                            <h3 className='mt-5 font-poppins text-lg font-semibold'>{item.title}</h3>
-                            <p className='mt-2 leading-relaxed text-white/70'>{item.description}</p>
+                            <div>
+                                <div className='flex items-center gap-3'>
+                                    <SvgIcon src={item.iconSrc} className='size-6 shrink-0' />
+                                    <h3 className='font-poppins text-lg font-semibold text-navy sm:text-xl'>
+                                        {item.title}
+                                    </h3>
+                                </div>
+                                <p className='mt-2.5 text-[16px] leading-relaxed text-ink-muted'>{item.description}</p>
+                            </div>
                         </Reveal>
                     ))}
-                </ul>
-                <Reveal className='mt-4 flex flex-col gap-5 rounded-[5px] bg-coral p-7 sm:flex-row sm:items-center'>
-                    <span className='flex size-12 shrink-0 items-center justify-center rounded-[5px] bg-white/20'>
-                        <SvgIcon src={why.highlight.iconSrc} />
-                    </span>
-                    <div>
-                        <h3 className='font-poppins text-lg font-semibold'>{why.highlight.title}</h3>
-                        <p className='mt-1 leading-relaxed text-white/90'>{why.highlight.description}</p>
-                    </div>
-                </Reveal>
+                </ol>
             </Container>
         </section>
     );
 }
 
-/** Curriculum: sticky intro on the left, the seven modules as a numbered list on the right. */
+/** Curriculum: intro and a student photo on the left (stretched to the grid), the seven modules as cards on the right. */
 export async function MedicalModules() {
     const modules = await getPageSection(SLUG, 'coreModules', modulesFallback);
+    const ease = 'transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]';
+    const odd = modules.items.length % 2 === 1;
     return (
-        <section id='modules' className='scroll-mt-24 bg-surface-soft py-16 lg:py-24'>
-            <Container size='wide' className='grid gap-12 lg:grid-cols-12 lg:gap-16'>
-                <div className='lg:col-span-5'>
-                    <Reveal className='lg:sticky lg:top-[120px]'>
-                        <p className={pill}>{modules.eyebrow}</p>
+        <section id='modules' className='scroll-mt-24 bg-surface py-16 lg:py-24'>
+            <Container size='wide' className='grid gap-10 lg:grid-cols-12 lg:gap-12'>
+                <div className='flex flex-col lg:col-span-5'>
+                    <Reveal>
+                        <EyebrowPill icon={<LlcCrest />}>{modules.eyebrow}</EyebrowPill>
                         <h2 className={h2}>{modules.title}</h2>
                         <p className={lead}>{modules.description}</p>
                     </Reveal>
+                    <Reveal
+                        animation='fadeIn'
+                        className='relative mt-8 min-h-[380px] flex-1 overflow-hidden rounded-lg bg-surface-soft'>
+                        <Image
+                            src='/images/medical-foundation/modules-student-lab.webp'
+                            alt='Medical student in a university lab coat working in a lab'
+                            fill
+                            sizes='(min-width: 1024px) 500px, 100vw'
+                            className='object-cover object-[35%_20%]'
+                        />
+                        <p className='absolute bottom-4 left-4 rounded-md bg-navy px-4 py-3 text-white'>
+                            <span className='block font-poppins text-[22px] leading-none font-semibold tabular-nums'>
+                                {modules.items.length}
+                            </span>
+                            <span className='mt-1 block text-[13px]'>core modules</span>
+                        </p>
+                    </Reveal>
                 </div>
-                <ol className='grid gap-3 lg:col-span-7'>
+
+                <ol className='grid gap-4 sm:grid-cols-2 lg:col-span-7'>
                     {modules.items.map((item, index) => (
                         <Reveal
                             as='li'
                             key={item.title}
-                            delay={stagger(index % 3)}
-                            className='group flex gap-6 rounded-[5px] border border-transparent bg-surface p-6 transition-colors duration-300 hover:border-navy/20'>
-                            <span className='font-poppins text-[32px] leading-none font-semibold text-navy/15 tabular-nums transition-colors duration-300 group-hover:text-coral'>
-                                {String(index + 1).padStart(2, '0')}
-                            </span>
-                            <div>
-                                <h3 className='font-poppins text-lg font-semibold text-navy'>{item.title}</h3>
-                                <p className='mt-1.5 leading-relaxed text-ink-muted'>{item.description}</p>
-                            </div>
+                            delay={stagger(index % 2)}
+                            className={cn(
+                                'group flex h-full flex-col rounded-lg bg-surface-soft p-6 hover:bg-navy',
+                                ease,
+                                odd && index === modules.items.length - 1 && 'sm:col-span-2'
+                            )}>
+                            <span className={cn('badge w-fit', ease)}>Module {String(index + 1).padStart(2, '0')}</span>
+                            <h3
+                                className={cn(
+                                    'mt-5 font-poppins text-lg font-semibold text-navy group-hover:text-white',
+                                    ease
+                                )}>
+                                {item.title}
+                            </h3>
+                            <p
+                                className={cn(
+                                    'mt-1.5 text-[15px] leading-relaxed text-ink-muted group-hover:text-white',
+                                    ease
+                                )}>
+                                {item.description}
+                            </p>
                         </Reveal>
                     ))}
                 </ol>
@@ -304,28 +365,35 @@ export async function MedicalProgression() {
         <section className='overflow-hidden bg-surface py-16 lg:py-24'>
             <Container size='wide'>
                 <Reveal className='mx-auto max-w-2xl text-center'>
-                    <p className={`${pill} mx-auto`}>{pathways.eyebrow}</p>
+                    <EyebrowPill className='mx-auto' icon={<LlcCrest />}>
+                        {pathways.eyebrow}
+                    </EyebrowPill>
                     <h2 className={h2}>{pathways.title}</h2>
                     <p className={lead}>{pathways.description}</p>
                 </Reveal>
-                <ul className='mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3'>
+                <ul className='mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3'>
                     {pathways.items.map((item, index) => (
                         <Reveal
                             as='li'
                             key={item.title}
                             delay={stagger(index % 3)}
-                            className='group relative flex items-center gap-5 overflow-hidden rounded-[5px] border border-line p-6 transition-colors duration-300 hover:border-navy hover:bg-navy'>
-                            <span className='flex size-14 shrink-0 items-center justify-center rounded-full bg-coral-soft transition-colors duration-300 group-hover:bg-surface'>
-                                <SvgIcon src={item.iconSrc} className='size-7' />
+                            className='group flex h-full flex-col rounded-[8px] border border-line bg-surface p-7 transition-colors duration-300 hover:border-crimson hover:bg-crimson'>
+                            <span className='flex size-16 items-center justify-center rounded-[10px] bg-navy text-white transition-colors duration-300 group-hover:bg-surface group-hover:text-crimson'>
+                                <span
+                                    aria-hidden='true'
+                                    className='size-9 bg-current [mask-size:contain] [mask-position:center] [mask-repeat:no-repeat]'
+                                    style={{
+                                        maskImage: `url(${item.iconSrc})`,
+                                        WebkitMaskImage: `url(${item.iconSrc})`
+                                    }}
+                                />
                             </span>
-                            <div>
-                                <h3 className='font-poppins text-lg font-semibold text-navy transition-colors duration-300 group-hover:text-white'>
-                                    {item.title}
-                                </h3>
-                                <p className='mt-0.5 text-sm leading-relaxed text-ink-muted transition-colors duration-300 group-hover:text-white/75'>
-                                    {item.description}
-                                </p>
-                            </div>
+                            <h3 className='mt-6 font-poppins text-xl font-semibold text-navy transition-colors duration-300 group-hover:text-white'>
+                                {item.title}
+                            </h3>
+                            <p className='mt-2 text-[15px] leading-relaxed text-ink-muted transition-colors duration-300 group-hover:text-white'>
+                                {item.description}
+                            </p>
                         </Reveal>
                     ))}
                 </ul>
@@ -334,7 +402,9 @@ export async function MedicalProgression() {
             <div className='mt-20 lg:mt-28'>
                 <Container size='wide'>
                     <Reveal className='mx-auto max-w-2xl text-center'>
-                        <p className={`${pill} mx-auto`}>{partners.eyebrow}</p>
+                        <EyebrowPill className='mx-auto' icon={<LlcCrest />}>
+                            {partners.eyebrow}
+                        </EyebrowPill>
                         <h2 className={h2}>{partners.title}</h2>
                         <p className={lead}>{partners.description}</p>
                     </Reveal>
@@ -381,7 +451,7 @@ export async function MedicalRequirements() {
             <Container size='wide'>
                 <div className='grid gap-6 lg:grid-cols-2 lg:items-end lg:gap-16'>
                     <Reveal>
-                        <p className={pill}>{req.eyebrow}</p>
+                        <EyebrowPill icon={<LlcCrest />}>{req.eyebrow}</EyebrowPill>
                         <h2 className={h2}>{req.title}</h2>
                     </Reveal>
                     <Reveal delay={stagger(1)}>
@@ -428,7 +498,9 @@ export async function MedicalJourney() {
         <section className='bg-surface py-16 lg:py-24'>
             <Container size='wide'>
                 <Reveal className='mx-auto max-w-2xl text-center'>
-                    <p className={`${pill} mx-auto`}>{journey.eyebrow}</p>
+                    <EyebrowPill className='mx-auto' icon={<LlcCrest />}>
+                        {journey.eyebrow}
+                    </EyebrowPill>
                     <h2 className={h2}>{journey.title}</h2>
                     <p className={lead}>{journey.description}</p>
                 </Reveal>
@@ -446,68 +518,73 @@ export async function MedicalJourney() {
     );
 }
 
-/** Student support: two lists side by side on a soft band, with the location photo between the header and lists. */
+/**
+ * Student support: header row (title left, intro right), then a full-height photo beside one white panel holding the
+ * two support lists as ruled rows (no checkmarks).
+ */
 export async function MedicalExperience() {
-    const [exp, facts] = await Promise.all([
-        getPageSection(SLUG, 'studentExperience', experienceFallback),
-        getPageSection(SLUG, 'programmeFacts', factsFallback)
-    ]);
+    const exp = await getPageSection(SLUG, 'studentExperience', experienceFallback);
     return (
         <section className='bg-surface-soft py-16 lg:py-24'>
-            <Container size='wide' className='grid gap-12 lg:grid-cols-12 lg:gap-16'>
-                <div className='lg:col-span-5'>
-                    <Reveal>
-                        <p className={pill}>{exp.eyebrow}</p>
+            <Container size='wide'>
+                <Reveal className='grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10'>
+                    <div className='lg:col-span-7'>
+                        <EyebrowPill icon={<LlcCrest />}>{exp.eyebrow}</EyebrowPill>
                         <h2 className={h2}>{exp.title}</h2>
-                        <p className={lead}>{exp.description}</p>
+                    </div>
+                    <p className='text-[17px] leading-[1.7] text-ink-muted lg:col-span-5'>{exp.description}</p>
+                </Reveal>
+
+                <div className='mt-10 grid gap-4 lg:mt-14 lg:grid-cols-12 lg:items-stretch'>
+                    <Reveal
+                        animation='fadeIn'
+                        className='relative aspect-[4/3] overflow-hidden rounded-xl lg:col-span-4 lg:aspect-auto'>
+                        <Image
+                            src='/images/stock/classroom.webp'
+                            alt='Students in a lecture with their tutor'
+                            fill
+                            sizes='(min-width: 1024px) 420px, 100vw'
+                            className='object-cover'
+                        />
                     </Reveal>
-                    {facts.image.src ? (
-                        <Reveal
-                            animation='fadeIn'
-                            className='relative mt-8 aspect-[16/10] overflow-hidden rounded-[5px]'>
-                            <Image
-                                src={facts.image.src}
-                                alt='London, where students study and settle in'
-                                fill
-                                sizes='(min-width: 1024px) 460px, 100vw'
-                                className='object-cover'
-                            />
-                        </Reveal>
-                    ) : null}
-                </div>
-                <div className='grid content-start gap-4 sm:grid-cols-2 lg:col-span-7'>
-                    {exp.columns.map((column, index) => (
-                        <Reveal key={column.title} delay={stagger(index)} className='rounded-[5px] bg-surface p-7'>
-                            <h3 className='font-poppins text-lg font-semibold text-navy'>{column.title}</h3>
-                            <ul className='mt-5 grid gap-3.5'>
-                                {column.items.map((item) => (
-                                    <li key={item} className='flex gap-3 text-[15px] leading-relaxed text-ink'>
-                                        <span className='mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-navy text-white'>
-                                            <Check className='size-3' strokeWidth={3} aria-hidden='true' />
-                                        </span>
-                                        {item}
-                                    </li>
-                                ))}
-                            </ul>
-                        </Reveal>
-                    ))}
+                    <Reveal delay={stagger(1)} className='grid rounded-xl bg-surface sm:grid-cols-2 lg:col-span-8'>
+                        {exp.columns.map((column) => (
+                            <div
+                                key={column.title}
+                                className='p-6 not-last:border-b not-last:border-line sm:p-8 sm:not-last:border-r sm:not-last:border-b-0'>
+                                <h3 className='font-heading text-[20px] leading-7 font-bold text-navy'>
+                                    {column.title}
+                                </h3>
+                                <ul className='mt-5 divide-y divide-line'>
+                                    {column.items.map((item) => (
+                                        <li key={item} className='py-3.5 text-[16px] leading-6 text-ink'>
+                                            {item}
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        ))}
+                    </Reveal>
                 </div>
             </Container>
         </section>
     );
 }
 
-/** Closing CTA over the hero photo. */
+/** Closing CTA over a classroom photo. */
 export async function MedicalReady() {
-    const [ready, hero] = await Promise.all([
-        getPageSection(SLUG, 'medicalReadyCta', readyFallback),
-        getPageSection(SLUG, 'medicalHero', heroFallback)
-    ]);
+    const ready = await getPageSection(SLUG, 'medicalReadyCta', readyFallback);
     return (
         <section className='bg-surface py-16 lg:py-24'>
             <Container size='wide'>
                 <Reveal className='relative isolate overflow-hidden rounded-[5px] bg-navy px-8 py-14 text-center text-white sm:px-14 lg:py-20'>
-                    <Image src={hero.image.src} alt='' fill sizes='1200px' className='-z-20 object-cover opacity-25' />
+                    <Image
+                        src='/images/stock/care-practice.webp'
+                        alt=''
+                        fill
+                        sizes='1200px'
+                        className='-z-20 object-cover opacity-25'
+                    />
                     <span aria-hidden='true' className='absolute inset-0 -z-10 bg-gradient-to-b from-navy/60 to-navy' />
                     <h2 className='mx-auto max-w-2xl font-poppins text-[30px] leading-tight font-semibold text-balance sm:text-[42px]'>
                         {ready.title}

@@ -7,14 +7,12 @@ import {
     HeroSection,
     HomeScrollMotion,
     KeyServicesSection,
-    LatestArticlesSection,
     LifeAtLlcSection,
     PopularCoursesSection,
     StatsBanner,
     SubjectAreasSection,
     TestimonialsSection,
-    VideoShortsSection,
-    WhyChooseBanner
+    VideoShortsSection
 } from '@/components/pages/home';
 import { CtaBanner, FaqSection, LanguagesSection } from '@/components/shared';
 import { PageJsonLd } from '@/components/shared/json-ld';
@@ -38,16 +36,14 @@ export default async function HomePage() {
             <AboutSection />
             <StatsBanner />
             <KeyServicesSection />
-            <ComparisonSection />
             {/*<CourseCategoriesSection /> */}
             <PopularCoursesSection />
+            {/* <ComparisonSection /> */}
             <SubjectAreasSection />
-            <WhyChooseBanner />
             <TestimonialsSection />
             <LanguagesSection />
             <VideoShortsSection />
             <LifeAtLlcSection />
-            <LatestArticlesSection />
             <FaqSection
                 eyebrow={homeFaq.eyebrow}
                 title={homeFaq.title}

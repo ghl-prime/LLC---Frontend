@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-import { Eyebrow, Heading, Text } from '@/components/shared/typography';
+import { Eyebrow, EyebrowPill, Heading, LlcCrest, Text } from '@/components/shared/typography';
 import { cn } from '@/lib/utils';
 
 interface SectionHeaderBaseProps {
@@ -9,6 +9,8 @@ interface SectionHeaderBaseProps {
     description?: ReactNode;
     /** Eyebrow scale: `md` on Home, `sm` on sub-pages. */
     eyebrowSize?: 'md' | 'sm';
+    /** Render the eyebrow as the Home page crest pill. */
+    eyebrowPill?: boolean;
     titleAs?: 'h1' | 'h2' | 'h3';
     className?: string;
 }
@@ -40,7 +42,16 @@ const centeredWidth = { md: 'max-w-md', xl: 'max-w-xl', '2xl': 'max-w-2xl' } as 
  * - **split**: eyebrow + title in the left half, description in the right half, bottom-aligned.
  */
 export function SectionHeader(props: SectionHeaderProps) {
-    const { eyebrow, title, description, eyebrowSize = 'sm', titleAs = 'h2', className } = props;
+    const { eyebrow, title, description, eyebrowSize = 'sm', eyebrowPill = false, titleAs = 'h2', className } = props;
+    const eyebrowNode = eyebrowPill ? (
+        <EyebrowPill icon={<LlcCrest />} className='mb-4'>
+            {eyebrow}
+        </EyebrowPill>
+    ) : (
+        <Eyebrow size={eyebrowSize} className='mb-1'>
+            {eyebrow}
+        </Eyebrow>
+    );
 
     if (props.layout === 'split') {
         const splitAt = props.splitAt ?? 'lg';
@@ -53,11 +64,7 @@ export function SectionHeader(props: SectionHeaderProps) {
                     className
                 )}>
                 <div className={splitAt === 'lg' ? 'lg:col-span-6' : 'md:col-span-6'}>
-                    {eyebrow ? (
-                        <Eyebrow size={eyebrowSize} className='mb-1'>
-                            {eyebrow}
-                        </Eyebrow>
-                    ) : null}
+                    {eyebrow ? eyebrowNode : null}
                     <Heading as={titleAs} variant='h2' balance>
                         {title}
                     </Heading>
@@ -74,11 +81,7 @@ export function SectionHeader(props: SectionHeaderProps) {
     const { width = 'xl', descriptionVariant = 'small', titleSpacing = 'xs' } = props;
     return (
         <div className={cn('mx-auto mb-8 text-center', centeredWidth[width], className)}>
-            {eyebrow ? (
-                <Eyebrow size={eyebrowSize} className='mb-1'>
-                    {eyebrow}
-                </Eyebrow>
-            ) : null}
+            {eyebrow ? eyebrowNode : null}
             <Heading
                 as={titleAs}
                 variant='h2'

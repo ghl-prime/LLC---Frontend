@@ -86,10 +86,10 @@ export const careerPage = {
     gallery: {
         title: 'A day at LLC',
         photos: [
-            { src: '/images/home/life-3.jpg', alt: 'An LLC workshop with students' },
-            { src: '/images/home/life-6.jpg', alt: 'A meeting room set up for a session' },
-            { src: '/images/home/life-9.jpg', alt: 'A classroom at a partner college' },
-            { src: '/images/home/life-1.jpg', alt: 'An LLC adviser at the University of Sunderland in London' }
+            { src: '/images/stock/office-meeting.webp', alt: 'A team meeting around a table' },
+            { src: '/images/stock/chart-review.webp', alt: 'Colleagues reviewing a chart together' },
+            { src: '/images/stock/whiteboard-lesson.webp', alt: 'A tutor teaching at a whiteboard' },
+            { src: '/images/stock/presentation.webp', alt: 'A presenter leading a session' }
         ] satisfies ReadonlyArray<ImageAsset>
     },
     steps: {
@@ -113,6 +113,6 @@ export const careerPage = {
     contact: {
         title: 'Talk to our HR team',
         text: 'Interested? Get in touch by phone or WhatsApp during business hours.',
-        image: { src: '/images/home/life-5.jpg', alt: 'LLC team members together' } satisfies ImageAsset
+        image: { src: '/images/stock/team-laugh.webp', alt: 'Colleagues talking in an office' } satisfies ImageAsset
     }
 } as const;

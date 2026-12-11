@@ -47,7 +47,7 @@ export function MobileNav({ items, cta, phones, email }: MobileNavProps) {
                             <NavLink
                                 href={item.href}
                                 className='rounded-control px-3 py-3 type-h5 transition-colors duration-150 hover:bg-surface-soft'
-                                activeClassName='text-coral'
+                                activeClassName='text-primary'
                                 inactiveClassName='text-ink'>
                                 {item.label}
                             </NavLink>

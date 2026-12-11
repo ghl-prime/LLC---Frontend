@@ -1,12 +1,16 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
-import { ArrowRight, Check, ChevronRight, Info } from 'lucide-react';
+import { ArrowRight, Check, ChevronRight, UserPlus } from 'lucide-react';
 
 import { Container } from '@/components/layout/container';
+import { BrandGlyph } from '@/components/layout/social-icon';
 import { CountUp, Reveal, stagger } from '@/components/motion';
+import { EyebrowPill, LlcCrest } from '@/components/shared/typography';
+import { Button } from '@/components/ui/button';
 import { aboutIntro as aboutIntroFallback, aboutStats as aboutStatsFallback } from '@/content/about-us';
-import { getPageSection } from '@/lib/api';
+import { headerCta } from '@/content/navigation';
+import { getPageSection, getSiteConfig } from '@/lib/api';
 
 /**
  * About hero: a full-resolution campus photo under a left-weighted navy gradient. Wide headline, lead, three promise
@@ -14,9 +18,10 @@ import { getPageSection } from '@/lib/api';
  * counting figures on a hairline 2 × 2 board, adviser link).
  */
 export async function AboutIntroSection() {
-    const [intro, stats] = await Promise.all([
+    const [intro, stats, site] = await Promise.all([
         getPageSection('about-us', 'aboutIntro', aboutIntroFallback),
-        getPageSection('home', 'homeStats', aboutStatsFallback)
+        getPageSection('home', 'homeStats', aboutStatsFallback),
+        getSiteConfig()
     ]);
     const points = intro.points ?? aboutIntroFallback.points;
     const card = { ...aboutIntroFallback.card, ...intro.card };
@@ -56,10 +61,7 @@ export async function AboutIntroSection() {
                 <div className='mt-10 grid items-center gap-14 lg:mt-16 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-16 xl:grid-cols-[minmax(0,1fr)_420px] xl:gap-24'>
                     <div>
                         <Reveal>
-                            <p className='inline-flex w-fit items-center gap-2 rounded-[5px] bg-white px-3 py-1.5 text-sm font-semibold text-navy'>
-                                <Info className='size-4 text-coral' aria-hidden='true' />
-                                {intro.eyebrow}
-                            </p>
+                            <EyebrowPill icon={<LlcCrest />}>{intro.eyebrow}</EyebrowPill>
                         </Reveal>
                         <Reveal delay={stagger(1)}>
                             <h1 className='mt-6 max-w-[20ch] font-poppins text-[36px] leading-[1.1] font-semibold tracking-[-0.01em] text-balance sm:text-[48px] lg:text-[58px] xl:text-[64px]'>
@@ -86,17 +88,15 @@ export async function AboutIntroSection() {
                             </ul>
                         </Reveal>
                         <Reveal delay={stagger(4)} className='mt-10 flex flex-wrap gap-3'>
-                            <Link
-                                href={intro.primaryCta.href}
-                                className='btn-primary inline-flex h-[52px] items-center gap-2 rounded-control px-7 text-[15px] font-semibold btn-premium'>
-                                {intro.primaryCta.label}
-                                <ArrowRight className='size-4' aria-hidden='true' />
-                            </Link>
-                            <Link
-                                href={intro.secondaryCta.href}
-                                className='btn-outline-light inline-flex h-[52px] items-center rounded-control px-7 text-[15px] font-semibold btn-premium'>
-                                {intro.secondaryCta.label}
-                            </Link>
+                            <Button asChild variant='primary' size='cta'>
+                                <Link href={intro.primaryCta.href}>
+                                    {intro.primaryCta.label}
+                                    <ArrowRight className='size-4' aria-hidden='true' />
+                                </Link>
+                            </Button>
+                            <Button asChild variant='outlineOnDark' size='cta'>
+                                <Link href={intro.secondaryCta.href}>{intro.secondaryCta.label}</Link>
+                            </Button>
                         </Reveal>
                     </div>
 
@@ -136,15 +136,20 @@ export async function AboutIntroSection() {
                                 </div>
                             ))}
                         </dl>
-                        <Link
-                            href={card.cta.href}
-                            className='group flex items-center justify-between gap-3 bg-navy px-6 py-4 text-[15px] font-semibold text-white transition-colors duration-200 hover:bg-coral sm:px-7'>
-                            {card.cta.label}
-                            <ArrowRight
-                                className='size-[18px] transition-transform duration-200 group-hover:translate-x-1'
-                                aria-hidden='true'
-                            />
-                        </Link>
+                        <div className='grid grid-cols-2 gap-3 border-t border-line p-5 sm:px-7'>
+                            <Button asChild variant='primary' size='cta'>
+                                <Link href={headerCta.href}>
+                                    <UserPlus className='size-4' aria-hidden='true' />
+                                    {headerCta.label}
+                                </Link>
+                            </Button>
+                            <Button asChild variant='outlineNavy' size='cta'>
+                                <a href={site.whatsapp.href} target='_blank' rel='noopener noreferrer'>
+                                    <BrandGlyph glyph='whatsapp' className='size-[18px]' />
+                                    WhatsApp
+                                </a>
+                            </Button>
+                        </div>
                     </Reveal>
                 </div>
             </Container>

@@ -1,10 +1,11 @@
 import Link from 'next/link';
 
-import { ArrowRight, ArrowUpRight, ChevronRight, MessageSquareQuote, Quote, Star } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronRight, Quote, Star } from 'lucide-react';
 
 import { Container } from '@/components/layout/container';
 import { Reveal, stagger } from '@/components/motion';
 import { IconImage } from '@/components/shared/icon-image';
+import { EyebrowPill, LlcCrest } from '@/components/shared/typography';
 import { reviewsPage as reviewsFallback } from '@/content/reviews';
 import { getPageSection, getReviews, getSiteConfig } from '@/lib/api';
 
@@ -53,10 +54,7 @@ export async function ReviewsPageSections() {
                     <div className='mt-10 grid items-center gap-12 lg:mt-14 lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-20'>
                         <div>
                             <Reveal>
-                                <p className='inline-flex w-fit items-center gap-2 rounded-[5px] bg-coral-soft px-3 py-1.5 text-sm font-semibold text-coral'>
-                                    <MessageSquareQuote className='size-4' aria-hidden='true' />
-                                    {copy.eyebrow}
-                                </p>
+                                <EyebrowPill icon={<LlcCrest />}>{copy.eyebrow}</EyebrowPill>
                             </Reveal>
                             <Reveal delay={stagger(1)}>
                                 <h1 className='mt-5 max-w-[16ch] font-poppins text-[38px] leading-[1.08] font-semibold tracking-[-0.01em] text-balance text-navy sm:text-[52px] lg:text-[60px]'>
@@ -73,7 +71,7 @@ export async function ReviewsPageSections() {
                                     href={copy.writeCta.href || google.url}
                                     target='_blank'
                                     rel='noopener noreferrer'
-                                    className='btn-premium inline-flex h-[52px] items-center gap-2 rounded-control btn-primary px-7 text-[15px] font-semibold'>
+                                    className='btn-primary inline-flex h-[52px] items-center gap-2 rounded-control px-7 text-[15px] font-semibold btn-premium'>
                                     {copy.writeCta.label}
                                     <ArrowUpRight className='size-4' aria-hidden='true' />
                                 </a>

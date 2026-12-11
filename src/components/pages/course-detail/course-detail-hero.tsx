@@ -64,7 +64,7 @@ export function CourseDetailHero({ course, image, applyCta, exploreHref, explore
                     <Reveal>
                         <ul className='mt-6 flex flex-wrap gap-2'>
                             {course.category ? (
-                                <li className='inline-flex items-center gap-1.5 rounded-[4px] bg-coral px-2.5 py-1 text-xs font-semibold text-white'>
+                                <li className='badge'>
                                     <SubjectIcon subject={course.category} className='size-3.5' />
                                     {course.category}
                                 </li>
@@ -103,7 +103,7 @@ export function CourseDetailHero({ course, image, applyCta, exploreHref, explore
                     <Reveal delay={stagger(3)} className='mt-8 flex flex-wrap gap-3'>
                         <Link
                             href={applyCta.href}
-                            className='btn-premium inline-flex h-12 items-center gap-2 rounded-control btn-primary px-6 text-sm font-semibold'>
+                            className='btn-primary inline-flex h-12 items-center gap-2 rounded-control px-6 text-sm font-semibold btn-premium'>
                             {applyCta.label}
                             <ArrowRight className='size-4' aria-hidden='true' />
                         </Link>

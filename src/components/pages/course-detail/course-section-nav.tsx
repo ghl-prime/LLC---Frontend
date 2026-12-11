@@ -48,9 +48,7 @@ export function CourseSectionNav({ sections, note }: CourseSectionNavProps) {
     if (sections.length === 0) return null;
 
     return (
-        <nav
-            aria-label='Course sections'
-            className='border-b border-line bg-white'>
+        <nav aria-label='Course sections' className='border-b border-line bg-white'>
             <Container className='flex items-center justify-between gap-6'>
                 <div className='relative flex [scrollbar-width:none] gap-1 overflow-x-auto [&::-webkit-scrollbar]:hidden'>
                     {sections.map((section) => (

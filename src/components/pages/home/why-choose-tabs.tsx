@@ -153,8 +153,8 @@ export function WhyChooseTabs({ stages, subjects, cta, coursesHref }: WhyChooseT
                             <span className='flex items-center justify-between gap-2'>
                                 <span
                                     className={cn(
-                                        'rounded-md px-2 py-0.5 text-[12px] font-bold whitespace-nowrap tabular-nums transition-colors duration-300',
-                                        current ? 'bg-coral text-white' : 'bg-coral-soft text-coral'
+                                        'badge whitespace-nowrap transition-colors duration-300',
+                                        !current && 'badge-soft'
                                     )}>
                                     {pad(index + 1)} · {item.time}
                                 </span>
@@ -209,7 +209,7 @@ export function WhyChooseTabs({ stages, subjects, cta, coursesHref }: WhyChooseT
                     )}>
                     <div key={active} style={motion} className='animate-review-in'>
                         <div className='flex flex-wrap items-center justify-between gap-2'>
-                            <span className='rounded-md bg-coral px-2.5 py-1 text-[13px] font-bold text-white tabular-nums'>
+                            <span className='badge'>
                                 Stage {pad(active + 1)} of {pad(total)} · {stage.time}
                             </span>
                             <span className='text-[13px] font-semibold text-ink-muted'>Free student support</span>

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 
 import { Container } from '@/components/layout/container';
-import { Eyebrow, Heading } from '@/components/shared/typography';
+import { EyebrowPill, Heading, LlcCrest } from '@/components/shared/typography';
 import { careerOpportunity as careerFallback, qualityAssurance as qualityFallback } from '@/content/about-us';
 import { getPageSection } from '@/lib/api';
 
@@ -51,7 +51,9 @@ export async function AboutIntakesSection() {
                             className='grid overflow-hidden rounded-[10px] border border-line bg-white sm:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]'>
                             <AboutVideo video={card.video} className='h-full' />
                             <div className='flex flex-col p-6 sm:p-7'>
-                                <Eyebrow className='mb-2'>{card.eyebrow}</Eyebrow>
+                                <EyebrowPill className='mb-4' icon={<LlcCrest />}>
+                                    {card.eyebrow}
+                                </EyebrowPill>
                                 <Heading as='h2' variant='h4' balance>
                                     {card.title}
                                 </Heading>

@@ -17,7 +17,7 @@ export const ifyApplicationHero = {
     title: 'Start Your Application Journey',
     subtitle: 'International Foundation Year',
     image: {
-        src: '/images/international-foundation-year/hero.webp',
+        src: '/images/stock/adviser-session.webp',
         alt: 'Students in a lecture, International Foundation Year'
     } satisfies ImageAsset
 } as const;

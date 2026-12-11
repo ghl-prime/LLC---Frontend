@@ -29,7 +29,7 @@ export function CourseListItem({ course }: { course: Course }) {
         <li className='px-2.5 py-[7px]'>
             <Link
                 href={coursePath(course)}
-                className='group flex items-start gap-[9px] type-body text-navy transition-colors duration-150 hover:text-coral'>
+                className='group flex items-start gap-[9px] type-body text-navy transition-colors duration-300 hover:text-primary'>
                 {course.image ? (
                     <Image
                         src={course.image.src}
